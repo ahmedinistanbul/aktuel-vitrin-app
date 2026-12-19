@@ -11,6 +11,7 @@ import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
+import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -53,55 +54,55 @@ Future<void> _loadFonts() async {
 
 OffersSnapshot _snapshot() {
   final rows = [
-    row(price: 299.9, oldPrice: 599.8, discount: 50, image: '', unitPrice: {'value': 74.75, 'unit': 'L'}),
+    row(price: 299.9, oldPrice: 599.8, discount: 50, image: 'https://images.ceptesok.com/fixtures/sok.jpg', unitPrice: {'value': 74.75, 'unit': 'L'}),
     row(
       id: 'bim-2',
       store: 'bim',
+      image: 'https://images.ceptesok.com/fixtures/bim.jpg',
       category: 'dairy-breakfast',
       title: 'Süt Tam Yağlı 1 L',
       brand: 'PINAR',
       price: 32.5,
       oldPrice: 65,
-      image: '',
       discount: 50,
     ),
     row(
       id: 'migros-3',
       store: 'migros',
+      image: 'https://images.ceptesok.com/fixtures/bizimtoptan.jpg',
       title: 'Bulaşık Deterjanı Limon 750 ml',
       price: 89.9,
       oldPrice: 149.9,
-      image: '',
       discount: 40,
     ),
     row(
       id: 'a101-4',
       store: 'a101',
+      image: 'https://images.ceptesok.com/fixtures/gratis.jpg',
       category: 'snacks',
       title: 'Milka Sütlü Çikolata 100 g',
       brand: 'MILKA',
       price: 24.5,
       oldPrice: 49,
-      image: '',
       discount: 50,
     ),
     row(
       id: 'sok-5',
+      image: 'https://images.ceptesok.com/fixtures/hakmarexpress.jpg',
       category: 'drinks',
       title: 'Burn Enerji İçeceği 500 ml',
       price: 49.9,
       oldPrice: 100,
-      image: '',
       discount: 50,
     ),
     row(
       id: 'carrefoursa-6',
       store: 'carrefoursa',
+      image: 'https://images.ceptesok.com/fixtures/happy.jpg',
       category: 'home-living',
       title: 'Piknik Sepeti 28 L',
       price: 149.5,
       oldPrice: 299,
-      image: '',
       discount: 50,
     ),
   ];
@@ -122,19 +123,45 @@ Widget _wrap(Widget child, Locale locale) {
   );
 }
 
+
+/// Lets the in-memory product photos decode before the frame is captured.
+Future<void> _settleImages(WidgetTester tester) async {
+  await tester.runAsync(() async {
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+  });
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 50));
+}
+
 void _phone(WidgetTester tester) {
   tester.view.physicalSize = const Size(390, 844) * 2;
   tester.view.devicePixelRatio = 2;
   addTearDown(tester.view.reset);
 }
 
+/// Real product photos, resized for the repo, keyed by store slug.
+ImageProvider _photo(String url) {
+  final store = url.split('/').last.replaceAll('.jpg', '');
+  final file = File('test/fixtures/images/$store.jpg');
+  return MemoryImage(file.readAsBytesSync());
+}
+
 void main() {
   setUpAll(_loadFonts);
+
+  setUp(() {
+    SafeProductImage.debugImageOverride = _photo;
+  });
+
+  tearDown(() {
+    SafeProductImage.debugImageOverride = null;
+  });
 
   testWidgets('home ar', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
     await tester.pumpAndSettle();
+    await _settleImages(tester);
     await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_ar.png'));
   });
 
@@ -142,6 +169,7 @@ void main() {
     _phone(tester);
     await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('en')));
     await tester.pumpAndSettle();
+    await _settleImages(tester);
     await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_en.png'));
   });
 
@@ -158,6 +186,7 @@ void main() {
     _phone(tester);
     await tester.pumpWidget(_wrap(const OfferDetailScreen(offerId: 'sok-1'), const Locale('ar')));
     await tester.pumpAndSettle();
+    await _settleImages(tester);
     await expectLater(find.byType(OfferDetailScreen), matchesGoldenFile('images/product_ar.png'));
   });
 }

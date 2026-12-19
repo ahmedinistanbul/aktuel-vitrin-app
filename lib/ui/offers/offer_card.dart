@@ -1,12 +1,18 @@
+import 'dart:async';
+
 import 'package:aktuel_vitrin_app/app/theme.dart';
 import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
 import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
+import 'package:aktuel_vitrin_app/ui/shared/image_cache.dart';
+import 'package:aktuel_vitrin_app/ui/shared/image_hosts.dart';
 import 'package:aktuel_vitrin_app/ui/shared/price_format.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
 import 'package:aktuel_vitrin_app/ui/shared/store_badge.dart';
+
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -14,7 +20,7 @@ import 'package:material_ui/material_ui.dart';
 ///
 /// The card carries the three things a shopper decides on: how big the discount
 /// is, what it costs now versus before, and which chain is selling it.
-final class OfferCard extends StatelessWidget {
+final class OfferCard extends StatefulWidget {
   /// Creates the card.
   const OfferCard({
     required this.offer,
@@ -36,8 +42,39 @@ final class OfferCard extends StatelessWidget {
   /// Position in the grid, used to stagger the entrance animation.
   final int animationIndex;
 
+  /// Cards this far down the list warm their image before it is scrolled into view.
+  static const int prefetchLimit = 6;
+
+  @override
+  State<OfferCard> createState() => _OfferCardState();
+}
+
+class _OfferCardState extends State<OfferCard> {
+  @override
+  void initState() {
+    super.initState();
+    // The first screenful is fetched right away so the grid never shows empty
+    // squares on the way in; later cards load as they scroll.
+    if (widget.animationIndex < OfferCard.prefetchLimit) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        final offer = widget.offer;
+        if (offer.image.isEmpty || !ImageHosts.isAllowed(offer.image)) return;
+        if (SafeProductImage.debugImagesEnabled) return;
+        unawaited(
+          precacheImage(
+            CachedNetworkImageProvider(offer.image, cacheManager: ProductImageCache.manager),
+            context,
+          ),
+        );
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    final offer = widget.offer;
+    final animationIndex = widget.animationIndex;
     final theme = Theme.of(context);
     final text = theme.textTheme;
     final locale = Localizations.localeOf(context);
@@ -47,7 +84,7 @@ final class OfferCard extends StatelessWidget {
       child: Card(
         clipBehavior: Clip.antiAlias,
         child: InkWell(
-          onTap: onTap,
+          onTap: widget.onTap,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -91,7 +128,7 @@ final class OfferCard extends StatelessWidget {
                     ),
                     const SizedBox(height: Insets.xs),
                     Text(
-                      CategoryCatalog.labelOf(offer.category, languageCode),
+                      CategoryCatalog.labelOf(offer.category, widget.languageCode),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: text.bodySmall,

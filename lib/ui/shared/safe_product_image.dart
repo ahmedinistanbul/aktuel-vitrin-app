@@ -14,6 +14,14 @@ final class SafeProductImage extends StatelessWidget {
   /// Rendered square size in logical pixels.
   final double size;
 
+  /// Lets the screenshot tests draw a real product photo instead of the network
+  /// image, which a widget test cannot download. Never set in a shipped build.
+  @visibleForTesting
+  static ImageProvider Function(String url)? debugImageOverride;
+
+  /// Whether the test override is active, so network-only paths stay out of tests.
+  static bool get debugImagesEnabled => debugImageOverride != null;
+
   /// First letter shown when there is no usable image.
   final String label;
 
@@ -23,6 +31,16 @@ final class SafeProductImage extends StatelessWidget {
     final cachePx = (size * dpr).round();
     if (url.isEmpty || !ImageHosts.isAllowed(url)) {
       return _Placeholder(size: size, label: label);
+    }
+    final override = debugImageOverride;
+    if (override != null) {
+      return Image(
+        image: override(url),
+        width: size,
+        height: size,
+        fit: BoxFit.contain,
+        errorBuilder: (context, _, _) => _Placeholder(size: size, label: label),
+      );
     }
     return CachedNetworkImage(
       imageUrl: url,
