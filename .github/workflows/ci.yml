@@ -192,8 +192,12 @@ jobs:
           profile: pixel_2
           cores: 2
           disable-animations: true
-          emulator-boot-timeout: 1200
-          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          # 10 minutes is generous for a KVM-accelerated x86_64 image; if the device has not
+          # appeared by then the job must fail fast instead of eating its whole timeout.
+          emulator-boot-timeout: 600
+          # `swiftshader_indirect` was removed from recent emulator builds and the process died
+          # on launch ("device 'emulator-5554' not found"), so use the current software GPU mode.
+          emulator-options: -no-snapshot -no-window -gpu swiftshader -accel on -noaudio -no-boot-anim -camera-back none
           script: flutter test integration_test/app_flow_test.dart --profile --dart-define=CI=true
 
   test-apk:
