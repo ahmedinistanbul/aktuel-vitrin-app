@@ -1,11 +1,8 @@
 import 'package:aktuel_vitrin_app/app/theme.dart';
-import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
-import 'package:aktuel_vitrin_app/domain/usecases/search_offers.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offer_card.dart';
-import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
-import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
+import 'package:aktuel_vitrin_app/ui/search/search_results.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,12 +60,9 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final catalog = ref.watch(offersControllerProvider);
-    final offers = catalog is OffersReady ? catalog.offers : const <Offer>[];
-    final index = catalog is OffersReady ? catalog.searchIndex : const <String>[];
-    final results = _query.isEmpty
-        ? const <Offer>[]
-        : SearchOffers.call(offers: offers, searchIndex: index, query: _query);
+    // The search runs in a provider, not in build: a rebuild for a theme or a
+    // scroll reuses the last result instead of re-scanning the catalog.
+    final results = ref.watch(searchResultsProvider(_query));
     final recent = ref.watch(recentSearchesProvider);
 
     return Scaffold(
@@ -91,6 +85,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             suffixIcon: _query.isEmpty
                 ? null
                 : IconButton(
+                    tooltip: l10n.clearSearch,
                     icon: const Icon(Icons.close, color: Colors.white),
                     onPressed: () {
                       _controller.clear();

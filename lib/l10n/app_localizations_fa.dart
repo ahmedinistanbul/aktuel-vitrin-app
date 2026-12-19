@@ -180,4 +180,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get searchPrompt => 'نام کالا، برند یا دسته';
+
+  @override
+  String get increaseQuantity => 'افزایش تعداد';
+
+  @override
+  String get decreaseQuantity => 'کاهش تعداد';
+
+  @override
+  String get clearSearch => 'پاک کردن جستجو';
 }

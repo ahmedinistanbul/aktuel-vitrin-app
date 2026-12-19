@@ -180,4 +180,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get searchPrompt => 'Escribe producto, marca o categoría';
+
+  @override
+  String get increaseQuantity => 'Aumentar cantidad';
+
+  @override
+  String get decreaseQuantity => 'Reducir cantidad';
+
+  @override
+  String get clearSearch => 'Borrar búsqueda';
 }

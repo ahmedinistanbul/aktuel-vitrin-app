@@ -54,5 +54,8 @@
   "searchTitle": "تلاش",
   "recentSearches": "حالیہ تلاشیں",
   "clearRecent": "صاف کریں",
-  "searchPrompt": "مصنوعات، برانڈ یا قسم لکھیں"
+  "searchPrompt": "مصنوعات، برانڈ یا قسم لکھیں",
+  "increaseQuantity": "مقدار بڑھائیں",
+  "decreaseQuantity": "مقدار کم کریں",
+  "clearSearch": "تلاش صاف کریں"
 }

@@ -54,5 +54,8 @@
   "searchTitle": "Ara",
   "recentSearches": "Son aramalar",
   "clearRecent": "Temizle",
-  "searchPrompt": "Ürün, marka veya kategori yaz"
+  "searchPrompt": "Ürün, marka veya kategori yaz",
+  "increaseQuantity": "Adedi artır",
+  "decreaseQuantity": "Adedi azalt",
+  "clearSearch": "Aramayı temizle"
 }

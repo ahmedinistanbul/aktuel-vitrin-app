@@ -180,4 +180,13 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get searchPrompt => 'Ürün, marka veya kategori yaz';
+
+  @override
+  String get increaseQuantity => 'Adedi artır';
+
+  @override
+  String get decreaseQuantity => 'Adedi azalt';
+
+  @override
+  String get clearSearch => 'Aramayı temizle';
 }

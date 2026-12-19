@@ -183,4 +183,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get searchPrompt => 'اكتب منتج أو ماركة أو قسم';
+
+  @override
+  String get increaseQuantity => 'زود الكمية';
+
+  @override
+  String get decreaseQuantity => 'قلل الكمية';
+
+  @override
+  String get clearSearch => 'امسح البحث';
 }

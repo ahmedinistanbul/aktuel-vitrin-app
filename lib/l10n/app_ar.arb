@@ -54,5 +54,8 @@
   "searchTitle": "البحث",
   "recentSearches": "آخر ما بحثت عنه",
   "clearRecent": "مسح",
-  "searchPrompt": "اكتب منتج أو ماركة أو قسم"
+  "searchPrompt": "اكتب منتج أو ماركة أو قسم",
+  "increaseQuantity": "زود الكمية",
+  "decreaseQuantity": "قلل الكمية",
+  "clearSearch": "امسح البحث"
 }

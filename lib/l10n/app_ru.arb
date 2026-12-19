@@ -54,5 +54,8 @@
   "searchTitle": "Поиск",
   "recentSearches": "Недавние запросы",
   "clearRecent": "Очистить",
-  "searchPrompt": "Товар, бренд или категория"
+  "searchPrompt": "Товар, бренд или категория",
+  "increaseQuantity": "Увеличить количество",
+  "decreaseQuantity": "Уменьшить количество",
+  "clearSearch": "Очистить поиск"
 }

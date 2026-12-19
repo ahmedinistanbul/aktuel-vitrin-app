@@ -182,4 +182,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get searchPrompt => 'Товар, бренд или категория';
+
+  @override
+  String get increaseQuantity => 'Увеличить количество';
+
+  @override
+  String get decreaseQuantity => 'Уменьшить количество';
+
+  @override
+  String get clearSearch => 'Очистить поиск';
 }

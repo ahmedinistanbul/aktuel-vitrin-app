@@ -54,5 +54,8 @@
   "searchTitle": "Rechercher",
   "recentSearches": "Recherches récentes",
   "clearRecent": "Effacer",
-  "searchPrompt": "Produit, marque ou catégorie"
+  "searchPrompt": "Produit, marque ou catégorie",
+  "increaseQuantity": "Augmenter la quantité",
+  "decreaseQuantity": "Diminuer la quantité",
+  "clearSearch": "Effacer la recherche"
 }

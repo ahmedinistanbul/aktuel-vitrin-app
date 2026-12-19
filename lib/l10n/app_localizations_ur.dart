@@ -180,4 +180,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get searchPrompt => 'مصنوعات، برانڈ یا قسم لکھیں';
+
+  @override
+  String get increaseQuantity => 'مقدار بڑھائیں';
+
+  @override
+  String get decreaseQuantity => 'مقدار کم کریں';
+
+  @override
+  String get clearSearch => 'تلاش صاف کریں';
 }

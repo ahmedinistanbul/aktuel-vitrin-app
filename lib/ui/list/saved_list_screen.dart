@@ -148,6 +148,8 @@ class _Stepper extends StatelessWidget {
       children: [
         IconButton.filledTonal(
           onPressed: onMinus,
+          // A screen reader must hear what the button does, not just "button".
+          tooltip: AppLocalizations.of(context).decreaseQuantity,
           icon: const Icon(Icons.remove, size: 18),
           visualDensity: VisualDensity.compact,
         ),
@@ -157,6 +159,7 @@ class _Stepper extends StatelessWidget {
         ),
         IconButton.filled(
           onPressed: onPlus,
+          tooltip: AppLocalizations.of(context).increaseQuantity,
           icon: const Icon(Icons.add, size: 18),
           visualDensity: VisualDensity.compact,
         ),

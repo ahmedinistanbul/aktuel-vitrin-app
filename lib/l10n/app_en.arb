@@ -110,5 +110,8 @@
   "searchTitle": "Search",
   "recentSearches": "Recent searches",
   "clearRecent": "Clear",
-  "searchPrompt": "Type a product, brand or category"
+  "searchPrompt": "Type a product, brand or category",
+  "increaseQuantity": "Increase quantity",
+  "decreaseQuantity": "Decrease quantity",
+  "clearSearch": "Clear search"
 }

@@ -54,5 +54,8 @@
   "searchTitle": "جستجو",
   "recentSearches": "جستجوهای اخیر",
   "clearRecent": "پاک کردن",
-  "searchPrompt": "نام کالا، برند یا دسته"
+  "searchPrompt": "نام کالا، برند یا دسته",
+  "increaseQuantity": "افزایش تعداد",
+  "decreaseQuantity": "کاهش تعداد",
+  "clearSearch": "پاک کردن جستجو"
 }
