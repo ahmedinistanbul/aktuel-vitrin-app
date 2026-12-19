@@ -163,7 +163,7 @@ jobs:
     continue-on-error: true
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -201,6 +201,8 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -231,3 +233,15 @@ jobs:
           name: aktuel-vitrin-test-apk
           path: dist/
           retention-days: 30
+      - name: Publish the APK to the private artifacts branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          git init -q -b artifacts
+          git config user.name "aktuel-vitrin ci"
+          git config user.email "ci@aktuel-vitrin.invalid"
+          git add .
+          git commit -qm "test build ${GITHUB_SHA:0:7}"
+          git push -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" artifacts
