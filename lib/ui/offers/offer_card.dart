@@ -90,6 +90,12 @@ class _OfferCardState extends ConsumerState<OfferCard> {
   Widget build(BuildContext context) {
     final offer = widget.offer;
     final locale = Localizations.localeOf(context);
+    // Titles are Turkish: they are laid out left to right even in the Arabic UI,
+    // so the second line ends where the ellipsis is. They still sit on the
+    // reading edge of the interface, which is the right one in Arabic.
+    final titleAlign = Directionality.of(context) == TextDirection.rtl
+        ? TextAlign.right
+        : TextAlign.left;
     final discount = offer.discountPercent?.round();
     final oldPrice = offer.oldPrice;
     final unitPrice = offer.unitPrice;
@@ -148,10 +154,15 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                       children: [
                         SizedBox(
                           height: VitrinLayout.cardTitleTwoLines,
+                          // Turkish titles keep their own left-to-right layout:
+                          // laid out as an RTL paragraph the ellipsis lands at
+                          // the start of the second line instead of its end.
                           child: Text(
                             offer.title,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
+                            textDirection: TextDirection.ltr,
+                            textAlign: titleAlign,
                             style: VitrinType.bodyStrong,
                           ),
                         ),
@@ -228,7 +239,9 @@ class _DiscountBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
       decoration: const BoxDecoration(color: VitrinColors.lime, borderRadius: Radii.sm8),
-      child: Text('−$percent%', style: VitrinType.badge),
+      // The minus must stay in front of the number in Arabic too, so the run is
+      // isolated: without it the renderer reorders it to "38%−".
+      child: Text(Bidi.isolate('−$percent%'), style: VitrinType.badge),
     );
   }
 }

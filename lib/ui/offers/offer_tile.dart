@@ -48,6 +48,12 @@ final class OfferTile extends StatelessWidget {
                         offer.title,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
+                        // Turkish title in an Arabic row: keep its own direction
+                        // so the ellipsis lands at the end, not the start.
+                        textDirection: TextDirection.ltr,
+                        textAlign: Directionality.of(context) == TextDirection.rtl
+                            ? TextAlign.right
+                            : TextAlign.left,
                         style: text.titleSmall,
                       ),
                       const SizedBox(height: 6),
