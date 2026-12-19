@@ -347,6 +347,58 @@ Arabic (ASCII and Arabic queries now match Turkish titles), and a generation gua
 against refresh races. The image pipeline, iOS-on-PR and transliteration items are
 recorded there as open work with their reasons.
 
+
+## 15. How the website and the app stay one product
+
+Ahmed's rule: the site and the app must be linked, not two products that look alike. Six contracts, each
+with a place where it lives and a way to test it.
+
+| # | Contract | Where it lives in the app | What the site must publish |
+|---|---|---|---|
+| L1 | **One data source.** The app reads the same snapshot the site renders; there is no app-only dataset, no export step, no hand-maintained copy. | `OffersRemoteSource` → `https://aktuel-vitrin.pages.dev/data/page.json` (the exact file the site loads) | nothing new — keep the URL stable |
+| L2 | **"My list" syncs across both.** A basket saved on the site appears in the app and the reverse. | `domain/basket` (not built yet; contract below) | an endpoint that accepts a list of `{offer_id, qty, added_at}` against an anonymous key, and returns the merged list with per-item `updated_at` |
+| L3 | **Links open the right place.** A product link opens the app when it is installed and the website when it is not. | `go_router` route `/offer/:id` plus a validated fallback that opens the web page | `/.well-known/assetlinks.json` (Android) and `/.well-known/apple-app-site-association` (iOS), with the app ids `com.aktuelvitrin.aktuel_vitrin_app` and the iOS bundle id |
+| L4 | **Same nine languages, same keys.** A new string is added to both products in the same change. | `lib/l10n/app_<code>.arb` | the site's own locale files, keyed identically, so a diff can be automated |
+| L5 | **Every share leaves the app as a web link.** Sharing from the app produces `https://aktuel-vitrin.pages.dev/offer/<id>/`, never an internal scheme, so it opens for someone who has neither the app nor an account. | `ui/shared/share_link.dart` (to build with the share sheet) | nothing — the offer pages already exist and carry Open Graph tags |
+| L6 | **One exported schema version.** The payload carries a version; an app that meets a newer schema refuses to overwrite its good cache and tells the user to update, instead of crashing or showing wrong prices. | `data/models/snapshot_validation.dart` + `AppConfig.schemaVersion` | a `schema_version` field in `page.json` (integer, bumped only on breaking change) |
+
+### L2, the basket contract (proposed, needs the site's side)
+
+```
+POST /api/list            { "device_key": "<random 32 hex>", "items": [ {offer_id, qty, added_at} ] }
+                       →  { "items": [ {offer_id, qty, added_at, updated_at} ], "server_time": "..." }
+GET  /api/list?device_key=...
+```
+
+- **Identity:** an anonymous device key generated on first launch and kept in secure storage. No account,
+  no email, no phone number. A user who later makes an account can claim the key.
+- **Sync:** last-writer-wins per item, by `updated_at`; deletions are tombstones (`qty: 0`) so a deletion
+  is not resurrected by the other side.
+- **Conflict:** the item with the newer `updated_at` wins; if the timestamps are equal, the higher `qty`
+  wins and the user sees nothing (this is a shopping list, not a ledger).
+- **Offline:** the app writes locally first and flushes when it has a connection; the response is the
+  merged truth.
+
+### What the site needs to do (for the parent to pass to the site agent)
+
+1. Publish `schema_version` in `page.json` (integer).
+2. Publish `/.well-known/assetlinks.json` and `/.well-known/apple-app-site-association`.
+3. Add `url` (store product page) and `image_thumb` to each offer in `page.json`.
+4. Add the basket endpoints above (or say no, and the app ships read-only).
+5. Keep the locale keys in one place the app can diff against.
+
+### What is not built yet, and roughly how long
+
+| Work | Why it matters | Estimate |
+|---|---|---|
+| Release APK artifact on CI + install notes | the first thing Ahmed can hold | done in this slice (`docs/INSTALL.md`) |
+| Basket sync (L2) client + tests | the "linked products" promise | 1–1.5 days, plus the site endpoint |
+| Deep links with assetlinks/AASA + unknown-link fallback | L3 | 0.5 day after the site files exist |
+| Share sheet producing web links | L5 | 0.5 day |
+| Rubi (AI assistant) | the site's most important feature | blocked on the site's paid Workers plan |
+| Price alerts and notifications | next feature users ask for | 2–3 days |
+| iOS on a real device | TestFlight needs Ahmed's Apple account ($99/yr) | blocked on his decision |
+
 ## 14. Open questions for the reviewers
 
 1. Is `Isolate.run` per refresh the right granularity, or should the app keep a long-lived isolate for parse + index + filter?
