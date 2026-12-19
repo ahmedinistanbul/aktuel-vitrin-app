@@ -105,7 +105,10 @@ jobs:
   build-android:
     name: build android
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The job keeps a wider bound than its emulator step: a step that times out
+    # fails the job (ignored by continue-on-error), while a job that times out
+    # cancels the whole workflow, which is what turned every run red.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -163,7 +166,10 @@ jobs:
     continue-on-error: true
     if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The job keeps a wider bound than its emulator step: a step that times out
+    # fails the job (ignored by continue-on-error), while a job that times out
+    # cancels the whole workflow, which is what turned every run red.
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -182,6 +188,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Run the device flow test in profile mode
+        timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
@@ -194,7 +201,7 @@ jobs:
           disable-animations: true
           # 10 minutes is generous for a KVM-accelerated x86_64 image; if the device has not
           # appeared by then the job must fail fast instead of eating its whole timeout.
-          emulator-boot-timeout: 600
+          emulator-boot-timeout: 480
           # `swiftshader_indirect` was removed from recent emulator builds and the process died
           # on launch ("device 'emulator-5554' not found"), so use the current software GPU mode.
           emulator-options: -no-snapshot -no-window -gpu swiftshader -accel on -noaudio -no-boot-anim -camera-back none
