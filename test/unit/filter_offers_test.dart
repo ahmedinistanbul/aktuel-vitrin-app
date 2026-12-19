@@ -43,9 +43,15 @@ void main() {
   });
 
   test('discount tiers are minimums, and an offer without a discount never matches', () {
-    expect(const OfferFilter(discount: DiscountTier.thirty).apply(catalog).map((o) => o.id), ['a', 'c']);
+    expect(const OfferFilter(discount: DiscountTier.thirty).apply(catalog).map((o) => o.id), [
+      'a',
+      'c',
+    ]);
     expect(const OfferFilter(discount: DiscountTier.fifty).apply(catalog).map((o) => o.id), ['a']);
-    expect(const OfferFilter(discount: DiscountTier.twenty).apply(catalog).map((o) => o.id), ['a', 'c']);
+    expect(const OfferFilter(discount: DiscountTier.twenty).apply(catalog).map((o) => o.id), [
+      'a',
+      'c',
+    ]);
   });
 
   test('price bands are half-open so a boundary belongs to one band only', () {
@@ -56,18 +62,24 @@ void main() {
   });
 
   test('sorting: biggest discount first, then cheapest, priciest, best match', () {
-    expect(
-      const OfferFilter(sort: OfferSort.discount).apply(catalog).map((o) => o.id),
-      ['a', 'c', 'b', 'd'],
-    );
-    expect(
-      const OfferFilter(sort: OfferSort.cheapest).apply(catalog).map((o) => o.id),
-      ['b', 'd', 'a', 'c'],
-    );
-    expect(
-      const OfferFilter(sort: OfferSort.priciest).apply(catalog).map((o) => o.id),
-      ['c', 'a', 'd', 'b'],
-    );
+    expect(const OfferFilter(sort: OfferSort.discount).apply(catalog).map((o) => o.id), [
+      'a',
+      'c',
+      'b',
+      'd',
+    ]);
+    expect(const OfferFilter(sort: OfferSort.cheapest).apply(catalog).map((o) => o.id), [
+      'b',
+      'd',
+      'a',
+      'c',
+    ]);
+    expect(const OfferFilter(sort: OfferSort.priciest).apply(catalog).map((o) => o.id), [
+      'c',
+      'a',
+      'd',
+      'b',
+    ]);
     // Smart = discount first, then price, so the undiscounted offer lands last.
     expect(const OfferFilter().apply(catalog).last.id, 'd');
   });

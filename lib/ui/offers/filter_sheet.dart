@@ -76,9 +76,7 @@ class _FilterSheetState extends State<FilterSheet> {
               padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.md, Insets.sm, Insets.sm),
               child: Row(
                 children: [
-                  Expanded(
-                    child: Text(l10n.filters, style: theme.textTheme.titleLarge),
-                  ),
+                  Expanded(child: Text(l10n.filters, style: theme.textTheme.titleLarge)),
                   TextButton(
                     onPressed: () => setState(() => _draft = OfferFilter(sort: _draft.sort)),
                     child: Text(l10n.clearAll),
@@ -224,9 +222,7 @@ class _Chip extends StatelessWidget {
       color: selected ? AppTheme.brandLime : Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: Radii.pill,
-        side: BorderSide(
-          color: selected ? AppTheme.brandGreen : const Color(0xFFE3E1D8),
-        ),
+        side: BorderSide(color: selected ? AppTheme.brandGreen : const Color(0xFFE3E1D8)),
       ),
       child: InkWell(
         borderRadius: Radii.pill,

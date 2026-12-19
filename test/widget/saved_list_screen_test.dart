@@ -29,10 +29,12 @@ final class _Repository implements OffersRepository {
 
 void main() {
   testWidgets('lists the saved offers with their quantities', (tester) async {
-    final snapshot = snapshotWith(parseFixture([
-      row(price: 100, image: ''),
-      row(id: 'bim-2', store: 'bim', title: 'Süt', price: 40, image: ''),
-    ]).offers);
+    final snapshot = snapshotWith(
+      parseFixture([
+        row(price: 100, image: ''),
+        row(id: 'bim-2', store: 'bim', title: 'Süt', price: 40, image: ''),
+      ]).offers,
+    );
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
@@ -65,9 +67,7 @@ void main() {
       ProviderScope(
         overrides: [
           offersRepositoryProvider.overrideWithValue(_Repository(snapshot)),
-          savedListProvider.overrideWith(
-            () => FakeSavedListNotifier(const []),
-          ),
+          savedListProvider.overrideWith(() => FakeSavedListNotifier(const [])),
         ],
         child: const MaterialApp(
           locale: Locale('en'),

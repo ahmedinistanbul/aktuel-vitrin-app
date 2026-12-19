@@ -60,7 +60,13 @@ Future<void> _loadFonts() async {
 
 OffersSnapshot _snapshot() {
   final rows = [
-    row(price: 299.9, oldPrice: 599.8, discount: 50, image: 'https://images.ceptesok.com/fixtures/sok.jpg', unitPrice: {'value': 74.75, 'unit': 'L'}),
+    row(
+      price: 299.9,
+      oldPrice: 599.8,
+      discount: 50,
+      image: 'https://images.ceptesok.com/fixtures/sok.jpg',
+      unitPrice: {'value': 74.75, 'unit': 'L'},
+    ),
     row(
       id: 'bim-2',
       store: 'bim',

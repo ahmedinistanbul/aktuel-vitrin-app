@@ -64,11 +64,8 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: AppTheme.page,
-      builder: (context) => FilterSheet(
-        filter: current,
-        offers: offers,
-        languageCode: languageCode,
-      ),
+      builder: (context) =>
+          FilterSheet(filter: current, offers: offers, languageCode: languageCode),
     );
     if (picked != null) {
       ref.read(offerFilterProvider.notifier).apply(picked);
@@ -91,9 +88,7 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
             tooltip: l10n.searchHint,
             onPressed: () => context.push(Routes.search),
           ),
-          _BasketAction(
-            onTap: () => context.push(Routes.savedList),
-          ),
+          _BasketAction(onTap: () => context.push(Routes.savedList)),
           IconButton(
             icon: const Icon(Icons.tune),
             tooltip: l10n.filters,
@@ -288,7 +283,6 @@ class _ReadyView extends ConsumerWidget {
       ],
     );
   }
-
 }
 
 class _Notice extends StatelessWidget {
@@ -342,7 +336,9 @@ class _FilterStrip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
         children: [
           _Pill(
-            label: filter.activeCount == 0 ? l10n.filters : '${l10n.filters} · ${filter.activeCount}',
+            label: filter.activeCount == 0
+                ? l10n.filters
+                : '${l10n.filters} · ${filter.activeCount}',
             icon: Icons.tune,
             selected: filter.activeCount > 0,
             onTap: onOpenFilters,

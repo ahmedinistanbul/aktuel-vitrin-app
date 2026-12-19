@@ -69,7 +69,11 @@ final class SavedListScreen extends ConsumerWidget {
                       padding: const EdgeInsets.all(Insets.md),
                       child: Row(
                         children: [
-                          SafeProductImage(url: line.offer.image, size: 56, label: line.offer.title),
+                          SafeProductImage(
+                            url: line.offer.image,
+                            size: 56,
+                            label: line.offer.title,
+                          ),
                           const SizedBox(width: Insets.md),
                           Expanded(
                             child: Column(
@@ -97,9 +101,8 @@ final class SavedListScreen extends ConsumerWidget {
                             onMinus: () => ref
                                 .read(savedListProvider.notifier)
                                 .setQuantity(line.item.offerId, line.item.quantity - 1),
-                            onPlus: () => ref
-                                .read(savedListProvider.notifier)
-                                .add(line.item.offerId),
+                            onPlus: () =>
+                                ref.read(savedListProvider.notifier).add(line.item.offerId),
                           ),
                         ],
                       ),
@@ -116,9 +119,7 @@ final class SavedListScreen extends ConsumerWidget {
                     child: ListTile(
                       leading: const Icon(Icons.storefront, color: AppTheme.brandGreen),
                       title: Text(StoreCatalog.nameOf(chain.store), style: text.titleSmall),
-                      subtitle: chain.isComplete
-                          ? null
-                          : Text(l10n.missingItems(chain.missing)),
+                      subtitle: chain.isComplete ? null : Text(l10n.missingItems(chain.missing)),
                       trailing: Text(
                         Bidi.isolate(PriceFormat.format(chain.total, locale)),
                         style: text.titleMedium?.copyWith(

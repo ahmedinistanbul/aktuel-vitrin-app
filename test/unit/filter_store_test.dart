@@ -36,9 +36,8 @@ void main() {
   });
 
   test('an unknown enum name falls back to the default', () async {
-    File('${directory.path}/offer_filter.json').writeAsStringSync(
-      '{"schemaVersion": 1, "store": "sok", "sort": "nonsense"}',
-    );
+    File('${directory.path}/offer_filter.json')
+        .writeAsStringSync('{"schemaVersion": 1, "store": "sok", "sort": "nonsense"}');
     final read = await FilterStore(directory: directory).read();
     expect(read?.store, 'sok');
     expect(read?.sort, OfferSort.smart);

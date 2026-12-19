@@ -4,14 +4,8 @@ import 'package:aktuel_vitrin_app/domain/entities/saved_item.dart';
 import 'package:aktuel_vitrin_app/domain/usecases/list_totals.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Offer _offer(String id, String store, double price) => Offer(
-  id: id,
-  title: id,
-  store: store,
-  category: 'cleaning',
-  price: price,
-  image: '',
-);
+Offer _offer(String id, String store, double price) =>
+    Offer(id: id, title: id, store: store, category: 'cleaning', price: price, image: '');
 
 void main() {
   final offers = [
@@ -48,10 +42,7 @@ void main() {
   });
 
   test('complete baskets rank before incomplete ones, then by price', () {
-    final items = [
-      const SavedItem(offerId: 'bim-milk'),
-      const SavedItem(offerId: 'bim-bread'),
-    ];
+    final items = [const SavedItem(offerId: 'bim-milk'), const SavedItem(offerId: 'bim-bread')];
     final totals = ListTotals.perChain(items, offers);
     expect(totals.first.store, 'bim');
     expect(ListTotals.cheapestComplete(items, offers)?.store, 'bim');

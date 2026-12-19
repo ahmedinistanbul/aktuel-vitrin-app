@@ -46,10 +46,7 @@ final class OfferDetailScreen extends ConsumerWidget {
         : 'https://${StoreLink.siteHost}/offer/${offer.id}/';
     final discount = offer.discountPercent?.round();
     return Scaffold(
-      appBar: AppBar(
-        title: Text(StoreCatalog.nameOf(offer.store)),
-        leading: const BackButton(),
-      ),
+      appBar: AppBar(title: Text(StoreCatalog.nameOf(offer.store)), leading: const BackButton()),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.lg, Insets.lg, Insets.xxl),
         children: [
@@ -170,10 +167,7 @@ final class OfferDetailScreen extends ConsumerWidget {
                     Row(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: Insets.sm,
-                            vertical: 2,
-                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Insets.sm, vertical: 2),
                           decoration: const BoxDecoration(
                             color: AppTheme.brandLime,
                             borderRadius: Radii.pill,
@@ -185,10 +179,7 @@ final class OfferDetailScreen extends ConsumerWidget {
                         ),
                         const SizedBox(width: Insets.sm),
                         Expanded(
-                          child: Text(
-                            StoreCatalog.nameOf(cheaper.store),
-                            style: text.titleSmall,
-                          ),
+                          child: Text(StoreCatalog.nameOf(cheaper.store), style: text.titleSmall),
                         ),
                       ],
                     ),
@@ -217,7 +208,8 @@ final class OfferDetailScreen extends ConsumerWidget {
                 child: OutlinedButton.icon(
                   onPressed: () => SharePlus.instance.share(
                     ShareParams(
-                      text: '${offer.title} — ${Bidi.isolate(PriceFormat.format(offer.price, locale))}\n$webUrl',
+                      text:
+                          '${offer.title} — ${Bidi.isolate(PriceFormat.format(offer.price, locale))}\n$webUrl',
                       subject: offer.title,
                     ),
                   ),
@@ -264,11 +256,7 @@ class _FactRow extends StatelessWidget {
           Expanded(child: Text(label, style: text.bodySmall)),
           const SizedBox(width: Insets.md),
           Flexible(
-            child: Text(
-              value,
-              textAlign: TextAlign.end,
-              style: text.titleSmall,
-            ),
+            child: Text(value, textAlign: TextAlign.end, style: text.titleSmall),
           ),
         ],
       ),

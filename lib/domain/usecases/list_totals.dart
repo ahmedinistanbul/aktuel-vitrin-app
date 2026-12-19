@@ -58,11 +58,10 @@ abstract final class ListTotals {
           missing: lines - entry.value.covered,
         ),
     ];
-    return result
-      ..sort((a, b) {
-        if (a.isComplete != b.isComplete) return a.isComplete ? -1 : 1;
-        return a.total.compareTo(b.total);
-      });
+    return result..sort((a, b) {
+      if (a.isComplete != b.isComplete) return a.isComplete ? -1 : 1;
+      return a.total.compareTo(b.total);
+    });
   }
 
   /// The sum of the list at the chain that carries all of it, or `null` when no

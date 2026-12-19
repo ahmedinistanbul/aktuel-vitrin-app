@@ -85,7 +85,10 @@ final class OfferFilter {
 
   /// Whether any restriction beyond ordering is active.
   bool get isNarrowed =>
-      store.isNotEmpty || category.isNotEmpty || discount != DiscountTier.any || price != PriceBand.any;
+      store.isNotEmpty ||
+      category.isNotEmpty ||
+      discount != DiscountTier.any ||
+      price != PriceBand.any;
 
   /// Number of active restrictions, shown on the filter button.
   int get activeCount => [
@@ -133,11 +136,11 @@ final class OfferFilter {
     final kept = offers.where(matches).toList(growable: false);
     final sorted = [...kept]
       ..sort(switch (sort) {
-      OfferSort.smart => _bySmart,
-      OfferSort.discount => (a, b) => (b.discountPercent ?? 0).compareTo(a.discountPercent ?? 0),
-      OfferSort.cheapest => (a, b) => a.price.compareTo(b.price),
-      OfferSort.priciest => (a, b) => b.price.compareTo(a.price),
-    });
+        OfferSort.smart => _bySmart,
+        OfferSort.discount => (a, b) => (b.discountPercent ?? 0).compareTo(a.discountPercent ?? 0),
+        OfferSort.cheapest => (a, b) => a.price.compareTo(b.price),
+        OfferSort.priciest => (a, b) => b.price.compareTo(a.price),
+      });
     return sorted;
   }
 

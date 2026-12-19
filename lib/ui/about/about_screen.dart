@@ -24,9 +24,7 @@ final class AboutScreen extends ConsumerWidget {
     final theme = Theme.of(context);
 
     final ready = state is OffersReady ? state : null;
-    final stores = ready == null
-        ? 0
-        : ready.offers.map((offer) => offer.store).toSet().length;
+    final stores = ready == null ? 0 : ready.offers.map((offer) => offer.store).toSet().length;
     final downloaded = ready == null
         ? null
         : DateFormat.yMMMd(locale).add_Hm().format(ready.fetchedAt.toLocal());
@@ -40,11 +38,7 @@ final class AboutScreen extends ConsumerWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(12),
-                child: Image.asset(
-                  'assets/branding/app_icon.png',
-                  width: 56,
-                  height: 56,
-                ),
+                child: Image.asset('assets/branding/app_icon.png', width: 56, height: 56),
               ),
               const SizedBox(width: 14),
               Expanded(
@@ -53,10 +47,7 @@ final class AboutScreen extends ConsumerWidget {
                   children: [
                     Text(l10n.appTitle, style: theme.textTheme.titleLarge),
                     const SizedBox(height: 2),
-                    Text(
-                      l10n.appVersion(AppInfo.version),
-                      style: theme.textTheme.bodySmall,
-                    ),
+                    Text(l10n.appVersion(AppInfo.version), style: theme.textTheme.bodySmall),
                   ],
                 ),
               ),

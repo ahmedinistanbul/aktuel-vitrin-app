@@ -18,9 +18,6 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-
-
-
 /// One offer as a card in the two-column grid.
 ///
 /// The card carries the three things a shopper decides on: how big the discount
@@ -97,106 +94,106 @@ class _OfferCardState extends ConsumerState<OfferCard> {
     final discount = offer.discountPercent?.round();
     final oldPrice = offer.oldPrice;
     return RepaintBoundary(
-      child: Card(
-        clipBehavior: Clip.antiAlias,
-        child: InkWell(
-          onTap: widget.onTap,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    ColoredBox(
-                      color: const Color(0xFFF3F2EC),
-                      child: Center(
-                        child: SafeProductImage(
-                          url: offer.image,
-                          size: OfferCard.imageSize,
-                          label: offer.title,
-                        ),
-                      ),
-                    ),
-                    if (discount != null && discount > 0)
-                      PositionedDirectional(
-                        top: Insets.sm,
-                        start: Insets.sm,
-                        child: _DiscountBadge(percent: discount),
-                      ),
-                    PositionedDirectional(
-                      top: Insets.sm,
-                      end: Insets.sm,
-                      child: StoreBadge(
-                        slug: offer.store,
-                        storeName: StoreCatalog.nameOf(offer.store),
-                      ),
-                    ),
-                    PositionedDirectional(
-                      bottom: Insets.sm,
-                      end: Insets.sm,
-                      child: _AddButton(offerId: offer.id),
-                    ),
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(Insets.md, Insets.sm, Insets.md, Insets.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      offer.title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-                    ),
-                    const SizedBox(height: Insets.xs),
-                    Text(
-                      CategoryCatalog.labelOf(offer.category, widget.languageCode),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: text.bodySmall,
-                    ),
-                    const SizedBox(height: Insets.sm),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.end,
+          child: Card(
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: widget.onTap,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: Stack(
+                      fit: StackFit.expand,
                       children: [
-                        Flexible(
-                          child: Text(
-                            Bidi.isolate(PriceFormat.format(offer.price, locale)),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: text.titleMedium?.copyWith(
-                              color: AppTheme.brandGreen,
-                              fontWeight: FontWeight.w700,
+                        ColoredBox(
+                          color: const Color(0xFFF3F2EC),
+                          child: Center(
+                            child: SafeProductImage(
+                              url: offer.image,
+                              size: OfferCard.imageSize,
+                              label: offer.title,
                             ),
                           ),
                         ),
-                        if (oldPrice != null) ...[
-                          const SizedBox(width: Insets.xs + 2),
-                          Flexible(
-                            child: Text(
-                              Bidi.isolate(PriceFormat.format(oldPrice, locale)),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: text.bodySmall?.copyWith(
-                                decoration: TextDecoration.lineThrough,
-                                color: AppTheme.muted,
-                              ),
-                            ),
+                        if (discount != null && discount > 0)
+                          PositionedDirectional(
+                            top: Insets.sm,
+                            start: Insets.sm,
+                            child: _DiscountBadge(percent: discount),
                           ),
-                        ],
+                        PositionedDirectional(
+                          top: Insets.sm,
+                          end: Insets.sm,
+                          child: StoreBadge(
+                            slug: offer.store,
+                            storeName: StoreCatalog.nameOf(offer.store),
+                          ),
+                        ),
+                        PositionedDirectional(
+                          bottom: Insets.sm,
+                          end: Insets.sm,
+                          child: _AddButton(offerId: offer.id),
+                        ),
                       ],
                     ),
-                  ],
-                ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(Insets.md, Insets.sm, Insets.md, Insets.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          offer.title,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                        ),
+                        const SizedBox(height: Insets.xs),
+                        Text(
+                          CategoryCatalog.labelOf(offer.category, widget.languageCode),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: text.bodySmall,
+                        ),
+                        const SizedBox(height: Insets.sm),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                Bidi.isolate(PriceFormat.format(offer.price, locale)),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: text.titleMedium?.copyWith(
+                                  color: AppTheme.brandGreen,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            if (oldPrice != null) ...[
+                              const SizedBox(width: Insets.xs + 2),
+                              Flexible(
+                                child: Text(
+                                  Bidi.isolate(PriceFormat.format(oldPrice, locale)),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: text.bodySmall?.copyWith(
+                                    decoration: TextDecoration.lineThrough,
+                                    color: AppTheme.muted,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
-      ),
-    )
+        )
         .animate()
         .fadeIn(
           duration: Motion.normal,

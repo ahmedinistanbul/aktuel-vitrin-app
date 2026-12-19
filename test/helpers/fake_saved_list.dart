@@ -2,7 +2,6 @@ import 'package:aktuel_vitrin_app/domain/entities/saved_item.dart';
 import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-
 // ignore_for_file: public_member_api_docs
 
 /// An in-memory shopping list for widget tests and screenshots.
