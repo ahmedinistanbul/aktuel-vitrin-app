@@ -29,6 +29,32 @@ jobs:
             exit 1
           fi
 
+  permissions:
+    name: permission diff
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fail on a new Android permission
+        run: |
+          set -euo pipefail
+          chmod +x tool/check_permissions.sh
+          tool/check_permissions.sh
+
+  advisories:
+    name: dependency advisories
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan pubspec.lock with osv-scanner
+        run: |
+          set -euo pipefail
+          curl -sSfL -o /tmp/osv-scanner \
+            https://github.com/google/osv-scanner/releases/latest/download/osv-scanner_linux_amd64
+          chmod +x /tmp/osv-scanner
+          /tmp/osv-scanner --lockfile=pubspec.lock --format=table
+
   analyze:
     name: analyze
     runs-on: ubuntu-latest
@@ -58,6 +84,8 @@ jobs:
       - run: flutter pub get
       - name: Run tests with coverage
         run: flutter test --coverage
+      - name: Golden tests (RTL and LTR screens)
+        run: flutter test test/goldens --reporter=compact
       - name: Enforce coverage floor
         run: |
           set -euo pipefail
