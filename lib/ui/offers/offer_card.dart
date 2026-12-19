@@ -50,6 +50,9 @@ final class OfferCard extends ConsumerStatefulWidget {
   /// Cards this far down the list warm their image before it is scrolled into view.
   static const int prefetchLimit = 6;
 
+  /// The square the card draws its photo in, in logical pixels.
+  static const double imageSize = 108;
+
   @override
   ConsumerState<OfferCard> createState() => _OfferCardState();
 }
@@ -66,14 +69,16 @@ class _OfferCardState extends ConsumerState<OfferCard> {
         final offer = widget.offer;
         if (offer.image.isEmpty || !ImageHosts.isAllowed(offer.image)) return;
         if (SafeProductImage.debugImagesEnabled) return;
-        // Decode at the size the card will draw, not at the full CDN resolution:
-        // an unbounded precache would hold 3840px images in memory.
+        // Decode at the size the card will draw, never at the CDN's full
+        // resolution: an unbounded precache would hold 3840px images in memory.
         final dpr = MediaQuery.devicePixelRatioOf(context);
+        final decode = (OfferCard.imageSize * dpr).round();
         unawaited(
           precacheImage(
             ResizeImage(
               CachedNetworkImageProvider(offer.image, cacheManager: ProductImageCache.manager),
-              width: (108 * dpr).round(),
+              width: decode,
+              height: decode,
             ),
             context,
           ),
@@ -106,7 +111,11 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                     ColoredBox(
                       color: const Color(0xFFF3F2EC),
                       child: Center(
-                        child: SafeProductImage(url: offer.image, size: 108, label: offer.title),
+                        child: SafeProductImage(
+                          url: offer.image,
+                          size: OfferCard.imageSize,
+                          label: offer.title,
+                        ),
                       ),
                     ),
                     if (discount != null && discount > 0)
