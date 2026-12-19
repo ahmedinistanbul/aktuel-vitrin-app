@@ -42,5 +42,6 @@
   "categories": "دسته‌ها",
   "discount": "تخفیف",
   "price": "قیمت",
-  "discountFrom": "{percent}%+"
+  "discountFrom": "{percent}%+",
+  "share": "اشتراک"
 }

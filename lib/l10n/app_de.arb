@@ -42,5 +42,6 @@
   "categories": "Kategorien",
   "discount": "Rabatt",
   "price": "Preis",
-  "discountFrom": "{percent}%+"
+  "discountFrom": "{percent}%+",
+  "share": "Teilen"
 }

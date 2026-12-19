@@ -42,5 +42,6 @@
   "categories": "اقسام",
   "discount": "رعایت",
   "price": "قیمت",
-  "discountFrom": "{percent}%+"
+  "discountFrom": "{percent}%+",
+  "share": "شیئر"
 }

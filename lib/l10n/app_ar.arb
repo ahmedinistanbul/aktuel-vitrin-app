@@ -42,5 +42,6 @@
   "categories": "الأقسام",
   "discount": "الخصم",
   "price": "السعر",
-  "discountFrom": "{percent}%+"
+  "discountFrom": "{percent}%+",
+  "share": "مشاركة"
 }

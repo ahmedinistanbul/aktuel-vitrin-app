@@ -1,16 +1,20 @@
+import 'package:aktuel_vitrin_app/app/theme.dart';
 import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/usecases/cheaper_alternative.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
+import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
 import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
 import 'package:aktuel_vitrin_app/ui/shared/price_format.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
+import 'package:aktuel_vitrin_app/ui/shared/store_badge.dart';
 import 'package:aktuel_vitrin_app/ui/shared/store_link.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 /// A single offer, rendered from the catalog already on the device.
 final class OfferDetailScreen extends ConsumerWidget {
@@ -36,81 +40,167 @@ final class OfferDetailScreen extends ConsumerWidget {
     final cheaper = CheaperAlternative.find(offers, offer);
     final theme = Theme.of(context);
     final text = theme.textTheme;
+    final locale = Localizations.localeOf(context);
+    final webUrl = offer.storeUrl.isNotEmpty
+        ? offer.storeUrl
+        : 'https://${StoreLink.siteHost}/offer/${offer.id}/';
+    final discount = offer.discountPercent?.round();
     return Scaffold(
-      appBar: AppBar(title: Text(StoreCatalog.nameOf(offer.store))),
+      appBar: AppBar(
+        title: Text(StoreCatalog.nameOf(offer.store)),
+        leading: const BackButton(),
+      ),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(Insets.lg, Insets.lg, Insets.lg, Insets.xxl),
         children: [
-          Center(
-            child: SafeProductImage(url: offer.image, size: 200, label: offer.title),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(Insets.md),
+              child: Stack(
+                children: [
+                  Center(
+                    child: SafeProductImage(url: offer.image, size: 220, label: offer.title),
+                  ),
+                  if (discount != null && discount > 0)
+                    PositionedDirectional(
+                      top: 0,
+                      start: 0,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: Insets.md,
+                          vertical: Insets.xs,
+                        ),
+                        decoration: const BoxDecoration(
+                          color: AppTheme.brandLime,
+                          borderRadius: Radii.pill,
+                        ),
+                        child: Text(
+                          '−$discount%',
+                          style: text.titleSmall?.copyWith(
+                            color: AppTheme.brandGreen,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
+            ),
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: Insets.lg),
           Text(offer.title, style: text.headlineSmall),
-          const SizedBox(height: 6),
-          if (offer.brand.isNotEmpty)
-            Text(offer.brand, style: text.bodyMedium?.copyWith(color: theme.colorScheme.outline)),
-          const SizedBox(height: 16),
+          const SizedBox(height: Insets.xs),
           Row(
             children: [
+              StoreBadge(slug: offer.store, storeName: StoreCatalog.nameOf(offer.store)),
+              const SizedBox(width: Insets.sm),
+              Expanded(
+                child: Text(
+                  CategoryCatalog.labelOf(offer.category, locale.languageCode),
+                  style: text.bodySmall,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: Insets.lg),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
               Text(
-                PriceFormat.format(offer.price, Localizations.localeOf(context)),
-                style: text.headlineMedium?.copyWith(
-                  color: theme.colorScheme.primary,
+                Bidi.isolate(PriceFormat.format(offer.price, locale)),
+                style: text.displaySmall?.copyWith(
+                  color: AppTheme.brandGreen,
                   fontWeight: FontWeight.w700,
                 ),
               ),
               if (offer.oldPrice != null) ...[
-                const SizedBox(width: 10),
-                Text(
-                  PriceFormat.format(offer.oldPrice!, Localizations.localeOf(context)),
-                  style: text.bodyMedium?.copyWith(
-                    decoration: TextDecoration.lineThrough,
-                    color: theme.colorScheme.outline,
+                const SizedBox(width: Insets.md),
+                Padding(
+                  padding: const EdgeInsets.only(bottom: Insets.sm),
+                  child: Text(
+                    Bidi.isolate(PriceFormat.format(offer.oldPrice!, locale)),
+                    style: text.titleMedium?.copyWith(
+                      decoration: TextDecoration.lineThrough,
+                      color: AppTheme.muted,
+                    ),
                   ),
                 ),
               ],
             ],
           ),
-          const SizedBox(height: 20),
-          _FactRow(label: l10n.fieldStore, value: StoreCatalog.nameOf(offer.store)),
-          _FactRow(
-            label: l10n.fieldCategory,
-            value: CategoryCatalog.labelOf(
-              offer.category,
-              Localizations.localeOf(context).languageCode,
+          if (offer.unitPrice != null) ...[
+            const SizedBox(height: Insets.xs),
+            Text(
+              Bidi.isolate(
+                PriceFormat.perUnit(offer.unitPrice!.value, offer.unitPrice!.unit, locale),
+              ),
+              style: text.bodyMedium?.copyWith(color: AppTheme.muted),
+            ),
+          ],
+          const SizedBox(height: Insets.lg),
+          Card(
+            child: Column(
+              children: [
+                _FactRow(label: l10n.fieldStore, value: StoreCatalog.nameOf(offer.store)),
+                const Divider(height: 1),
+                _FactRow(
+                  label: l10n.fieldCategory,
+                  value: CategoryCatalog.labelOf(offer.category, locale.languageCode),
+                ),
+                if (offer.unitPrice != null) ...[
+                  const Divider(height: 1),
+                  _FactRow(
+                    label: l10n.fieldUnitPrice,
+                    value: Bidi.isolate(
+                      PriceFormat.perUnit(offer.unitPrice!.value, offer.unitPrice!.unit, locale),
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
-          if (offer.unitPrice != null)
-            _FactRow(
-              label: l10n.fieldUnitPrice,
-              value: Bidi.isolate(
-                PriceFormat.perUnit(
-                  offer.unitPrice!.value,
-                  offer.unitPrice!.unit,
-                  Localizations.localeOf(context),
-                ),
-              ),
-            ),
           if (cheaper != null) ...[
-            const SizedBox(height: 16),
+            const SizedBox(height: Insets.lg),
             Card(
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.all(Insets.md),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(l10n.cheaperTitle, style: text.labelMedium),
-                    const SizedBox(height: 4),
-                    Text(StoreCatalog.nameOf(cheaper.store), style: text.titleSmall),
-                    const SizedBox(height: 2),
+                    Row(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: Insets.sm,
+                            vertical: 2,
+                          ),
+                          decoration: const BoxDecoration(
+                            color: AppTheme.brandLime,
+                            borderRadius: Radii.pill,
+                          ),
+                          child: Text(
+                            l10n.cheaperTitle,
+                            style: text.labelMedium?.copyWith(color: AppTheme.brandGreen),
+                          ),
+                        ),
+                        const SizedBox(width: Insets.sm),
+                        Expanded(
+                          child: Text(
+                            StoreCatalog.nameOf(cheaper.store),
+                            style: text.titleSmall,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: Insets.sm),
                     Text(cheaper.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: Insets.xs),
                     Text(
                       Bidi.isolate(
                         PriceFormat.perUnit(
                           cheaper.unitPrice!.value,
                           cheaper.unitPrice!.unit,
-                          Localizations.localeOf(context),
+                          locale,
                         ),
                       ),
                       style: text.bodySmall,
@@ -120,16 +210,37 @@ final class OfferDetailScreen extends ConsumerWidget {
               ),
             ),
           ],
-          const SizedBox(height: 24),
-          FilledButton.icon(
-            onPressed: () => StoreLink.open(
-              offer.storeUrl.isNotEmpty
-                  ? offer.storeUrl
-                  : 'https://$StoreLink.siteHost/offer/${offer.id}/',
-              context,
-            ),
-            icon: const Icon(Icons.open_in_new),
-            label: Text(l10n.openStore),
+          const SizedBox(height: Insets.xl),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton.icon(
+                  onPressed: () => SharePlus.instance.share(
+                    ShareParams(
+                      text: '${offer.title} — ${Bidi.isolate(PriceFormat.format(offer.price, locale))}\n$webUrl',
+                      subject: offer.title,
+                    ),
+                  ),
+                  icon: const Icon(Icons.ios_share),
+                  label: Text(l10n.share),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size.fromHeight(48),
+                    side: const BorderSide(color: AppTheme.brandGreen),
+                    foregroundColor: AppTheme.brandGreen,
+                    shape: const RoundedRectangleBorder(borderRadius: Radii.card),
+                  ),
+                ),
+              ),
+              const SizedBox(width: Insets.md),
+              Expanded(
+                flex: 2,
+                child: FilledButton.icon(
+                  onPressed: () => StoreLink.open(webUrl, context),
+                  icon: const Icon(Icons.open_in_new),
+                  label: Text(l10n.openStore),
+                ),
+              ),
+            ],
           ),
         ],
       ),
@@ -145,22 +256,18 @@ class _FactRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final text = Theme.of(context).textTheme;
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
+      padding: const EdgeInsets.symmetric(horizontal: Insets.md, vertical: Insets.md),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            label,
-            style: Theme.of(context).textTheme.bodySmall
-                ?.copyWith(color: Theme.of(context).colorScheme.outline),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
+          Expanded(child: Text(label, style: text.bodySmall)),
+          const SizedBox(width: Insets.md),
+          Flexible(
             child: Text(
               value,
               textAlign: TextAlign.end,
-              style: Theme.of(context).textTheme.bodyMedium,
+              style: text.titleSmall,
             ),
           ),
         ],

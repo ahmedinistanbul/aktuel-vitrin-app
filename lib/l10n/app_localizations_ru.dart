@@ -142,4 +142,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String discountFrom(int percent) {
     return '$percent%+';
   }
+
+  @override
+  String get share => 'Поделиться';
 }

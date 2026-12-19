@@ -42,5 +42,6 @@
   "categories": "Kategoriler",
   "discount": "İndirim",
   "price": "Fiyat",
-  "discountFrom": "%{percent}+"
+  "discountFrom": "%{percent}+",
+  "share": "Paylaş"
 }
