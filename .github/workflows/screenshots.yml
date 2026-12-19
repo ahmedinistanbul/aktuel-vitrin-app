@@ -1,0 +1,90 @@
+name: Screenshots
+
+# Real-device screenshots of the running app, taken on an Android emulator with
+# the live catalog. Manual only: it is slow, it needs a booted emulator, and it
+# never gates a merge.
+
+on:
+  workflow_dispatch:
+
+env:
+  FLUTTER_VERSION: 3.50.3
+  APP_ID: com.aktuelvitrin.aktuel_vitrin_app
+
+jobs:
+  screenshots:
+    name: screenshots (emulator)
+    # An emulator that fails to boot is not a code failure.
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    # The job keeps a wider bound than its emulator step: a step that times out
+    # fails the job, while a job that times out cancels the whole run.
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Build the release APK
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3; do
+            if flutter build apk --release --target-platform android-arm64; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - name: Capture screenshots on the emulator
+        timeout-minutes: 15
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: default
+          arch: x86_64
+          profile: pixel_2
+          cores: 2
+          disable-animations: true
+          emulator-boot-timeout: 480
+          emulator-options: -no-snapshot -no-window -gpu swiftshader -accel on -noaudio -no-boot-anim -camera-back none
+          script: |
+            set -euxo pipefail
+            mkdir -p shots
+            adb install -r build/app/outputs/flutter-apk/app-release.apk
+            # 360dp wide at 1:1 pixels: the width the design is verified at.
+            adb shell wm size 360x760
+            adb shell wm density 160
+            adb shell settings put global window_animation_scale 0
+            adb shell settings put global transition_animation_scale 0
+            adb shell settings put global animator_duration_scale 0
+            adb shell am start -W -n "$APP_ID/.MainActivity"
+            # The catalog comes from the live API: give the first paint time to land.
+            sleep 30
+            adb exec-out screencap -p > shots/home-360.png
+            # Filters: the funnel chip in the header.
+            adb shell input tap 268 140
+            sleep 3
+            adb exec-out screencap -p > shots/filters-360.png
+            adb shell input keyevent KEYCODE_BACK
+            sleep 2
+            # Product page: the first offer card.
+            adb shell input tap 95 240
+            sleep 4
+            adb exec-out screencap -p > shots/product-360.png
+            ls -l shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots-360
+          path: shots/
+          retention-days: 14
