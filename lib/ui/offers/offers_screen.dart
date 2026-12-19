@@ -15,6 +15,8 @@ import 'package:aktuel_vitrin_app/ui/offers/offer_card.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
 import 'package:aktuel_vitrin_app/ui/offers/visible_offers.dart';
+import 'package:aktuel_vitrin_app/ui/shared/chip_bar.dart';
+import 'package:aktuel_vitrin_app/ui/shared/sort_button.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -326,93 +328,37 @@ class _FilterStrip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return SizedBox(
-      height: 44,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
-        children: [
-          _Pill(
-            label: filter.activeCount == 0
-                ? l10n.filters
-                : '${l10n.filters} · ${filter.activeCount}',
-            icon: Icons.tune,
-            selected: filter.activeCount > 0,
-            onTap: onOpenFilters,
-          ),
-          const SizedBox(width: Insets.sm),
-          _Pill(
-            label: switch (filter.sort) {
-              OfferSort.smart => l10n.sortSmart,
-              OfferSort.discount => l10n.sortDiscount,
-              OfferSort.cheapest => l10n.sortCheapest,
-              OfferSort.priciest => l10n.sortPriciest,
-            },
-            icon: Icons.swap_vert,
-            selected: filter.sort != OfferSort.smart,
-            onTap: () {
-              final next = OfferSort.values[(filter.sort.index + 1) % OfferSort.values.length];
-              onSort(next);
-            },
-          ),
-          if (filter.store.isNotEmpty) ...[
-            const SizedBox(width: Insets.sm),
-            _Pill(
-              label: StoreCatalog.nameOf(filter.store),
-              icon: Icons.storefront,
-              selected: true,
-              onTap: onClearStore,
-            ),
+    return ChipBar(
+      children: [
+        VitrinChip(
+          label: filter.activeCount == 0 ? l10n.filters : '${l10n.filters} · ${filter.activeCount}',
+          icon: Icons.tune,
+          selected: filter.activeCount > 0,
+          onTap: onOpenFilters,
+        ),
+        SortButton<OfferSort>(
+          label: switch (filter.sort) {
+            OfferSort.smart => l10n.sortSmart,
+            OfferSort.discount => l10n.sortDiscount,
+            OfferSort.cheapest => l10n.sortCheapest,
+            OfferSort.priciest => l10n.sortPriciest,
+          },
+          options: [
+            (value: OfferSort.smart, label: l10n.sortSmart),
+            (value: OfferSort.discount, label: l10n.sortDiscount),
+            (value: OfferSort.cheapest, label: l10n.sortCheapest),
+            (value: OfferSort.priciest, label: l10n.sortPriciest),
           ],
-        ],
-      ),
-    );
-  }
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({
-    required this.label,
-    required this.icon,
-    required this.selected,
-    required this.onTap,
-  });
-
-  final String label;
-  final IconData icon;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Material(
-        color: selected ? AppTheme.brandGreen : Colors.white,
-        shape: RoundedRectangleBorder(
-          borderRadius: Radii.pill,
-          side: BorderSide(color: selected ? AppTheme.brandGreen : const Color(0xFFE3E1D8)),
+          onSelected: onSort,
         ),
-        child: InkWell(
-          borderRadius: Radii.pill,
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Insets.md, vertical: Insets.sm),
-            child: Row(
-              children: [
-                Icon(icon, size: 16, color: selected ? AppTheme.brandLime : AppTheme.ink),
-                const SizedBox(width: 6),
-                Text(
-                  label,
-                  style: theme.textTheme.labelLarge?.copyWith(
-                    color: selected ? Colors.white : AppTheme.ink,
-                  ),
-                ),
-              ],
-            ),
+        if (filter.store.isNotEmpty)
+          VitrinChip(
+            label: StoreCatalog.nameOf(filter.store),
+            icon: Icons.storefront,
+            selected: true,
+            onTap: onClearStore,
           ),
-        ),
-      ),
+      ],
     );
   }
 }

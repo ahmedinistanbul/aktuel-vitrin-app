@@ -8,6 +8,7 @@ import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
 import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
+import 'package:aktuel_vitrin_app/ui/shared/price_block.dart';
 import 'package:aktuel_vitrin_app/ui/shared/price_format.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
 import 'package:aktuel_vitrin_app/ui/shared/store_badge.dart';
@@ -100,40 +101,11 @@ final class OfferDetailScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: Insets.lg),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Text(
-                Bidi.isolate(PriceFormat.format(offer.price, locale)),
-                style: text.displaySmall?.copyWith(
-                  color: AppTheme.brandGreen,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-              if (offer.oldPrice != null) ...[
-                const SizedBox(width: Insets.md),
-                Padding(
-                  padding: const EdgeInsets.only(bottom: Insets.sm),
-                  child: Text(
-                    Bidi.isolate(PriceFormat.format(offer.oldPrice!, locale)),
-                    style: text.titleMedium?.copyWith(
-                      decoration: TextDecoration.lineThrough,
-                      color: AppTheme.muted,
-                    ),
-                  ),
-                ),
-              ],
-            ],
+          PriceBlock.large(
+            price: offer.price,
+            oldPrice: offer.oldPrice,
+            unitPrice: offer.unitPrice,
           ),
-          if (offer.unitPrice != null) ...[
-            const SizedBox(height: Insets.xs),
-            Text(
-              Bidi.isolate(
-                PriceFormat.perUnit(offer.unitPrice!.value, offer.unitPrice!.unit, locale),
-              ),
-              style: text.bodyMedium?.copyWith(color: AppTheme.muted),
-            ),
-          ],
           const SizedBox(height: Insets.lg),
           Card(
             child: Column(

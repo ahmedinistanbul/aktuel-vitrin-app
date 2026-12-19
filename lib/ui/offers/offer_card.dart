@@ -10,7 +10,7 @@ import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
 import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_cache.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_hosts.dart';
-import 'package:aktuel_vitrin_app/ui/shared/price_format.dart';
+import 'package:aktuel_vitrin_app/ui/shared/price_block.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
 import 'package:aktuel_vitrin_app/ui/shared/store_badge.dart';
 import 'package:cached_network_image/cached_network_image.dart';
@@ -89,7 +89,6 @@ class _OfferCardState extends ConsumerState<OfferCard> {
   @override
   Widget build(BuildContext context) {
     final offer = widget.offer;
-    final locale = Localizations.localeOf(context);
     // Titles are Turkish: they are laid out left to right even in the Arabic UI,
     // so the second line ends where the ellipsis is. They still sit on the
     // reading edge of the interface, which is the right one in Arabic.
@@ -174,43 +173,11 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                           style: VitrinType.label,
                         ),
                         const SizedBox(height: Insets.sm),
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            Flexible(
-                              child: Text(
-                                Bidi.isolate(PriceFormat.format(offer.price, locale)),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: VitrinType.title.copyWith(color: VitrinColors.green),
-                              ),
-                            ),
-                            if (oldPrice != null) ...[
-                              const SizedBox(width: 6),
-                              Flexible(
-                                child: Text(
-                                  Bidi.isolate(PriceFormat.format(oldPrice, locale)),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: VitrinType.label.copyWith(
-                                    decoration: TextDecoration.lineThrough,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ],
+                        PriceBlock.compact(
+                          price: offer.price,
+                          oldPrice: oldPrice,
+                          unitPrice: unitPrice,
                         ),
-                        if (unitPrice != null) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            Bidi.isolate(
-                              PriceFormat.perUnit(unitPrice.value, unitPrice.unit, locale),
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: VitrinType.caption,
-                          ),
-                        ],
                       ],
                     ),
                   ),

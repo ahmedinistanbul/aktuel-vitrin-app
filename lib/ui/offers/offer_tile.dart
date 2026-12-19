@@ -1,8 +1,7 @@
 import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
-import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
-import 'package:aktuel_vitrin_app/ui/shared/price_format.dart';
+import 'package:aktuel_vitrin_app/ui/shared/price_block.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
 import 'package:aktuel_vitrin_app/ui/shared/store_badge.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,7 +24,6 @@ final class OfferTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final text = theme.textTheme;
-    final price = Bidi.isolate(PriceFormat.format(offer.price, Localizations.localeOf(context)));
     final oldPrice = offer.oldPrice;
     return RepaintBoundary(
       child: Card(
@@ -75,27 +73,7 @@ final class OfferTile extends StatelessWidget {
                         ],
                       ),
                       const SizedBox(height: 6),
-                      Row(
-                        children: [
-                          Text(
-                            price,
-                            style: text.titleMedium?.copyWith(
-                              color: theme.colorScheme.primary,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          if (oldPrice != null) ...[
-                            const SizedBox(width: 8),
-                            Text(
-                              PriceFormat.format(oldPrice, Localizations.localeOf(context)),
-                              style: text.bodySmall?.copyWith(
-                                decoration: TextDecoration.lineThrough,
-                                color: theme.colorScheme.outline,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
+                      PriceBlock.row(price: offer.price, oldPrice: oldPrice),
                     ],
                   ),
                 ),
