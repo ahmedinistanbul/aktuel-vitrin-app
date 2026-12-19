@@ -115,7 +115,7 @@ final class OfferCard extends StatelessWidget {
                           const SizedBox(width: Insets.xs + 2),
                           Flexible(
                             child: Text(
-                              PriceFormat.format(oldPrice, locale),
+                              Bidi.isolate(PriceFormat.format(oldPrice, locale)),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: text.bodySmall?.copyWith(

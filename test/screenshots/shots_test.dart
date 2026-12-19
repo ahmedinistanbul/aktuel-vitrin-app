@@ -1,0 +1,163 @@
+// ignore_for_file: public_member_api_docs
+// Renders the review screenshots at the phone width the design is drawn for.
+// Run with: flutter test --update-goldens test/screenshots
+import 'dart:io';
+
+import 'package:aktuel_vitrin_app/app/providers.dart';
+import 'package:aktuel_vitrin_app/app/theme.dart';
+import 'package:aktuel_vitrin_app/core/result.dart';
+import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
+import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
+import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
+import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
+import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/fixtures.dart';
+
+final class _Repository implements OffersRepository {
+  _Repository(this.snapshot);
+
+  final OffersSnapshot snapshot;
+
+  @override
+  Future<Result<OffersSnapshot>> loadCached() async => Success<OffersSnapshot>(snapshot);
+
+  @override
+  Future<RefreshOutcome> refresh() async => RefreshUpdated(snapshot);
+}
+
+Future<void> _loadFonts() async {
+  for (final entry in {
+    'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
+    'NotoSansLatin': 'assets/fonts/NotoSansLatin-Subset.ttf',
+    'NotoNaskhArabic': 'assets/fonts/NotoNaskhArabic-Regular.ttf',
+  }.entries) {
+    final bytes = File(entry.value).readAsBytesSync();
+    final loader = FontLoader(entry.key)..addFont(Future.value(ByteData.sublistView(bytes)));
+    await loader.load();
+  }
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final icons = root == null
+      ? null
+      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons != null && icons.existsSync()) {
+    final loader = FontLoader('MaterialIcons')
+      ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+    await loader.load();
+  }
+}
+
+OffersSnapshot _snapshot() {
+  final rows = [
+    row(price: 299.9, oldPrice: 599.8, discount: 50, image: '', unitPrice: {'value': 74.75, 'unit': 'L'}),
+    row(
+      id: 'bim-2',
+      store: 'bim',
+      category: 'dairy-breakfast',
+      title: 'Süt Tam Yağlı 1 L',
+      brand: 'PINAR',
+      price: 32.5,
+      oldPrice: 65,
+      image: '',
+      discount: 50,
+    ),
+    row(
+      id: 'migros-3',
+      store: 'migros',
+      title: 'Bulaşık Deterjanı Limon 750 ml',
+      price: 89.9,
+      oldPrice: 149.9,
+      image: '',
+      discount: 40,
+    ),
+    row(
+      id: 'a101-4',
+      store: 'a101',
+      category: 'snacks',
+      title: 'Milka Sütlü Çikolata 100 g',
+      brand: 'MILKA',
+      price: 24.5,
+      oldPrice: 49,
+      image: '',
+      discount: 50,
+    ),
+    row(
+      id: 'sok-5',
+      category: 'drinks',
+      title: 'Burn Enerji İçeceği 500 ml',
+      price: 49.9,
+      oldPrice: 100,
+      image: '',
+      discount: 50,
+    ),
+    row(
+      id: 'carrefoursa-6',
+      store: 'carrefoursa',
+      category: 'home-living',
+      title: 'Piknik Sepeti 28 L',
+      price: 149.5,
+      oldPrice: 299,
+      image: '',
+      discount: 50,
+    ),
+  ];
+  return snapshotWith(parseFixture(rows).offers);
+}
+
+Widget _wrap(Widget child, Locale locale) {
+  final snapshot = _snapshot();
+  return ProviderScope(
+    overrides: [offersRepositoryProvider.overrideWithValue(_Repository(snapshot))],
+    child: MaterialApp(
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: AppTheme.light(),
+      home: child,
+    ),
+  );
+}
+
+void _phone(WidgetTester tester) {
+  tester.view.physicalSize = const Size(390, 844) * 2;
+  tester.view.devicePixelRatio = 2;
+  addTearDown(tester.view.reset);
+}
+
+void main() {
+  setUpAll(_loadFonts);
+
+  testWidgets('home ar', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_ar.png'));
+  });
+
+  testWidgets('home en', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('en')));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_en.png'));
+  });
+
+  testWidgets('filters ar', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byIcon(Icons.tune).first);
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(MaterialApp), matchesGoldenFile('images/filters_ar.png'));
+  });
+
+  testWidgets('product ar', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(_wrap(const OfferDetailScreen(offerId: 'sok-1'), const Locale('ar')));
+    await tester.pumpAndSettle();
+    await expectLater(find.byType(OfferDetailScreen), matchesGoldenFile('images/product_ar.png'));
+  });
+}

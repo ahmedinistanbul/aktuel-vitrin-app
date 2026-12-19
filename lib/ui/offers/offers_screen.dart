@@ -98,15 +98,20 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
                 PopupMenuItem<Locale>(value: Locale(code), child: Text(label)),
             ],
           ),
-          IconButton(
-            icon: const Icon(Icons.refresh),
-            tooltip: l10n.retry,
-            onPressed: () => ref.read(offersControllerProvider.notifier).refresh(),
-          ),
-          IconButton(
-            icon: const Icon(Icons.info_outline),
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.more_vert),
             tooltip: l10n.about,
-            onPressed: () => context.push(Routes.about),
+            onSelected: (value) {
+              if (value == 'refresh') {
+                ref.read(offersControllerProvider.notifier).refresh();
+              } else {
+                context.push(Routes.about);
+              }
+            },
+            itemBuilder: (context) => [
+              PopupMenuItem<String>(value: 'refresh', child: Text(l10n.retry)),
+              PopupMenuItem<String>(value: 'about', child: Text(l10n.about)),
+            ],
           ),
         ],
       ),
