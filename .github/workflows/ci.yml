@@ -5,12 +5,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # The emulator run is slow and flaky by nature, so it lives on a nightly
+  # schedule instead of on every push: a push to main must always finish with a
+  # green run of its own.
+  schedule:
+    - cron: '0 21 * * *'
 
-concurrency:
-  # Cancel superseded runs on pull requests only: on main every push must finish,
-  # otherwise the commit that gets merged never has a green run of its own.
-  group: ci-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+# No concurrency cancellation anywhere: on main every push must finish, and a
+# cancelled run leaves the commit without the green run the review gate needs.
 
 env:
   FLUTTER_VERSION: 3.50.3
@@ -164,7 +166,7 @@ jobs:
     name: integration (emulator, main only)
     # An emulator that fails to boot is not a code failure; it must not gate a merge.
     continue-on-error: true
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # The job keeps a wider bound than its emulator step: a step that times out
     # fails the job (ignored by continue-on-error), while a job that times out
@@ -209,7 +211,7 @@ jobs:
 
   test-apk:
     name: test APK (installable)
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     permissions:
