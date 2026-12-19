@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:aktuel_vitrin_app/app/providers.dart';
@@ -60,63 +61,67 @@ Future<void> _loadFonts() async {
 }
 
 OffersSnapshot _snapshot() {
+  // Real catalog rows, copied from https://aktuel-vitrin.pages.dev/data/page.json:
+  // real title, store, category, price and the offer's own photo. A review
+  // screenshot whose picture does not match its name is worse than no picture.
   final rows = [
     row(
-      price: 299.9,
-      oldPrice: 599.8,
-      discount: 50,
-      image: 'https://images.ceptesok.com/fixtures/01.jpg',
-      unitPrice: {'value': 74.75, 'unit': 'L'},
+      id: 'sok-867144',
+      category: 'supplements',
+      title: 'Bahs. Whey Protein Tozu 406 g',
+      brand: '',
+      price: 899,
+      oldPrice: 1299,
+      discount: 31,
+      image: 'https://images.ceptesok.com/cdn-cgi/image/width=216,height=216,fit=pad,quality=80,format=webp/product-assets/sub-folder/7ba41ca0-2ad3-4870-ac26-0bbf5d5a1012.png',
+      unitPrice: {'value': 221.43, 'unit': '100g'},
     ),
     row(
-      id: 'bim-2',
-      store: 'bim',
-      image: 'https://images.ceptesok.com/fixtures/02.jpg',
-      category: 'dairy-breakfast',
-      title: 'Süt Tam Yağlı 1 L',
-      brand: 'PINAR',
-      price: 32.5,
-      oldPrice: 65,
-      discount: 50,
-    ),
-    row(
-      id: 'migros-3',
-      store: 'migros',
-      image: 'https://images.ceptesok.com/fixtures/03.jpg',
-      title: 'Bulaşık Deterjanı Limon 750 ml',
-      price: 89.9,
-      oldPrice: 149.9,
-      discount: 40,
-    ),
-    row(
-      id: 'a101-4',
+      id: 'a101-17003609',
       store: 'a101',
-      image: 'https://images.ceptesok.com/fixtures/04.jpg',
       category: 'snacks',
-      title: 'Milka Sütlü Çikolata 100 g',
-      brand: 'MILKA',
-      price: 24.5,
-      oldPrice: 49,
-      discount: 50,
+      title: 'Luppo Sandviç Kek 24x25 G',
+      brand: 'Luppo',
+      price: 180,
+      oldPrice: 280,
+      discount: 36,
+      image: 'https://cdn2.a101.com.tr/dbmk89vnr/CALL/Image/get/TB8-7jlz6o_3840x3840.png',
+      unitPrice: {'value': 30, 'unit': '100g'},
     ),
     row(
-      id: 'sok-5',
-      image: 'https://images.ceptesok.com/fixtures/05.jpg',
+      id: 'bim-74219',
+      store: 'bim',
+      title: 'Asperox Sarı Güç Sprey',
+      brand: 'Asperox',
+      price: 99,
+      oldPrice: 159,
+      discount: 38,
+      image: 'https://cdn1.bim.com.tr/uploads/aktuel-urunler/1730_kucuk_543X467_6845_01-31_aralik_i-ndi-ri-m_0006_vector-smart-object.jpg',
+      unitPrice: {'value': 99, 'unit': 'L'},
+    ),
+    row(
+      id: 'migros-08044606',
+      store: 'migros',
       category: 'drinks',
-      title: 'Burn Enerji İçeceği 500 ml',
-      price: 49.9,
-      oldPrice: 100,
-      discount: 50,
+      title: 'Sultan Dumbbell Su 1.5 L',
+      brand: 'Sultan',
+      price: 49.5,
+      oldPrice: 79.9,
+      discount: 38,
+      image: 'https://images.migrosone.com/sanalmarket/product/08044606/08044606_1-712ea8.jpg',
+      unitPrice: {'value': 33, 'unit': 'L'},
     ),
     row(
-      id: 'carrefoursa-6',
+      id: 'carrefoursa-30037500',
       store: 'carrefoursa',
-      image: 'https://images.ceptesok.com/fixtures/06.jpg',
-      category: 'home-living',
-      title: 'Piknik Sepeti 28 L',
-      price: 149.5,
-      oldPrice: 299,
-      discount: 50,
+      category: 'pantry',
+      title: 'Yudum Egemden Sızma Zeytinyağı Yumuşak Lezzet 1 L',
+      brand: 'Yudum',
+      price: 274.95,
+      oldPrice: 524.95,
+      discount: 48,
+      image: 'https://images.csfour.com/mnresize/120/120/productimage/30037500/30037500_0_MC/8796520841266_1666616406937.jpg',
+      unitPrice: {'value': 274.95, 'unit': 'L'},
     ),
   ];
   return snapshotWith(parseFixture(rows).offers);
@@ -148,19 +153,24 @@ Future<void> _settleImages(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 50));
 }
 
-/// The 32 real product photos shipped with the design system, used in place of
-/// the network image a widget test cannot download.
+/// The offer's own photo, saved from the live catalog under `test/fixtures/products/`.
 ///
-/// They live under `test/fixtures/` rather than `assets/`: they are review and
-/// golden fixtures, and bundling a megabyte of store photos into the shipped
-/// app for that purpose would grow every install for nothing.
-final List<String> _photoFiles = (Directory(
-  'test/fixtures/products',
-).listSync().whereType<File>().map((file) => file.path).toList()..sort());
+/// `manifest.json` maps the catalog image URL to the downloaded file, so every
+/// card shows the picture of the product it names. They live under
+/// `test/fixtures/` rather than `assets/`: they are review and golden fixtures,
+/// and store photos do not belong in the shipped binary.
+final Map<String, String> _photoManifest = (jsonDecode(
+  File('test/fixtures/products/manifest.json').readAsStringSync(),
+) as Map<String, Object?>).map((key, value) => MapEntry(key, value! as String));
 
 ImageProvider _photo(String url) {
-  final index = url.hashCode.abs() % _photoFiles.length;
-  return MemoryImage(File(_photoFiles[index]).readAsBytesSync());
+  final name = _photoManifest[url];
+  if (name != null) {
+    return MemoryImage(File('test/fixtures/products/$name').readAsBytesSync());
+  }
+  return MemoryImage(
+    File('test/fixtures/products/${_photoManifest.values.first}').readAsBytesSync(),
+  );
 }
 
 void main() {
@@ -214,7 +224,9 @@ void main() {
 
     testWidgets('product ar $tag', (tester) async {
       phone(tester);
-      await tester.pumpWidget(_wrap(const OfferDetailScreen(offerId: 'sok-1'), const Locale('ar')));
+      await tester.pumpWidget(
+        _wrap(const OfferDetailScreen(offerId: 'sok-867144'), const Locale('ar')),
+      );
       await tester.pumpAndSettle();
       await _settleImages(tester);
       await expectLater(
