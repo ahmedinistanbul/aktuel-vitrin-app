@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// The catalog text and metadata kept on disk between launches.
@@ -41,8 +42,13 @@ final class OffersLocalSource {
   Future<Directory> _directory() async =>
       _directoryOverride ?? await getApplicationSupportDirectory();
 
+  /// The catalog cache is a mobile feature: the web build has no app support
+  /// directory, so it reads the network directly instead of failing to start.
+  bool get isSupported => !kIsWeb || _directoryOverride != null;
+
   /// Reads the cached catalog, returning `null` when absent or unreadable.
   Future<CachedSnapshot?> read() async {
+    if (!isSupported) return null;
     try {
       final directory = await _directory();
       final bodyFile = File('${directory.path}/$_bodyFile');
@@ -67,6 +73,7 @@ final class OffersLocalSource {
 
   /// Writes the catalog and its metadata atomically (temp file, then rename).
   Future<void> write(CachedSnapshot snapshot) async {
+    if (!isSupported) return;
     final directory = await _directory();
     await directory.create(recursive: true);
     final bodyFile = File('${directory.path}/$_bodyFile');

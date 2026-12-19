@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:aktuel_vitrin_app/domain/entities/saved_item.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Keeps the shopping list on the device, in one small JSON file.
@@ -18,6 +19,9 @@ final class SavedListStore {
 
   final Directory? _directoryOverride;
 
+  /// The store is a mobile feature; the web build keeps its list in memory.
+  bool get isSupported => !kIsWeb || _directoryOverride != null;
+
   Future<File> _file() async {
     final directory = _directoryOverride ?? await getApplicationSupportDirectory();
     return File('${directory.path}/$_fileName');
@@ -25,6 +29,7 @@ final class SavedListStore {
 
   /// Reads the saved list; an absent or unreadable file yields an empty list.
   Future<List<SavedItem>> read() async {
+    if (!isSupported) return const [];
     try {
       final file = await _file();
       if (!file.existsSync()) return const [];
@@ -42,6 +47,7 @@ final class SavedListStore {
 
   /// Writes the list atomically.
   Future<void> write(List<SavedItem> items) async {
+    if (!isSupported) return;
     final file = await _file();
     final temporary = File('${file.path}.tmp');
     await temporary.writeAsString(

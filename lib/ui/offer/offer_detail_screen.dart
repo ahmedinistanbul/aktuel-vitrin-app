@@ -214,7 +214,12 @@ final class OfferDetailScreen extends ConsumerWidget {
                     ),
                   ),
                   icon: const Icon(Icons.ios_share),
-                  label: Text(l10n.share),
+                  label: Text(
+                    l10n.share,
+                    maxLines: 1,
+                    softWrap: false,
+                    overflow: TextOverflow.fade,
+                  ),
                   style: OutlinedButton.styleFrom(
                     minimumSize: const Size.fromHeight(48),
                     side: const BorderSide(color: AppTheme.brandGreen),

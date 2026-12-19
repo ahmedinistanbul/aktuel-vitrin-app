@@ -147,7 +147,6 @@ Future<void> _settleImages(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 50));
 }
 
-
 /// Real product photos, resized for the repo, keyed by store slug.
 ImageProvider _photo(String url) {
   final store = url.split('/').last.replaceAll('.jpg', '');

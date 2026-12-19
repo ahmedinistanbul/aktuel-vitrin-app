@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:aktuel_vitrin_app/domain/usecases/filter_offers.dart';
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 /// Keeps the user's filters on the device so the list opens the way they left it.
@@ -15,6 +16,9 @@ final class FilterStore {
 
   final Directory? _directoryOverride;
 
+  /// The store is a mobile feature; the web build keeps its list in memory.
+  bool get isSupported => !kIsWeb || _directoryOverride != null;
+
   Future<File> _file() async {
     final directory = _directoryOverride ?? await getApplicationSupportDirectory();
     return File('${directory.path}/$_fileName');
@@ -22,6 +26,7 @@ final class FilterStore {
 
   /// Reads the saved filter, or `null` when there is none this build understands.
   Future<OfferFilter?> read() async {
+    if (!isSupported) return null;
     try {
       final file = await _file();
       if (!file.existsSync()) return null;
@@ -43,6 +48,7 @@ final class FilterStore {
 
   /// Writes the filter atomically.
   Future<void> write(OfferFilter filter) async {
+    if (!isSupported) return;
     final file = await _file();
     final temporary = File('${file.path}.tmp');
     await temporary.writeAsString(

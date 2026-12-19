@@ -65,8 +65,12 @@ abstract final class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: false,
         toolbarHeight: VitrinLayout.appBar,
+        // The fallback list matters here: an explicit style does not inherit the
+        // theme's fallbacks, and without them the Turkish Ş in a store name
+        // rendered as a broken glyph in the app bar.
         titleTextStyle: TextStyle(
           fontFamily: VitrinType.family,
+          fontFamilyFallback: ['NotoSansLatin', 'NotoNaskhArabic'],
           fontSize: 20,
           height: 1.25,
           fontWeight: FontWeight.w700,
