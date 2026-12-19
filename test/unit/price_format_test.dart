@@ -5,13 +5,9 @@ import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('PriceFormat', () {
-    test('uses the Turkish separators and symbol order', () {
-      expect(PriceFormat.format(299.9, const Locale('tr')), contains('299,90'));
-      expect(PriceFormat.format(299.9, const Locale('tr')), contains('₺'));
-    });
-
-    test('uses the English separators', () {
-      expect(PriceFormat.format(299.9, const Locale('en')), contains('299.90'));
+    test('prints the number first and the lira sign after it, like the site', () {
+      expect(PriceFormat.format(299.9, const Locale('tr')), '299,90 ₺');
+      expect(PriceFormat.format(299.9, const Locale('en')), '299,90 ₺');
     });
 
     test('keeps Latin digits for Arabic, Persian and Urdu', () {

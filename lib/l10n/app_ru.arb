@@ -9,7 +9,17 @@
   "openStore": "Открыть магазин",
   "offerNotFound": "Это предложение больше недоступно",
   "language": "Язык",
-  "offersCount": "{count} предложений",
+  "offersCount": "{count, plural, =0{Нет предложений} =1{1 предложение} few{{count} предложения} many{{count} предложений} other{{count} предложения}}",
   "lastUpdated": "Обновлено {date}",
-  "cheaperTitle": "Дешевле за единицу"
+  "cheaperTitle": "Дешевле за единицу",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldStore": "Магазин",
+  "fieldCategory": "Категория",
+  "fieldUnitPrice": "Цена за единицу"
 }

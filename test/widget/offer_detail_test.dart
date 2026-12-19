@@ -46,9 +46,8 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Peros Sıvı Bakım Deterjanı'), findsOneWidget);
-    // Prices go through intl for the active locale, and the run is wrapped in a
-    // bidi isolate so it keeps its order inside an RTL sentence.
-    expect(find.textContaining('299.00'), findsOneWidget);
+    // Prices are printed the way the site prints them: number, then the lira sign.
+    expect(find.textContaining('299,00'), findsOneWidget);
     expect(find.text('Şok'), findsWidgets);
   });
 

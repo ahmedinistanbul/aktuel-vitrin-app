@@ -9,7 +9,7 @@
   "openStore": "Open the store",
   "offerNotFound": "This offer is no longer available",
   "language": "Language",
-  "offersCount": "{count} offers",
+  "offersCount": "{count, plural, =0{No offers} =1{1 offer} other{{count} offers}}",
   "lastUpdated": "Updated {date}",
   "@offersCount": {
     "placeholders": {
@@ -25,5 +25,8 @@
       }
     }
   },
-  "cheaperTitle": "Cheaper per unit"
+  "cheaperTitle": "Cheaper per unit",
+  "fieldStore": "Store",
+  "fieldCategory": "Category",
+  "fieldUnitPrice": "Unit price"
 }

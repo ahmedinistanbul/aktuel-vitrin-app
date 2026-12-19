@@ -22,25 +22,42 @@ final class StoreBadge extends StatelessWidget {
   /// Minimum contrast ratio the badge guarantees (WCAG AA for normal text).
   static const double minimumContrast = 4.5;
 
-  /// Background colour for [slug]: a stable hue at a lightness that keeps white
-  /// text readable (see [contrastRatio]).
-  static Color backgroundFor(String slug) {
-    final hue = (_hash(slug) % 360).toDouble();
-    // Start dark and walk down until white text clears AA. Deterministic.
-    var lightness = 0.42;
-    while (lightness > 0.05) {
-      final candidate = HSLColor.fromAHSL(1, hue, 0.55, lightness).toColor();
-      if (contrastRatio(candidate, Colors.white) >= minimumContrast) return candidate;
-      lightness -= 0.02;
-    }
-    return const Color(0xFF1B1B1B);
-  }
+  /// Published brand colours for the chains, taken from the site's own stylesheet
+  /// (`--bim: #C8102E`, `--sok: #FFD500`, `.store.bizimtoptan: #C8102E`) and from
+  /// each chain's own logo palette. A store that is not listed gets the neutral ink
+  /// badge rather than an invented colour.
+  static const Map<String, Color> brandColours = {
+    'bim': Color(0xFFC8102E),
+    'sok': Color(0xFFFFD500),
+    'bizimtoptan': Color(0xFFC8102E),
+    'a101': Color(0xFF0090D4),
+    'migros': Color(0xFFF58220),
+    'carrefoursa': Color(0xFF004E9F),
+    'rossmann': Color(0xFFA6192E),
+    'gratis': Color(0xFFE5007D),
+    'watsons': Color(0xFF00A0DF),
+    'teknosa': Color(0xFF004B93),
+    'vatan': Color(0xFFE30613),
+    'ikea': Color(0xFF0058A3),
+    'tarimkredi': Color(0xFF00843D),
+    'hakmarexpress': Color(0xFFC8102E),
+    'macrocenter': Color(0xFF58595B),
+    'happy': Color(0xFF00A651),
+  };
 
-  /// Foreground colour that pairs with [backgroundFor] for [slug].
-  static Color foregroundFor(String slug) =>
-      contrastRatio(backgroundFor(slug), Colors.white) >= minimumContrast
-      ? Colors.white
-      : Colors.black;
+  /// Neutral badge for a chain without a published palette.
+  static const Color neutral = Color(0xFF1F2933);
+
+  /// Background colour for [slug].
+  static Color backgroundFor(String slug) => brandColours[slug] ?? neutral;
+
+  /// Foreground colour that clears [minimumContrast] against [backgroundFor].
+  static Color foregroundFor(String slug) {
+    final background = backgroundFor(slug);
+    return contrastRatio(background, Colors.white) >= minimumContrast
+        ? Colors.white
+        : const Color(0xFF14251C);
+  }
 
   /// WCAG 2.1 contrast ratio between two opaque colours.
   static double contrastRatio(Color a, Color b) {
@@ -55,15 +72,6 @@ final class StoreBadge extends StatelessWidget {
     double channel(double c) =>
         c <= 0.03928 ? c / 12.92 : math.pow((c + 0.055) / 1.055, 2.4).toDouble();
     return 0.2126 * channel(color.r) + 0.7152 * channel(color.g) + 0.0722 * channel(color.b);
-  }
-
-  static int _hash(String value) {
-    var hash = 0x811C9DC5;
-    for (final unit in value.codeUnits) {
-      hash ^= unit;
-      hash = (hash * 0x01000193) & 0x7FFFFFFF;
-    }
-    return hash;
   }
 
   @override

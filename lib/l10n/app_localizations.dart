@@ -167,7 +167,7 @@ abstract class AppLocalizations {
   /// No description provided for @offersCount.
   ///
   /// In en, this message translates to:
-  /// **'{count} offers'**
+  /// **'{count, plural, =0{No offers} =1{1 offer} other{{count} offers}}'**
   String offersCount(int count);
 
   /// No description provided for @lastUpdated.
@@ -181,6 +181,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cheaper per unit'**
   String get cheaperTitle;
+
+  /// No description provided for @fieldStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get fieldStore;
+
+  /// No description provided for @fieldCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get fieldCategory;
+
+  /// No description provided for @fieldUnitPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit price'**
+  String get fieldUnitPrice;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

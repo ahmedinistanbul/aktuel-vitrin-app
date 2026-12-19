@@ -95,9 +95,10 @@ Widget _wrap(Widget child, Locale locale) {
 void main() {
   setUpAll(_loadFonts);
 
-  for (final locale in [const Locale('ar'), const Locale('en')]) {
+  const sizes = [Size(360, 800), Size(412, 915)];
+  for (final locale in [const Locale('ar'), const Locale('tr'), const Locale('en')]) {
     testWidgets('offers list golden ${locale.languageCode}', (tester) async {
-      tester.view.physicalSize = const Size(1080, 1920);
+      tester.view.physicalSize = sizes.first * 3;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
 
@@ -106,12 +107,19 @@ void main() {
 
       await expectLater(
         find.byType(OffersScreen),
-        matchesGoldenFile('images/offers_${locale.languageCode}.png'),
+        matchesGoldenFile('images/offers_${locale.languageCode}_small.png'),
+      );
+
+      tester.view.physicalSize = sizes.last * 3;
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(OffersScreen),
+        matchesGoldenFile('images/offers_${locale.languageCode}_large.png'),
       );
     });
 
     testWidgets('offer detail golden ${locale.languageCode}', (tester) async {
-      tester.view.physicalSize = const Size(1080, 1920);
+      tester.view.physicalSize = sizes.first * 3;
       tester.view.devicePixelRatio = 3;
       addTearDown(tester.view.reset);
 
@@ -120,7 +128,14 @@ void main() {
 
       await expectLater(
         find.byType(OfferDetailScreen),
-        matchesGoldenFile('images/detail_${locale.languageCode}.png'),
+        matchesGoldenFile('images/detail_${locale.languageCode}_small.png'),
+      );
+
+      tester.view.physicalSize = sizes.last * 3;
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(OfferDetailScreen),
+        matchesGoldenFile('images/detail_${locale.languageCode}_large.png'),
       );
     });
   }

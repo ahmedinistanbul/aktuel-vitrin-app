@@ -72,24 +72,24 @@ final class OfferDetailScreen extends ConsumerWidget {
             ],
           ),
           const SizedBox(height: 20),
+          _FactRow(label: l10n.fieldStore, value: StoreCatalog.nameOf(offer.store)),
           _FactRow(
-            label: StoreCatalog.nameOf(offer.store),
+            label: l10n.fieldCategory,
             value: CategoryCatalog.labelOf(
               offer.category,
               Localizations.localeOf(context).languageCode,
             ),
           ),
-          if (offer.unit.isNotEmpty) _FactRow(label: offer.unit, value: ''),
           if (offer.unitPrice != null)
             _FactRow(
-              label: Bidi.isolate(
+              label: l10n.fieldUnitPrice,
+              value: Bidi.isolate(
                 PriceFormat.perUnit(
                   offer.unitPrice!.value,
                   offer.unitPrice!.unit,
                   Localizations.localeOf(context),
                 ),
               ),
-              value: '',
             ),
           if (cheaper != null) ...[
             const SizedBox(height: 16),
@@ -102,7 +102,7 @@ final class OfferDetailScreen extends ConsumerWidget {
                     Text(l10n.cheaperTitle, style: text.labelMedium),
                     const SizedBox(height: 4),
                     Text(StoreCatalog.nameOf(cheaper.store), style: text.titleSmall),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(cheaper.title, maxLines: 2, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 4),
                     Text(
@@ -148,9 +148,21 @@ class _FactRow extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 4),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: Text(label)),
-          if (value.isNotEmpty) Text(value),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.bodySmall
+                ?.copyWith(color: Theme.of(context).colorScheme.outline),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
         ],
       ),
     );

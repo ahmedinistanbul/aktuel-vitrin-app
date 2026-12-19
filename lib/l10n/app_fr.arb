@@ -9,7 +9,17 @@
   "openStore": "Ouvrir le magasin",
   "offerNotFound": "Cette offre n'est plus disponible",
   "language": "Langue",
-  "offersCount": "{count} offres",
+  "offersCount": "{count, plural, =0{Aucune offre} =1{1 offre} other{{count} offres}}",
   "lastUpdated": "Mis à jour {date}",
-  "cheaperTitle": "Moins cher à l’unité"
+  "cheaperTitle": "Moins cher à l’unité",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldStore": "Magasin",
+  "fieldCategory": "Catégorie",
+  "fieldUnitPrice": "Prix à l’unité"
 }

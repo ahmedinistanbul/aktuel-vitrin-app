@@ -9,7 +9,17 @@
   "openStore": "باز کردن فروشگاه",
   "offerNotFound": "این پیشنهاد دیگر موجود نیست",
   "language": "زبان",
-  "offersCount": "{count} پیشنهاد",
+  "offersCount": "{count, plural, =0{بدون پیشنهاد} =1{یک پیشنهاد} other{{count} پیشنهاد}}",
   "lastUpdated": "به‌روزرسانی {date}",
-  "cheaperTitle": "ارزان‌تر به ازای واحد"
+  "cheaperTitle": "ارزان‌تر به ازای واحد",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldStore": "فروشگاه",
+  "fieldCategory": "دسته",
+  "fieldUnitPrice": "قیمت واحد"
 }

@@ -9,7 +9,17 @@
   "openStore": "Mağazayı aç",
   "offerNotFound": "Bu teklif artık yok",
   "language": "Dil",
-  "offersCount": "{count} teklif",
+  "offersCount": "{count, plural, =0{Teklif yok} =1{1 teklif} other{{count} teklif}}",
   "lastUpdated": "Güncelleme {date}",
-  "cheaperTitle": "Birim fiyatı daha düşük"
+  "cheaperTitle": "Birim fiyatı daha düşük",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldStore": "Mağaza",
+  "fieldCategory": "Kategori",
+  "fieldUnitPrice": "Birim fiyatı"
 }

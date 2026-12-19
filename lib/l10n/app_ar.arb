@@ -9,7 +9,17 @@
   "openStore": "افتح المتجر",
   "offerNotFound": "العرض ده مش متاح دلوقتي",
   "language": "اللغة",
-  "offersCount": "{count} عرض",
+  "offersCount": "{count, plural, =0{لا عروض} =1{عرض واحد} =2{عرضان} few{{count} عروض} many{{count} عرضًا} other{{count} عرض}}",
   "lastUpdated": "آخر تحديث {date}",
-  "cheaperTitle": "أرخص للوحدة"
+  "cheaperTitle": "أرخص للوحدة",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldStore": "المتجر",
+  "fieldCategory": "القسم",
+  "fieldUnitPrice": "سعر الوحدة"
 }

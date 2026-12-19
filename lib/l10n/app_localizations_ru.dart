@@ -41,7 +41,16 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String offersCount(int count) {
-    return '$count предложений';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count предложения',
+      many: '$count предложений',
+      few: '$count предложения',
+      one: '1 предложение',
+      zero: 'Нет предложений',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -51,4 +60,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get cheaperTitle => 'Дешевле за единицу';
+
+  @override
+  String get fieldStore => 'Магазин';
+
+  @override
+  String get fieldCategory => 'Категория';
+
+  @override
+  String get fieldUnitPrice => 'Цена за единицу';
 }

@@ -41,7 +41,17 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String offersCount(int count) {
-    return '$count عرض';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count عرض',
+      many: '$count عرضًا',
+      few: '$count عروض',
+      two: 'عرضان',
+      one: 'عرض واحد',
+      zero: 'لا عروض',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -51,4 +61,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cheaperTitle => 'أرخص للوحدة';
+
+  @override
+  String get fieldStore => 'المتجر';
+
+  @override
+  String get fieldCategory => 'القسم';
+
+  @override
+  String get fieldUnitPrice => 'سعر الوحدة';
 }

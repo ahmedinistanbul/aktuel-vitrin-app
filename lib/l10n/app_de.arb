@@ -9,7 +9,17 @@
   "openStore": "Markt öffnen",
   "offerNotFound": "Dieses Angebot gibt es nicht mehr",
   "language": "Sprache",
-  "offersCount": "{count} Angebote",
+  "offersCount": "{count, plural, =0{Keine Angebote} =1{1 Angebot} other{{count} Angebote}}",
   "lastUpdated": "Aktualisiert {date}",
-  "cheaperTitle": "Günstiger pro Einheit"
+  "cheaperTitle": "Günstiger pro Einheit",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldStore": "Markt",
+  "fieldCategory": "Kategorie",
+  "fieldUnitPrice": "Preis pro Einheit"
 }

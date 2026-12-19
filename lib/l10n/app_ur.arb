@@ -9,7 +9,17 @@
   "openStore": "اسٹور کھولیں",
   "offerNotFound": "یہ پیشکش اب دستیاب نہیں",
   "language": "زبان",
-  "offersCount": "{count} پیشکشیں",
+  "offersCount": "{count, plural, =0{کوئی پیشکش نہیں} =1{ایک پیشکش} other{{count} پیشکشیں}}",
   "lastUpdated": "اپ ڈیٹ {date}",
-  "cheaperTitle": "فی یونٹ سستا"
+  "cheaperTitle": "فی یونٹ سستا",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "fieldStore": "اسٹور",
+  "fieldCategory": "زمرہ",
+  "fieldUnitPrice": "فی یونٹ قیمت"
 }

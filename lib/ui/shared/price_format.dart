@@ -1,24 +1,25 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Formats prices in Turkish lira for the active locale.
+/// Formats prices in Turkish lira the way the website does: `299,90 ₺`.
 ///
-/// Decision: every locale shows Latin digits, because the price is in lira and
-/// Arabic-Indic digits next to a Turkish product name read as two different
-/// numbering systems to most readers. Grouping and decimal separators do follow
-/// the locale, so `tr` shows `₺299,00` and `en` shows `₺299.00`.
+/// The number comes first, the lira sign after it, and the separators are Turkish
+/// in every language, because the price is in lira and the site prints it that way
+/// on its Arabic, English and Turkish pages alike. Digits stay Latin everywhere:
+/// Arabic-Indic digits next to a Turkish product name read as two numbering systems
+/// to most readers, and a price that looks different from the site is a support
+/// question waiting to happen.
 abstract final class PriceFormat {
-  /// Locales that must keep Latin digits even though their default numbering
-  /// system is Arabic-Indic.
-  static const Set<String> _latinDigitsLocales = {'ar', 'fa', 'ur'};
+  /// The lira sign, placed after the number like the website does.
+  static const String symbol = '₺';
 
-  /// Formats [value] for [locale].
+  /// Formats [value] as `299,90 ₺`.
   static String format(double value, Locale locale) {
-    final code = _latinDigitsLocales.contains(locale.languageCode) ? 'en' : locale.languageCode;
-    return NumberFormat.currency(locale: code, symbol: '₺', decimalDigits: 2).format(value);
+    final number = NumberFormat('#,##0.00', 'tr').format(value);
+    return '$number $symbol';
   }
 
-  /// Formats a price per unit, for example `₺74.75/L`.
+  /// Formats a price per unit, for example `74,75 ₺/L`.
   static String perUnit(double value, String unit, Locale locale) =>
       '${format(value, locale)}/$unit';
 }

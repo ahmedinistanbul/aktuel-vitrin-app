@@ -75,6 +75,10 @@ final class OffersRemoteSource {
         lastError = error;
       } on HttpException catch (error) {
         lastError = error;
+      } on CatalogStatusException catch (error) {
+        // 4xx is the server saying no; 5xx is worth another attempt.
+        if (error.status < 500) rethrow;
+        lastError = error;
       }
     }
     throw lastError is Exception ? lastError : const SocketException('catalog fetch failed');
