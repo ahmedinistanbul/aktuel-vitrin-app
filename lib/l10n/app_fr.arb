@@ -43,5 +43,12 @@
   "discount": "Remise",
   "price": "Prix",
   "discountFrom": "{percent}%+",
-  "share": "Partager"
+  "share": "Partager",
+  "myList": "Ma liste",
+  "addToList": "Ajouter à ma liste",
+  "emptyList": "Votre liste est vide. Ajoutez une offre avec +.",
+  "perChain": "La même liste par enseigne",
+  "missingItems": "{count} manquant",
+  "clearList": "Vider la liste",
+  "inList": "{count} dans votre liste"
 }

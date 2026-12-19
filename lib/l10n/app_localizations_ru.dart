@@ -145,4 +145,29 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get share => 'Поделиться';
+
+  @override
+  String get myList => 'Мой список';
+
+  @override
+  String get addToList => 'В список';
+
+  @override
+  String get emptyList => 'Список пуст. Добавьте предложение кнопкой +.';
+
+  @override
+  String get perChain => 'Тот же список по сетям';
+
+  @override
+  String missingItems(int count) {
+    return 'нет $count';
+  }
+
+  @override
+  String get clearList => 'Очистить список';
+
+  @override
+  String inList(int count) {
+    return '$count в списке';
+  }
 }

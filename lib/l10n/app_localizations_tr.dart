@@ -143,4 +143,29 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get share => 'Paylaş';
+
+  @override
+  String get myList => 'Listem';
+
+  @override
+  String get addToList => 'Listeme ekle';
+
+  @override
+  String get emptyList => 'Listen boş. + ile teklif ekle.';
+
+  @override
+  String get perChain => 'Aynı liste her markette';
+
+  @override
+  String missingItems(int count) {
+    return '$count eksik';
+  }
+
+  @override
+  String get clearList => 'Listeyi temizle';
+
+  @override
+  String inList(int count) {
+    return 'Listenizde $count';
+  }
 }

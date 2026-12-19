@@ -146,4 +146,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get share => 'مشاركة';
+
+  @override
+  String get myList => 'قائمتي';
+
+  @override
+  String get addToList => 'أضف إلى قائمتي';
+
+  @override
+  String get emptyList => 'قائمتك فارغة. أضف عرضاً بزر +';
+
+  @override
+  String get perChain => 'نفس القائمة في كل سلسلة';
+
+  @override
+  String missingItems(int count) {
+    return 'ناقص $count';
+  }
+
+  @override
+  String get clearList => 'تفريغ القائمة';
+
+  @override
+  String inList(int count) {
+    return '$count في قائمتك';
+  }
 }

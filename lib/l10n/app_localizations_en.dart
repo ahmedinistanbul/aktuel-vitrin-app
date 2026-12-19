@@ -143,4 +143,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get share => 'Share';
+
+  @override
+  String get myList => 'My list';
+
+  @override
+  String get addToList => 'Add to my list';
+
+  @override
+  String get emptyList => 'Your list is empty. Add an offer with the + button.';
+
+  @override
+  String get perChain => 'The same list at each chain';
+
+  @override
+  String missingItems(int count) {
+    return 'missing $count';
+  }
+
+  @override
+  String get clearList => 'Clear the list';
+
+  @override
+  String inList(int count) {
+    return '$count in your list';
+  }
 }

@@ -143,4 +143,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get share => 'Compartir';
+
+  @override
+  String get myList => 'Mi lista';
+
+  @override
+  String get addToList => 'Añadir a mi lista';
+
+  @override
+  String get emptyList => 'Tu lista está vacía. Añade una oferta con +.';
+
+  @override
+  String get perChain => 'La misma lista en cada cadena';
+
+  @override
+  String missingItems(int count) {
+    return 'faltan $count';
+  }
+
+  @override
+  String get clearList => 'Vaciar la lista';
+
+  @override
+  String inList(int count) {
+    return '$count en tu lista';
+  }
 }

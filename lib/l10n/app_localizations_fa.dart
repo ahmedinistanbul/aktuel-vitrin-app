@@ -143,4 +143,29 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get share => 'اشتراک';
+
+  @override
+  String get myList => 'لیست من';
+
+  @override
+  String get addToList => 'افزودن به لیست';
+
+  @override
+  String get emptyList => 'لیست شما خالی است. با + اضافه کنید.';
+
+  @override
+  String get perChain => 'همان لیست در هر فروشگاه';
+
+  @override
+  String missingItems(int count) {
+    return '$count ناموجود';
+  }
+
+  @override
+  String get clearList => 'پاک کردن لیست';
+
+  @override
+  String inList(int count) {
+    return '$count در لیست شما';
+  }
 }

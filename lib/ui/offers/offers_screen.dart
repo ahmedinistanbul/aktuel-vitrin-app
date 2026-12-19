@@ -8,6 +8,7 @@ import 'package:aktuel_vitrin_app/domain/usecases/filter_offers.dart';
 import 'package:aktuel_vitrin_app/domain/usecases/search_offers.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
+import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/filter_provider.dart';
 import 'package:aktuel_vitrin_app/ui/offers/filter_sheet.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offer_card.dart';
@@ -84,6 +85,9 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          _BasketAction(
+            onTap: () => context.push(Routes.savedList),
+          ),
           IconButton(
             icon: const Icon(Icons.tune),
             tooltip: l10n.filters,
@@ -135,6 +139,30 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
           onOpenFilters: () => _openFilters(ready.offers, languageCode),
         ),
       },
+    );
+  }
+}
+
+class _BasketAction extends ConsumerWidget {
+  const _BasketAction({required this.onTap});
+
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final saved = ref.watch(savedListProvider).valueOrNull ?? const [];
+    final units = saved.fold<int>(0, (sum, item) => sum + item.quantity);
+    return IconButton(
+      tooltip: l10n.myList,
+      onPressed: onTap,
+      icon: Badge(
+        isLabelVisible: units > 0,
+        label: Text('$units'),
+        backgroundColor: AppTheme.brandLime,
+        textColor: AppTheme.brandGreen,
+        child: const Icon(Icons.shopping_basket_outlined),
+      ),
     );
   }
 }

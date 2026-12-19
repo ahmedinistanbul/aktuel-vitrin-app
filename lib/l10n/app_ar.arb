@@ -43,5 +43,12 @@
   "discount": "الخصم",
   "price": "السعر",
   "discountFrom": "{percent}%+",
-  "share": "مشاركة"
+  "share": "مشاركة",
+  "myList": "قائمتي",
+  "addToList": "أضف إلى قائمتي",
+  "emptyList": "قائمتك فارغة. أضف عرضاً بزر +",
+  "perChain": "نفس القائمة في كل سلسلة",
+  "missingItems": "ناقص {count}",
+  "clearList": "تفريغ القائمة",
+  "inList": "{count} في قائمتك"
 }

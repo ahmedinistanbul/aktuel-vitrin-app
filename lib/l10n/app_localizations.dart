@@ -331,6 +331,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share'**
   String get share;
+
+  /// No description provided for @myList.
+  ///
+  /// In en, this message translates to:
+  /// **'My list'**
+  String get myList;
+
+  /// No description provided for @addToList.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to my list'**
+  String get addToList;
+
+  /// No description provided for @emptyList.
+  ///
+  /// In en, this message translates to:
+  /// **'Your list is empty. Add an offer with the + button.'**
+  String get emptyList;
+
+  /// No description provided for @perChain.
+  ///
+  /// In en, this message translates to:
+  /// **'The same list at each chain'**
+  String get perChain;
+
+  /// No description provided for @missingItems.
+  ///
+  /// In en, this message translates to:
+  /// **'missing {count}'**
+  String missingItems(int count);
+
+  /// No description provided for @clearList.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear the list'**
+  String get clearList;
+
+  /// No description provided for @inList.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} in your list'**
+  String inList(int count);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

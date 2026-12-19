@@ -4,23 +4,28 @@ import 'package:aktuel_vitrin_app/app/theme.dart';
 import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
+import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
+import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
 import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_cache.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_hosts.dart';
 import 'package:aktuel_vitrin_app/ui/shared/price_format.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
 import 'package:aktuel_vitrin_app/ui/shared/store_badge.dart';
-
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+
+
+
 
 /// One offer as a card in the two-column grid.
 ///
 /// The card carries the three things a shopper decides on: how big the discount
 /// is, what it costs now versus before, and which chain is selling it.
-final class OfferCard extends StatefulWidget {
+final class OfferCard extends ConsumerStatefulWidget {
   /// Creates the card.
   const OfferCard({
     required this.offer,
@@ -46,10 +51,10 @@ final class OfferCard extends StatefulWidget {
   static const int prefetchLimit = 6;
 
   @override
-  State<OfferCard> createState() => _OfferCardState();
+  ConsumerState<OfferCard> createState() => _OfferCardState();
 }
 
-class _OfferCardState extends State<OfferCard> {
+class _OfferCardState extends ConsumerState<OfferCard> {
   @override
   void initState() {
     super.initState();
@@ -111,6 +116,11 @@ class _OfferCardState extends State<OfferCard> {
                         slug: offer.store,
                         storeName: StoreCatalog.nameOf(offer.store),
                       ),
+                    ),
+                    PositionedDirectional(
+                      bottom: Insets.sm,
+                      end: Insets.sm,
+                      child: _AddButton(offerId: offer.id),
                     ),
                   ],
                 ),
@@ -199,6 +209,50 @@ class _DiscountBadge extends StatelessWidget {
           fontSize: 12,
           fontWeight: FontWeight.w700,
           color: AppTheme.brandGreen,
+        ),
+      ),
+    );
+  }
+}
+
+class _AddButton extends ConsumerWidget {
+  const _AddButton({required this.offerId});
+
+  final String offerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final saved = ref.watch(savedListProvider).valueOrNull ?? const [];
+    var quantity = 0;
+    for (final item in saved) {
+      if (item.offerId == offerId) quantity = item.quantity;
+    }
+    return Material(
+      color: quantity > 0 ? AppTheme.brandLime : AppTheme.brandGreen,
+      shape: const CircleBorder(),
+      elevation: 2,
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: () => ref.read(savedListProvider.notifier).add(offerId),
+        child: Tooltip(
+          message: l10n.addToList,
+          child: SizedBox(
+            width: 36,
+            height: 36,
+            child: quantity > 0
+                ? Center(
+                    child: Text(
+                      '$quantity',
+                      style: const TextStyle(
+                        fontFamily: AppTheme.fontFamily,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.brandGreen,
+                      ),
+                    ),
+                  )
+                : const Icon(Icons.add, size: 20, color: Colors.white),
+          ),
         ),
       ),
     );

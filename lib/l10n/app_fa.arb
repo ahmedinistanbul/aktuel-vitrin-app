@@ -43,5 +43,12 @@
   "discount": "تخفیف",
   "price": "قیمت",
   "discountFrom": "{percent}%+",
-  "share": "اشتراک"
+  "share": "اشتراک",
+  "myList": "لیست من",
+  "addToList": "افزودن به لیست",
+  "emptyList": "لیست شما خالی است. با + اضافه کنید.",
+  "perChain": "همان لیست در هر فروشگاه",
+  "missingItems": "{count} ناموجود",
+  "clearList": "پاک کردن لیست",
+  "inList": "{count} در لیست شما"
 }

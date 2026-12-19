@@ -143,4 +143,29 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get share => 'شیئر';
+
+  @override
+  String get myList => 'میری فہرست';
+
+  @override
+  String get addToList => 'فہرست میں شامل کریں';
+
+  @override
+  String get emptyList => 'آپ کی فہرست خالی ہے۔ + سے شامل کریں۔';
+
+  @override
+  String get perChain => 'ہر اسٹور پر یہی فہرست';
+
+  @override
+  String missingItems(int count) {
+    return '$count غائب';
+  }
+
+  @override
+  String get clearList => 'فہرست خالی کریں';
+
+  @override
+  String inList(int count) {
+    return 'آپ کی فہرست میں $count';
+  }
 }

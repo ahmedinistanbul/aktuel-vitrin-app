@@ -1,14 +1,15 @@
-// ignore_for_file: public_member_api_docs
-// Renders the review screenshots at the phone width the design is drawn for.
-// Run with: flutter test --update-goldens test/screenshots
+import '../helpers/fake_saved_list.dart';
+import '../helpers/fixtures.dart';
 import 'dart:io';
-
 import 'package:aktuel_vitrin_app/app/providers.dart';
 import 'package:aktuel_vitrin_app/app/theme.dart';
 import 'package:aktuel_vitrin_app/core/result.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
+import 'package:aktuel_vitrin_app/domain/entities/saved_item.dart';
 import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
+import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
+import 'package:aktuel_vitrin_app/ui/list/saved_list_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
@@ -17,7 +18,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../helpers/fixtures.dart';
+// ignore_for_file: public_member_api_docs
+// Renders the review screenshots at the phone width the design is drawn for.
+// Run with: flutter test --update-goldens test/screenshots
+
+
 
 final class _Repository implements OffersRepository {
   _Repository(this.snapshot);
@@ -109,10 +114,13 @@ OffersSnapshot _snapshot() {
   return snapshotWith(parseFixture(rows).offers);
 }
 
-Widget _wrap(Widget child, Locale locale) {
+Widget _wrap(Widget child, Locale locale, {List<SavedItem> saved = const []}) {
   final snapshot = _snapshot();
   return ProviderScope(
-    overrides: [offersRepositoryProvider.overrideWithValue(_Repository(snapshot))],
+    overrides: [
+      offersRepositoryProvider.overrideWithValue(_Repository(snapshot)),
+      savedListProvider.overrideWith(() => FakeSavedListNotifier(saved)),
+    ],
     child: MaterialApp(
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -180,6 +188,25 @@ void main() {
     await tester.tap(find.byIcon(Icons.tune).first);
     await tester.pumpAndSettle();
     await expectLater(find.byType(MaterialApp), matchesGoldenFile('images/filters_ar.png'));
+  });
+
+  testWidgets('my list ar', (tester) async {
+    _phone(tester);
+    await tester.pumpWidget(
+      _wrap(
+        const SavedListScreen(),
+        const Locale('ar'),
+        saved: const [
+          SavedItem(offerId: 'sok-1', quantity: 2),
+          SavedItem(offerId: 'bim-2'),
+          SavedItem(offerId: 'migros-3'),
+        ],
+      ),
+    );
+    await tester.pumpAndSettle();
+    await _settleImages(tester);
+    await _settleImages(tester);
+    await expectLater(find.byType(SavedListScreen), matchesGoldenFile('images/list_ar.png'));
   });
 
   testWidgets('product ar', (tester) async {

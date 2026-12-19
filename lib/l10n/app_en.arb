@@ -85,5 +85,26 @@
       }
     }
   },
-  "share": "Share"
+  "share": "Share",
+  "myList": "My list",
+  "addToList": "Add to my list",
+  "emptyList": "Your list is empty. Add an offer with the + button.",
+  "perChain": "The same list at each chain",
+  "missingItems": "missing {count}",
+  "@missingItems": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "clearList": "Clear the list",
+  "inList": "{count} in your list",
+  "@inList": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

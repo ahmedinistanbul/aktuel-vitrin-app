@@ -43,5 +43,12 @@
   "discount": "İndirim",
   "price": "Fiyat",
   "discountFrom": "%{percent}+",
-  "share": "Paylaş"
+  "share": "Paylaş",
+  "myList": "Listem",
+  "addToList": "Listeme ekle",
+  "emptyList": "Listen boş. + ile teklif ekle.",
+  "perChain": "Aynı liste her markette",
+  "missingItems": "{count} eksik",
+  "clearList": "Listeyi temizle",
+  "inList": "Listenizde {count}"
 }

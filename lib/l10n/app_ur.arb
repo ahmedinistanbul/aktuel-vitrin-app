@@ -43,5 +43,12 @@
   "discount": "رعایت",
   "price": "قیمت",
   "discountFrom": "{percent}%+",
-  "share": "شیئر"
+  "share": "شیئر",
+  "myList": "میری فہرست",
+  "addToList": "فہرست میں شامل کریں",
+  "emptyList": "آپ کی فہرست خالی ہے۔ + سے شامل کریں۔",
+  "perChain": "ہر اسٹور پر یہی فہرست",
+  "missingItems": "{count} غائب",
+  "clearList": "فہرست خالی کریں",
+  "inList": "آپ کی فہرست میں {count}"
 }

@@ -43,5 +43,12 @@
   "discount": "Скидка",
   "price": "Цена",
   "discountFrom": "{percent}%+",
-  "share": "Поделиться"
+  "share": "Поделиться",
+  "myList": "Мой список",
+  "addToList": "В список",
+  "emptyList": "Список пуст. Добавьте предложение кнопкой +.",
+  "perChain": "Тот же список по сетям",
+  "missingItems": "нет {count}",
+  "clearList": "Очистить список",
+  "inList": "{count} в списке"
 }
