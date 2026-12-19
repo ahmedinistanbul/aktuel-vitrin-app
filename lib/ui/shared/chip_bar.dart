@@ -2,8 +2,8 @@ import 'package:aktuel_vitrin_app/design/vitrin_tokens.dart';
 import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Height of a chip or the sort control, from the component spec.
-const double _chipHeight = 32;
+/// Touch height. Material wants 48 even when the chip draws at 32.
+const double _touchHeight = 48;
 
 /// A single line of filter chips: 32dp tall, 8 apart, 16 at the edges, never
 /// wraps and never grows.
@@ -17,7 +17,7 @@ class ChipBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: _chipHeight,
+      height: _touchHeight,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: Insets.lg),
@@ -62,27 +62,33 @@ class VitrinChip extends StatelessWidget {
       color: selected ? VitrinColors.green : VitrinColors.muted,
       fontSize: 12,
     );
-    return Center(
-      child: Material(
-        color: selected ? VitrinColors.lime : VitrinColors.surface,
-        shape: RoundedRectangleBorder(
-          borderRadius: Radii.pill,
-          side: BorderSide(color: selected ? VitrinColors.lime : VitrinColors.line),
-        ),
-        child: InkWell(
-          borderRadius: Radii.pill,
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-            child: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                if (icon != null) ...[
-                  Icon(icon, size: 16, color: style.color),
-                  const SizedBox(width: 6),
+    return Semantics(
+      button: true,
+      selected: selected,
+      label: label,
+      excludeSemantics: true,
+      child: Center(
+        child: Material(
+          color: selected ? VitrinColors.lime : VitrinColors.surface,
+          shape: RoundedRectangleBorder(
+            borderRadius: Radii.pill,
+            side: BorderSide(color: selected ? VitrinColors.lime : VitrinColors.line),
+          ),
+          child: InkWell(
+            borderRadius: Radii.pill,
+            onTap: onTap,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  if (icon != null) ...[
+                    Icon(icon, size: 16, color: style.color),
+                    const SizedBox(width: 6),
+                  ],
+                  Text(label, style: style),
                 ],
-                Text(label, style: style),
-              ],
+              ),
             ),
           ),
         ),

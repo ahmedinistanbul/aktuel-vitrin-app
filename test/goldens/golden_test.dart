@@ -7,8 +7,10 @@ import 'package:aktuel_vitrin_app/core/result.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
 import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
+import 'package:aktuel_vitrin_app/ui/list/saved_list_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
+import 'package:aktuel_vitrin_app/ui/search/search_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -95,7 +97,8 @@ Widget _wrap(Widget child, Locale locale) {
 void main() {
   setUpAll(_loadFonts);
 
-  const sizes = [Size(360, 800), Size(412, 915)];
+  // The two widths the design is verified at.
+  const sizes = [Size(360, 800), Size(390, 844)];
   for (final locale in [const Locale('ar'), const Locale('tr'), const Locale('en')]) {
     testWidgets('offers list golden ${locale.languageCode}', (tester) async {
       tester.view.physicalSize = sizes.first * 3;
@@ -136,6 +139,48 @@ void main() {
       await expectLater(
         find.byType(OfferDetailScreen),
         matchesGoldenFile('images/detail_${locale.languageCode}_large.png'),
+      );
+    });
+
+    testWidgets('search golden ${locale.languageCode}', (tester) async {
+      tester.view.physicalSize = sizes.first * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_wrap(const SearchScreen(), locale));
+      await tester.pumpAndSettle();
+
+      await expectLater(
+        find.byType(SearchScreen),
+        matchesGoldenFile('images/search_${locale.languageCode}_small.png'),
+      );
+
+      tester.view.physicalSize = sizes.last * 3;
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(SearchScreen),
+        matchesGoldenFile('images/search_${locale.languageCode}_large.png'),
+      );
+    });
+
+    testWidgets('saved list golden ${locale.languageCode}', (tester) async {
+      tester.view.physicalSize = sizes.first * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_wrap(const SavedListScreen(), locale));
+      await tester.pumpAndSettle();
+
+      await expectLater(
+        find.byType(SavedListScreen),
+        matchesGoldenFile('images/saved_${locale.languageCode}_small.png'),
+      );
+
+      tester.view.physicalSize = sizes.last * 3;
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(SavedListScreen),
+        matchesGoldenFile('images/saved_${locale.languageCode}_large.png'),
       );
     });
   }

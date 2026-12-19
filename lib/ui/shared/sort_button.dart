@@ -29,31 +29,36 @@ class SortButton<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: PopupMenuButton<T>(
-        tooltip: label,
-        onSelected: onSelected,
-        itemBuilder: (_) => [
-          for (final option in options)
-            PopupMenuItem<T>(value: option.value, child: Text(option.label)),
-        ],
-        child: Container(
-          height: _chipHeight,
-          padding: const EdgeInsetsDirectional.only(start: 12, end: 8),
-          decoration: BoxDecoration(
-            color: VitrinColors.surface,
-            borderRadius: Radii.sm8,
-            border: Border.all(color: VitrinColors.line),
-          ),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                label,
-                style: VitrinType.label.copyWith(color: VitrinColors.muted, fontSize: 12),
-              ),
-              const Icon(Icons.arrow_drop_down, size: 18, color: VitrinColors.muted),
-            ],
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: Center(
+        child: PopupMenuButton<T>(
+          tooltip: label,
+          onSelected: onSelected,
+          itemBuilder: (_) => [
+            for (final option in options)
+              PopupMenuItem<T>(value: option.value, child: Text(option.label)),
+          ],
+          child: Container(
+            height: _chipHeight,
+            padding: const EdgeInsetsDirectional.only(start: 12, end: 8),
+            decoration: BoxDecoration(
+              color: VitrinColors.surface,
+              borderRadius: Radii.sm8,
+              border: Border.all(color: VitrinColors.line),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: VitrinType.label.copyWith(color: VitrinColors.muted, fontSize: 12),
+                ),
+                const Icon(Icons.arrow_drop_down, size: 18, color: VitrinColors.muted),
+              ],
+            ),
           ),
         ),
       ),
