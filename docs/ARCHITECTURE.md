@@ -175,6 +175,7 @@ Threat model for a read-only catalog app: (a) a hostile network, (b) a hostile p
 | S7 | No tracking, no ads, minimal permissions | v1 requests **INTERNET only**; no analytics SDK, no advertising ID, no location, no contacts |
 | S8 | Supply chain | `pubspec.lock` committed; `dart pub outdated` reviewed at each release; CI runs `dart pub deps --style=compact` and blocks on new direct dependencies without review; every dependency needs a reviewer's note |
 | S9 | Parser hardening | `OfferDto.fromJson` tolerates missing/null fields, ignores unknown keys, caps string lengths (title 300, image URL 2,000), rejects non-finite prices; a malformed row is dropped, never fatal — a hostile payload can at worst hide an offer |
+| S11 | Response size cap | every request is bounded by `AppConfig.maxResponseBytes` (8 MB): a declared `Content-Length` over the cap fails the request, and a streamed body is abandoned the moment it crosses the cap, so a hostile or broken server cannot exhaust memory |
 | S10 | Independent review gate | no branch merges without a second reviewer's approval (not the author). Reviewer's checklist: `docs/REVIEW-GATE.md` |
 
 Explicitly **not** done, with reasons: certificate pinning (breaks on rotation), root/jailbreak detection (no value for read-only data), custom crypto (nothing to encrypt), in-app browser (S3).
@@ -203,19 +204,44 @@ Rules:
 - **Product names stay Turkish**, as on the site: they are what the user sees on the shelf. Everything around them is localized: category name, store name, "price unchanged since", "cheaper in the same category", unit-price labels, dates, plurals.
 - Numbers, prices and dates via `intl` with the locale's own digits/separators (`₺299,00` in `tr`, `299.00 ₺` in `en`); prices always show the currency symbol because the catalog is TRY-only today.
 - Arabic/Urdu/Persian font: bundled Noto Naskh Arabic subset if the platform font renders poorly on Android 6–8 devices; decided by a golden test on the three RTL locales, not by assumption.
+- **Bidirectional text is its own problem.** A Turkish product name (`Peros Sıvı Bakım Deterjanı 4 L`) sits inside an Arabic sentence, and a bare run of Latin inside RTL text reorders punctuation and the trailing `4 L`. Product names, brand names and unit strings are wrapped in Unicode isolates (U+2068 FSI … U+2069 PDI) when interpolated into an RTL sentence, and prices are formatted as a single `NumberFormat` run with the currency, never concatenated by hand. A widget test renders the detail screen in `ar` with a Turkish name and a price to prove the order.
+- **Accessibility is part of the language work, not an afterthought**: every tappable element carries a `Semantics` label in the active locale, the list announces "offer N of M" through `Semantics`, and text must survive `textScaler` at 2.0 without clipping — checked on the tile and the detail screen, because Arabic and German both expand.
+
+### 7b. Accessibility (was missing from v1 of this document)
+
+| Requirement | Where it is enforced |
+|---|---|
+| Every icon-only control has a localized semantic label | review gate item 6; widget tests assert `find.bySemanticsLabel` for the language and refresh buttons |
+| Text scales to 200% without clipping or overlap | tile and detail screen tests at `textScaler: 2.0` |
+| Contrast of text and badges ≥ 4.5:1 | `StoreBadge` derives its colours from the slug and a unit test asserts AA for all 20 stores — the website shipped 17 of 20 badges as white-on-transparent |
+| Screen reader order matches visual order in RTL | manual TalkBack/VoiceOver pass before a release, recorded in the PR |
+| No information conveyed by colour alone | discount is text, not only a green pill |
 
 ## 8. Performance
 
-### 8.1 Measured baseline (Dart 3.14.3, desktop JIT, `page.json` = 2,958,963 B, 9,254 offers)
+### 8.1 Measured baseline — desktop JIT, not a phone
 
-| Operation | Cold | Warm |
+Reproduce with:
+
+```
+curl -s https://aktuel-vitrin.pages.dev/data/page.json -o /tmp/page.json
+dart run tool/bench.dart /tmp/page.json        # Dart 3.14.3, Flutter 3.50.3, Linux x86-64 dev container
+```
+
+These are **estimates for mobile, not measurements**: a desktop JIT run of the parse path says nothing
+about a 2 GB Android phone in release AOT mode. Treat the numbers below as a lower bound and the
+budgets in §8.2 as the real target, to be proven with `flutter drive` timings and a DevTools timeline
+on a physical device before any release.
+
+| Operation (production code path) | Run 1 | Run 3 |
 |---|---|---|
-| `jsonDecode` + map to entities | 168 ms | 34 ms |
-| build lowercase search index | 15.6 ms | 8.5 ms |
-| linear scan of the index for one term | 6.8 ms | 2.2 ms |
-| touch every entity field | 1.2 ms | 0.2 ms |
+| `jsonDecode` of the 2,958,963 B payload | 79.1 ms | 19.8 ms |
+| `parseSnapshot` (decode + defensive DTO mapping + folded search index) | 220.0 ms | 166.5 ms |
+| `SearchOffers` over 9,254 offers, term `deterjan`, 55 hits | 8.93 ms | 1.83 ms |
 
-On a mid-range Android device expect 3–6× these numbers, inside an isolate: parse ≈ 100–600 ms, index ≈ 50–100 ms, per-keystroke search ≤ 15 ms. That is why the whole-catalog approach is viable in v1 without a server-side search API.
+Measured with `dart run tool/bench.dart /tmp/page.json` on 2026-12-19, Dart 3.14.3, Linux x86-64 dev container (desktop JIT).
+
+On a mid-range Android device expect 3–6× these numbers, inside an isolate: parse + index ≈ 500 ms–1.3 s, per-keystroke search ≤ 50 ms. That is why the parse runs in an isolate and why the first frame never waits for it. That is why the whole-catalog approach is viable in v1 without a server-side search API — and it is exactly why these figures are labelled an estimate until a device run replaces them.
 
 ### 8.2 Budgets (enforced by review, measured by DevTools timeline and `flutter drive` timings)
 
@@ -234,6 +260,7 @@ On a mid-range Android device expect 3–6× these numbers, inside an isolate: p
 - `ListView.builder` inside a `CustomScrollView` with `SliverList`; item extent not fixed (titles wrap), but `addAutomaticKeepAlives: false` and `RepaintBoundary` per tile.
 - Images: `cached_network_image` with `memCacheWidth`/`memCacheHeight` sized to the device pixel width of the tile (~360 px @2x → 720 px), so a 1024×1024 CDN JPEG never decodes at full size. Placeholder is a brand-tinted box with the product's first letter, not a spinner, so scrolling never flashes grey.
 - Parsing, index building and filtering run in `Isolate.run`; the UI isolate never touches the raw JSON.
+- "Cheaper in the same category" is a claim, so it has a rule: same canonical category, both offers publish a unit price, identical unit labels, and a strictly lower price per unit. Anything else shows no claim at all (`CheaperAlternative`, with tests). The website once printed "nothing cheaper" for an offer that had nine cheaper matches; the app does not repeat that.
 - `const` constructors and `select`-scoped providers so a search keystroke does not rebuild the list header or the nav bar.
 - Startup does no network call before the first frame: cache read first, then revalidate.
 
@@ -281,12 +308,14 @@ Rules:
 | iOS build minutes (macOS runner) | cost/time | iOS compile only on `main`; Codemagic free tier as fallback |
 | Android 6–8 font shaping for Arabic/Urdu | ugly text on old devices | golden tests on 3 RTL locales; bundled Noto subset if needed |
 | Ahmed's Play/Apple accounts | cannot publish | v1 ships as APK + TestFlight; publishing is his decision and his fees |
+| 99 live offers publish 3840×3840 images | decode time and memory on a 2 GB device | decoded at display size (`memCacheWidth`), placeholder first; the real fix is a thumbnail variant from the site (§12) |
+| Google Play personal account needs 12 testers for 14 days before production | cannot publish on day one | start the closed test as soon as the first APK is stable; this is calendar time, not code |
 | No pagination upstream | whole-catalog download on every cold start without cache | ETag revalidation keeps repeat cost near zero; flagged as API recommendation |
 
 ## 12. What the API should grow (recommendations to the website owner — not changes I make)
 
 1. `GET /api/offers.json?page=1&per_page=500&store=&category=&q=` — pagination + server-side filter, so the app can drop the full snapshot when it grows.
-2. Thumbnail variants: `image_thumb` (≤200 px) and `image_full`, generated through Cloudflare Image Resizing or the store's own resize path, so the list never decodes a 1024 px JPEG.
+2. Thumbnail variants: `image_thumb` (≤200 px) and `image_full` (99 live offers publish 3840×3840 files), generated through Cloudflare Image Resizing or the store's own resize path, so the list never decodes a 1024 px JPEG.
 3. `stores[]` and `categories[]` metadata inside `page.json` (slug → display name per locale, icon/colour) — removes the app's bundled table and its drift risk.
 4. `read_at` per offer and `stale` flag, so the app shows the site's own freshness verdict instead of computing one.
 5. `desc` per locale in the snapshot (today the site generates descriptions procedurally at build time; the app would otherwise duplicate that logic).

@@ -1,6 +1,7 @@
 import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
+import 'package:aktuel_vitrin_app/domain/usecases/cheaper_alternative.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
@@ -29,6 +30,7 @@ final class OfferDetailScreen extends ConsumerWidget {
       );
     }
     final offer = matches.first;
+    final cheaper = CheaperAlternative.find(offers, offer);
     final theme = Theme.of(context);
     final text = theme.textTheme;
     return Scaffold(
@@ -80,6 +82,28 @@ final class OfferDetailScreen extends ConsumerWidget {
               label: '${offer.unitPrice!.value.toStringAsFixed(2)} ₺/${offer.unitPrice!.unit}',
               value: '',
             ),
+          if (cheaper != null) ...[
+            const SizedBox(height: 16),
+            Card(
+              child: Padding(
+                padding: const EdgeInsets.all(12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(StoreCatalog.nameOf(cheaper.store), style: text.titleSmall),
+                    const SizedBox(height: 4),
+                    Text(cheaper.title, maxLines: 2, overflow: TextOverflow.ellipsis),
+                    const SizedBox(height: 4),
+                    Text(
+                      '${cheaper.unitPrice!.value.toStringAsFixed(2)} '
+                      '₺/${cheaper.unitPrice!.unit}',
+                      style: text.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
           const SizedBox(height: 24),
           FilledButton.icon(
             onPressed: null,

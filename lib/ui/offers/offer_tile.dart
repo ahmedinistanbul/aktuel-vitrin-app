@@ -2,6 +2,7 @@ import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
+import 'package:aktuel_vitrin_app/ui/shared/store_badge.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// One offer row in the list: image, title, store, category and price.
@@ -47,13 +48,23 @@ final class OfferTile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: text.titleSmall,
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        '${StoreCatalog.nameOf(offer.store)} · '
-                        '${CategoryCatalog.labelOf(offer.category, languageCode)}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: text.bodySmall?.copyWith(color: theme.colorScheme.outline),
+                      const SizedBox(height: 6),
+                      Row(
+                        children: [
+                          StoreBadge(
+                            slug: offer.store,
+                            storeName: StoreCatalog.nameOf(offer.store),
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              CategoryCatalog.labelOf(offer.category, languageCode),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: text.bodySmall?.copyWith(color: theme.colorScheme.outline),
+                            ),
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 6),
                       Row(

@@ -1,104 +1,135 @@
-/// Category display names per locale, with an English fallback.
+/// Category labels and the raw-value map the site uses, bundled as a fallback.
 ///
-/// English covers all 59 slugs published on 2026-12-19; Arabic and Turkish cover
-/// the ten largest categories and fall back to English for the rest.
+/// English labels cover every canonical slug the catalog publishes; Arabic and
+/// Turkish cover the sixteen slugs in use and fall back to English for the rest.
+///
+/// `_rawToCanonical` is copied from the website's `pipeline/taxonomy.mjs`
+/// (RAW_CATEGORY_MAP, 40 entries, read from the site repository on 2026-12-19),
+/// because 41 raw Turkish category values still appear on 525 live offers. The app
+/// must show the same aisle the website shows, not a Turkish string.
 abstract final class CategoryCatalog {
-  /// Localized label for [slug] in [languageCode].
-  static String labelOf(String slug, String languageCode) {
+  /// Maps a raw Turkish category value published by a chain to a canonical slug.
+  static const Map<String, String> rawToCanonical = {
+    'İçecekler': 'drinks',
+    'Meyve Sebze': 'fruits-vegetables',
+    'Süt Ürünleri': 'dairy-breakfast',
+    'Süt Kahvaltılık': 'dairy-breakfast',
+    'Kırmızı Beyaz Et': 'meat-deli',
+    'Temel Gıda': 'pantry',
+    'Glütensiz Ürünler': 'pantry',
+    'Atıştırmalık': 'snacks',
+    'Dondurma': 'frozen',
+    'Kağıt Kozmetik': 'personal-care',
+    'Bebek Ürünleri': 'baby-kids',
+    'Temizlik Ürünleri': 'cleaning',
+    'Pet Shop': 'pets',
+    'Ev, Yaşam': 'home-living',
+    'Gıda Dışı': 'other',
+    'Kitap, Kırtasiye, Oyuncak': 'stationery',
+    'Tablet': 'electronics',
+    'Tablet Kalemi': 'electronics',
+    'Monitör': 'electronics',
+    'Notebook': 'electronics',
+    'Ekran Kartı': 'electronics',
+    'Mouse': 'electronics',
+    'Çevre Birimleri': 'electronics',
+    'Bilgisayar & Tablet': 'electronics',
+    'Cep Telefonu': 'electronics',
+    'iPhone 16e': 'electronics',
+    'Televizyon': 'electronics',
+    'Televizyon, Ses ve Görüntü Sistemleri': 'electronics',
+    'Bluetooth Kulaklık': 'electronics',
+    'Bluetooth Hoparlör': 'electronics',
+    'Elektrikli Süpürge': 'electronics',
+    'Kahve Makinesi': 'electronics',
+    'Buzdolabı': 'electronics',
+    'Derin Dondurucu': 'electronics',
+    'Bulaşık Makinesi': 'electronics',
+    'Çamaşır Makinesi': 'electronics',
+    'Kurutma Makinesi': 'electronics',
+    'Ankastre ve Set': 'electronics',
+    'Ütü, Ütü Masası': 'electronics',
+    'Hava Temizleyici & Nemlendirici ve Filtreleri': 'electronics',
+    // App-side extension: an oven is an appliance; the site's map has no entry yet.
+    'Fırın': 'electronics',
+  };
+
+  /// Canonical slug for a category value, raw or already canonical.
+  static String canonical(String value) => rawToCanonical[value] ?? value;
+
+  /// Localized label for a category value (raw or canonical) in [languageCode].
+  static String labelOf(String value, String languageCode) {
+    final slug = canonical(value);
     final table = switch (languageCode) {
       'ar' => _ar,
       'tr' => _tr,
       _ => const <String, String>{},
     };
-    return table[slug] ?? _en[slug] ?? slug;
+    return table[slug] ?? _en[slug] ?? _prettify(slug);
+  }
+
+  static String _prettify(String slug) {
+    if (slug.isEmpty) return '';
+    final words = slug.replaceAll('-', ' ').split(' ');
+    return words.map((w) => w.isEmpty ? w : w[0].toUpperCase() + w.substring(1)).join(' ');
   }
 
   static const Map<String, String> _en = {
-    'personal-care': 'Personal care',
-    'other': 'Other',
-    'snacks': 'Snacks',
-    'pantry': 'Pantry',
-    'drinks': 'Drinks',
-    'dairy-breakfast': 'Dairy & breakfast',
-    'home-living': 'Home & living',
     'baby-kids': 'Baby & kids',
-    'meat-deli': 'Meat deli',
-    'cleaning': 'Cleaning',
-    'fruits-vegetables': 'Fruits & vegetables',
-    'pets': 'Pets',
-    'clothing': 'Clothing',
-    'supplements': 'Supplements',
-    'ready-food': 'Ready food',
     'bakery': 'Bakery',
-    'paper': 'Paper',
+    'cleaning': 'Cleaning',
+    'clothing': 'Clothing',
+    'dairy-breakfast': 'Dairy & breakfast',
+    'drinks': 'Drinks',
+    'electronics': 'Electronics',
     'frozen': 'Frozen',
-    'İçecekler': 'İçecekler',
-    'Kağıt Kozmetik': 'Kağıt kozmetik',
-    'Tablet': 'Tablet',
-    'Bebek Ürünleri': 'Bebek ürünleri',
-    'Temizlik Ürünleri': 'Temizlik ürünleri',
-    'Süt Kahvaltılık': 'Süt kahvaltılık',
-    'Temel Gıda': 'Temel gıda',
-    'Kırmızı Beyaz Et': 'Kırmızı beyaz et',
-    'Monitör': 'Monitör',
-    'Notebook': 'Notebook',
-    'Dondurma': 'Dondurma',
-    'Ekran Kartı': 'Ekran kartı',
-    'Elektrikli Süpürge': 'Elektrikli süpürge',
-    'Cep Telefonu': 'Cep telefonu',
-    'Glütensiz Ürünler': 'Glütensiz ürünler',
-    'Gıda Dışı': 'Gıda dışı',
-    'Kitap, Kırtasiye, Oyuncak': 'Kitap, kırtasiye, oyuncak',
-    'Mouse': 'Mouse',
-    'Televizyon': 'Televizyon',
-    'Meyve Sebze': 'Meyve sebze',
-    'Kahve Makinesi': 'Kahve makinesi',
-    'Buzdolabı': 'Buzdolabı',
-    'Bilgisayar & Tablet': 'Bilgisayar & tablet',
-    'Çevre Birimleri': 'Çevre birimleri',
-    'Ütü, Ütü Masası': 'Ütü, ütü masası',
-    'Bluetooth Kulaklık': 'Bluetooth kulaklık',
-    'Bluetooth Hoparlör': 'Bluetooth hoparlör',
-    'Televizyon, Ses ve Görüntü Sistemleri': 'Televizyon, ses ve görüntü sistemleri',
-    'Bulaşık Makinesi': 'Bulaşık makinesi',
-    'Süt Ürünleri': 'Süt ürünleri',
-    'Atıştırmalık': 'Atıştırmalık',
-    'Kurutma Makinesi': 'Kurutma makinesi',
-    'Hava Temizleyici & Nemlendirici ve Filtreleri':
-        'Hava temizleyici & nemlendirici ve filtreleri',
-    'Fırın': 'Fırın',
-    'Derin Dondurucu': 'Derin dondurucu',
-    'Pet Shop': 'Pet shop',
-    'Ev, Yaşam': 'Ev, yaşam',
-    'Çamaşır Makinesi': 'Çamaşır makinesi',
-    'Ankastre ve Set': 'Ankastre ve set',
-    'Tablet Kalemi': 'Tablet kalemi',
-    'iPhone 16e': 'Iphone 16e',
+    'fruits-vegetables': 'Fruits & vegetables',
+    'home-living': 'Home & living',
+    'meat-deli': 'Meat & deli',
+    'other': 'Other',
+    'pantry': 'Pantry',
+    'paper': 'Paper',
+    'personal-care': 'Personal care',
+    'pets': 'Pet',
+    'ready-food': 'Ready food',
+    'snacks': 'Snacks',
+    'stationery': 'Stationery & toys',
+    'supplements': 'Supplements',
   };
 
   static const Map<String, String> _ar = {
-    'fruits-vegetables': 'فواكه وخضروات',
-    'dairy-breakfast': 'ألبان وفطور',
-    'personal-care': 'عناية شخصية',
-    'home-living': 'المنزل',
     'baby-kids': 'أطفال',
-    'other': 'أخرى',
-    'snacks': 'وجبات خفيفة',
-    'pantry': 'مؤونة',
-    'drinks': 'مشروبات',
     'cleaning': 'تنظيف',
+    'dairy-breakfast': 'ألبان وفطور',
+    'drinks': 'مشروبات',
+    'electronics': 'إلكترونيات',
+    'frozen': 'مجمدات',
+    'fruits-vegetables': 'فواكه وخضروات',
+    'home-living': 'المنزل',
+    'meat-deli': 'لحوم',
+    'other': 'أخرى',
+    'pantry': 'مؤونة',
+    'personal-care': 'عناية شخصية',
+    'pets': 'حيوانات أليفة',
+    'snacks': 'وجبات خفيفة',
+    'stationery': 'قرطاسية وألعاب',
   };
 
   static const Map<String, String> _tr = {
-    'fruits-vegetables': 'Meyve & sebze',
-    'dairy-breakfast': 'Süt & kahvaltı',
-    'personal-care': 'Kişisel bakım',
-    'home-living': 'Ev & yaşam',
     'baby-kids': 'Bebek',
-    'other': 'Diğer',
-    'snacks': 'Atıştırmalık',
-    'pantry': 'Gıda',
-    'drinks': 'İçecek',
     'cleaning': 'Temizlik',
+    'dairy-breakfast': 'Süt & kahvaltı',
+    'drinks': 'İçecek',
+    'electronics': 'Elektronik',
+    'frozen': 'Dondurulmuş',
+    'fruits-vegetables': 'Meyve & sebze',
+    'home-living': 'Ev & yaşam',
+    'meat-deli': 'Et',
+    'other': 'Diğer',
+    'pantry': 'Gıda',
+    'personal-care': 'Kişisel bakım',
+    'pets': 'Evcil hayvan',
+    'snacks': 'Atıştırmalık',
+    'stationery': 'Kırtasiye & oyuncak',
   };
 }

@@ -63,6 +63,8 @@ final class OffersRepositoryImpl implements OffersRepository {
       return const RefreshFailed(TimeoutFailure());
     } on SocketException {
       return const RefreshFailed(NetworkFailure());
+    } on ResponseTooLargeException {
+      return const RefreshFailed(ServerFailure(413));
     } on CatalogStatusException catch (error) {
       return RefreshFailed(ServerFailure(error.status));
     } on HttpException {

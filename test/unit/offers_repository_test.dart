@@ -2,6 +2,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:aktuel_vitrin_app/core/config.dart';
 import 'package:aktuel_vitrin_app/core/result.dart';
 import 'package:aktuel_vitrin_app/data/repositories/offers_repository_impl.dart';
 import 'package:aktuel_vitrin_app/data/sources/offers_local_source.dart';
@@ -131,6 +132,26 @@ void main() {
       expect((second as RefreshFailed).failure, isA<SnapshotRejectedFailure>());
       final cached = await repository.loadCached();
       expect(cached.valueOrNull!.offers.length, 2, reason: 'last good cache survives');
+    });
+
+    test('refuses a body larger than the configured cap', () async {
+      final repository = OffersRepositoryImpl(
+        OffersRemoteSource(
+          MockClient(
+            (request) async => http.Response.bytes(
+              utf8.encode(catalog),
+              200,
+              headers: {'content-length': '${catalog.length + 10}'},
+            ),
+          ),
+          config: const AppConfig(maxResponseBytes: 16),
+        ),
+        OffersLocalSource(directory: tempDir),
+      );
+      final outcome = await repository.refresh();
+      expect(outcome, isA<RefreshFailed>());
+      expect((outcome as RefreshFailed).failure, isA<ServerFailure>());
+      expect((outcome.failure as ServerFailure).status, 413);
     });
 
     test('discards a corrupt cache instead of crashing', () async {

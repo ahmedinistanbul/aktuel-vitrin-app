@@ -14,6 +14,7 @@ Map<String, Object?> row({
   String category = 'cleaning',
   Object? price = 299,
   String image = 'https://images.ceptesok.com/cdn-cgi/image/x.png',
+  Map<String, Object?>? unitPrice,
 }) {
   return {
     'id': id,
@@ -23,6 +24,7 @@ Map<String, Object?> row({
     'category': category,
     'price': price,
     'image': image,
+    if (unitPrice != null) 'unit_price': unitPrice,
   };
 }
 

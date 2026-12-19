@@ -5,6 +5,15 @@ import 'dart:io';
 import 'package:aktuel_vitrin_app/core/config.dart';
 import 'package:http/http.dart' as http;
 
+/// The response body exceeded [AppConfig.maxResponseBytes].
+final class ResponseTooLargeException implements Exception {
+  /// Creates the exception for [bytes] received.
+  const ResponseTooLargeException(this.bytes);
+
+  /// Bytes read before the request was abandoned.
+  final int bytes;
+}
+
 /// The server answered with a status outside 200-299 and 304.
 final class CatalogStatusException implements Exception {
   /// Creates the exception for [status].
@@ -79,11 +88,27 @@ final class OffersRemoteSource {
     if (etag != null && etag.isNotEmpty) request.headers['If-None-Match'] = etag;
 
     final streamed = await _client.send(request).timeout(config.totalTimeout);
-    final response = await http.Response.fromStream(streamed).timeout(config.totalTimeout);
-    if (response.statusCode == HttpStatus.notModified) return const RemoteNotModified();
-    if (response.statusCode < 200 || response.statusCode >= 300) {
-      throw CatalogStatusException(response.statusCode);
+    if (streamed.statusCode == HttpStatus.notModified) {
+      await streamed.stream.drain<void>();
+      return const RemoteNotModified();
     }
+    if (streamed.statusCode < 200 || streamed.statusCode >= 300) {
+      await streamed.stream.drain<void>();
+      throw CatalogStatusException(streamed.statusCode);
+    }
+    final declared = streamed.contentLength;
+    if (declared != null && declared > config.maxResponseBytes) {
+      await streamed.stream.drain<void>();
+      throw ResponseTooLargeException(declared);
+    }
+    final bytes = <int>[];
+    await for (final chunk in streamed.stream) {
+      bytes.addAll(chunk);
+      if (bytes.length > config.maxResponseBytes) {
+        throw ResponseTooLargeException(bytes.length);
+      }
+    }
+    final response = http.Response.bytes(bytes, streamed.statusCode, headers: streamed.headers);
     // JSON is UTF-8 by RFC 8259; the site sends no charset, so never trust the
     // header default (latin1) or Turkish characters arrive mangled.
     return RemoteBody(utf8.decode(response.bodyBytes), response.headers['etag']);
