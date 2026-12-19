@@ -1,0 +1,28 @@
+{
+  "appTitle": "Aktuel Vitrin",
+  "searchHint": "Search offers",
+  "retry": "Try again",
+  "loading": "Loading offers…",
+  "noResults": "No offers match your search",
+  "showingCached": "Showing saved offers",
+  "staleData": "This data is older than 48 hours",
+  "openStore": "Open the store",
+  "offerNotFound": "This offer is no longer available",
+  "language": "Language",
+  "offersCount": "{count} offers",
+  "lastUpdated": "Updated {date}",
+  "@offersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@lastUpdated": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
+}

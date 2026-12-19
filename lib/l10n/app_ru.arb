@@ -1,0 +1,14 @@
+{
+  "appTitle": "Aktuel Vitrin",
+  "searchHint": "Поиск предложений",
+  "retry": "Повторить",
+  "loading": "Загрузка предложений…",
+  "noResults": "Ничего не найдено",
+  "showingCached": "Показаны сохранённые предложения",
+  "staleData": "Эти данные старше 48 часов",
+  "openStore": "Открыть магазин",
+  "offerNotFound": "Это предложение больше недоступно",
+  "language": "Язык",
+  "offersCount": "{count} предложений",
+  "lastUpdated": "Обновлено {date}"
+}

@@ -1,0 +1,14 @@
+{
+  "appTitle": "Aktuel Vitrin",
+  "searchHint": "Angebote durchsuchen",
+  "retry": "Erneut versuchen",
+  "loading": "Angebote werden geladen…",
+  "noResults": "Keine Angebote gefunden",
+  "showingCached": "Gespeicherte Angebote werden gezeigt",
+  "staleData": "Diese Daten sind älter als 48 Stunden",
+  "openStore": "Markt öffnen",
+  "offerNotFound": "Dieses Angebot gibt es nicht mehr",
+  "language": "Sprache",
+  "offersCount": "{count} Angebote",
+  "lastUpdated": "Aktualisiert {date}"
+}

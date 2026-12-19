@@ -1,0 +1,14 @@
+{
+  "appTitle": "آکتول ویترین",
+  "searchHint": "جستجوی پیشنهادها",
+  "retry": "تلاش دوباره",
+  "loading": "در حال بارگذاری…",
+  "noResults": "پیشنهادی مطابق جستجو نیست",
+  "showingCached": "پیشنهادهای ذخیره‌شده",
+  "staleData": "این داده بیش از ۴۸ ساعت قدیمی است",
+  "openStore": "باز کردن فروشگاه",
+  "offerNotFound": "این پیشنهاد دیگر موجود نیست",
+  "language": "زبان",
+  "offersCount": "{count} پیشنهاد",
+  "lastUpdated": "به‌روزرسانی {date}"
+}

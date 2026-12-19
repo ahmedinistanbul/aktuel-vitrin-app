@@ -1,0 +1,14 @@
+{
+  "appTitle": "ایکچوئل وٹرن",
+  "searchHint": "پیشکشوں میں تلاش کریں",
+  "retry": "دوبارہ کوشش",
+  "loading": "پیشکشیں لوڈ ہو رہی ہیں…",
+  "noResults": "آپ کی تلاش سے کوئی پیشکش نہیں ملی",
+  "showingCached": "محفوظ پیشکشیں دکھائی جا رہی ہیں",
+  "staleData": "یہ ڈیٹا 48 گھنٹے سے پرانا ہے",
+  "openStore": "اسٹور کھولیں",
+  "offerNotFound": "یہ پیشکش اب دستیاب نہیں",
+  "language": "زبان",
+  "offersCount": "{count} پیشکشیں",
+  "lastUpdated": "اپ ڈیٹ {date}"
+}

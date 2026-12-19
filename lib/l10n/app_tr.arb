@@ -1,0 +1,14 @@
+{
+  "appTitle": "Aktuel Vitrin",
+  "searchHint": "Tekliflerde ara",
+  "retry": "Tekrar dene",
+  "loading": "Teklifler yükleniyor…",
+  "noResults": "Aramanla eşleşen teklif yok",
+  "showingCached": "Kayıtlı teklifler gösteriliyor",
+  "staleData": "Bu veri 48 saatten eski",
+  "openStore": "Mağazayı aç",
+  "offerNotFound": "Bu teklif artık yok",
+  "language": "Dil",
+  "offersCount": "{count} teklif",
+  "lastUpdated": "Güncelleme {date}"
+}

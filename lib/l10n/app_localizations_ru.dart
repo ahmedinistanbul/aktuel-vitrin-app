@@ -1,0 +1,51 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Russian (`ru`).
+class AppLocalizationsRu extends AppLocalizations {
+  AppLocalizationsRu([String locale = 'ru']) : super(locale);
+
+  @override
+  String get appTitle => 'Aktuel Vitrin';
+
+  @override
+  String get searchHint => 'Поиск предложений';
+
+  @override
+  String get retry => 'Повторить';
+
+  @override
+  String get loading => 'Загрузка предложений…';
+
+  @override
+  String get noResults => 'Ничего не найдено';
+
+  @override
+  String get showingCached => 'Показаны сохранённые предложения';
+
+  @override
+  String get staleData => 'Эти данные старше 48 часов';
+
+  @override
+  String get openStore => 'Открыть магазин';
+
+  @override
+  String get offerNotFound => 'Это предложение больше недоступно';
+
+  @override
+  String get language => 'Язык';
+
+  @override
+  String offersCount(int count) {
+    return '$count предложений';
+  }
+
+  @override
+  String lastUpdated(String date) {
+    return 'Обновлено $date';
+  }
+}

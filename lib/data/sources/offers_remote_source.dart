@@ -1,0 +1,91 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:aktuel_vitrin_app/core/config.dart';
+import 'package:http/http.dart' as http;
+
+/// The server answered with a status outside 200-299 and 304.
+final class CatalogStatusException implements Exception {
+  /// Creates the exception for [status].
+  const CatalogStatusException(this.status);
+
+  /// The HTTP status the server returned.
+  final int status;
+}
+
+/// The result of a conditional GET against the catalog endpoint.
+sealed class RemoteResponse {
+  /// Const base constructor for subclasses.
+  const RemoteResponse();
+}
+
+/// The server sent a new catalog body.
+final class RemoteBody extends RemoteResponse {
+  /// Creates a body response.
+  const RemoteBody(this.raw, this.etag);
+
+  /// The raw JSON text.
+  final String raw;
+
+  /// The ETag to send on the next conditional request, when the server sent one.
+  final String? etag;
+}
+
+/// The server confirmed the cached copy is current.
+final class RemoteNotModified extends RemoteResponse {
+  /// Creates a not-modified response.
+  const RemoteNotModified();
+}
+
+/// Fetches the catalog over HTTP with timeouts, retries and conditional requests.
+final class OffersRemoteSource {
+  /// Creates the source.
+  OffersRemoteSource(this._client, {this.config = const AppConfig()});
+
+  final http.Client _client;
+
+  /// The configuration driving URL, timeouts and retries.
+  final AppConfig config;
+
+  /// Downloads the catalog, sending [etag] as `If-None-Match` when provided.
+  ///
+  /// Throws [SocketException], [TimeoutException] or [HttpException] on failure;
+  /// the repository maps those to user-facing failures.
+  Future<RemoteResponse> fetch({String? etag}) async {
+    Object? lastError;
+    for (var attempt = 0; attempt <= config.retryDelays.length; attempt++) {
+      if (attempt > 0) await Future<void>.delayed(config.retryDelays[attempt - 1]);
+      try {
+        return await _attempt(etag);
+      } on http.ClientException catch (error) {
+        lastError = error;
+      } on SocketException catch (error) {
+        lastError = error;
+      } on TimeoutException catch (error) {
+        lastError = error;
+      } on HttpException catch (error) {
+        lastError = error;
+      }
+    }
+    throw lastError is Exception ? lastError : const SocketException('catalog fetch failed');
+  }
+
+  Future<RemoteResponse> _attempt(String? etag) async {
+    final request = http.Request('GET', Uri.parse(config.offersUrl))
+      ..headers['Accept'] = 'application/json'
+      ..headers['Accept-Encoding'] = 'gzip'
+      ..headers['User-Agent'] = 'AktuelVitrinApp/0.1 (+https://aktuel-vitrin.pages.dev)';
+    if (etag != null && etag.isNotEmpty) request.headers['If-None-Match'] = etag;
+
+    final streamed = await _client.send(request).timeout(config.totalTimeout);
+    final response = await http.Response.fromStream(streamed).timeout(config.totalTimeout);
+    if (response.statusCode == HttpStatus.notModified) return const RemoteNotModified();
+    if (response.statusCode < 200 || response.statusCode >= 300) {
+      throw CatalogStatusException(response.statusCode);
+    }
+    // JSON is UTF-8 by RFC 8259; the site sends no charset, so never trust the
+    // header default (latin1) or Turkish characters arrive mangled.
+    return RemoteBody(utf8.decode(response.bodyBytes), response.headers['etag']);
+  }
+}

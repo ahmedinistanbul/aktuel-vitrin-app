@@ -1,0 +1,113 @@
+import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
+import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
+import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
+import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
+import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
+import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
+import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+/// A single offer, rendered from the catalog already on the device.
+final class OfferDetailScreen extends ConsumerWidget {
+  /// Creates the screen for [offerId].
+  const OfferDetailScreen({required this.offerId, super.key});
+
+  /// The offer identifier from the route.
+  final String offerId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
+    final state = ref.watch(offersControllerProvider);
+    final offers = state is OffersReady ? state.offers : const <Offer>[];
+    final matches = offers.where((offer) => offer.id == offerId);
+    if (matches.isEmpty) {
+      return Scaffold(
+        appBar: AppBar(title: Text(l10n.appTitle)),
+        body: Center(child: Text(l10n.offerNotFound)),
+      );
+    }
+    final offer = matches.first;
+    final theme = Theme.of(context);
+    final text = theme.textTheme;
+    return Scaffold(
+      appBar: AppBar(title: Text(StoreCatalog.nameOf(offer.store))),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Center(
+            child: SafeProductImage(url: offer.image, size: 200, label: offer.title),
+          ),
+          const SizedBox(height: 16),
+          Text(offer.title, style: text.headlineSmall),
+          const SizedBox(height: 6),
+          if (offer.brand.isNotEmpty)
+            Text(offer.brand, style: text.bodyMedium?.copyWith(color: theme.colorScheme.outline)),
+          const SizedBox(height: 16),
+          Row(
+            children: [
+              Text(
+                '${offer.price.toStringAsFixed(2)} ₺',
+                style: text.headlineMedium?.copyWith(
+                  color: theme.colorScheme.primary,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              if (offer.oldPrice != null) ...[
+                const SizedBox(width: 10),
+                Text(
+                  offer.oldPrice!.toStringAsFixed(2),
+                  style: text.bodyMedium?.copyWith(
+                    decoration: TextDecoration.lineThrough,
+                    color: theme.colorScheme.outline,
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: 20),
+          _FactRow(
+            label: StoreCatalog.nameOf(offer.store),
+            value: CategoryCatalog.labelOf(
+              offer.category,
+              Localizations.localeOf(context).languageCode,
+            ),
+          ),
+          if (offer.unit.isNotEmpty) _FactRow(label: offer.unit, value: ''),
+          if (offer.unitPrice != null)
+            _FactRow(
+              label: '${offer.unitPrice!.value.toStringAsFixed(2)} ₺/${offer.unitPrice!.unit}',
+              value: '',
+            ),
+          const SizedBox(height: 24),
+          FilledButton.icon(
+            onPressed: null,
+            icon: const Icon(Icons.open_in_new),
+            label: Text(l10n.openStore),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FactRow extends StatelessWidget {
+  const _FactRow({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(label)),
+          if (value.isNotEmpty) Text(value),
+        ],
+      ),
+    );
+  }
+}

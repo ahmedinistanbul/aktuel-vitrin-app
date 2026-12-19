@@ -1,0 +1,14 @@
+{
+  "appTitle": "أكتويل فيترين",
+  "searchHint": "ابحث في العروض",
+  "retry": "حاول تاني",
+  "loading": "جاري تحميل العروض…",
+  "noResults": "مفيش عروض مطابقة لبحثك",
+  "showingCached": "بتعرض عروض محفوظة",
+  "staleData": "البيانات دي أقدم من ٤٨ ساعة",
+  "openStore": "افتح المتجر",
+  "offerNotFound": "العرض ده مش متاح دلوقتي",
+  "language": "اللغة",
+  "offersCount": "{count} عرض",
+  "lastUpdated": "آخر تحديث {date}"
+}
