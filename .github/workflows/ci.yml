@@ -166,8 +166,13 @@ jobs:
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
-          target: google_apis
+          # The Google APIs image boots slower than the plain AVD and the flow test
+          # needs no Play services, so the lighter target is the right one here.
+          target: default
           arch: x86_64
           profile: pixel_2
+          cores: 2
           disable-animations: true
+          emulator-boot-timeout: 1200
+          emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: flutter test integration_test/app_flow_test.dart --profile --dart-define=CI=true
