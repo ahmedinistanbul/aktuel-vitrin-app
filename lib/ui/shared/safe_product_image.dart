@@ -1,3 +1,4 @@
+import 'package:aktuel_vitrin_app/ui/shared/image_cache.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_hosts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:material_ui/material_ui.dart';
@@ -25,6 +26,7 @@ final class SafeProductImage extends StatelessWidget {
     }
     return CachedNetworkImage(
       imageUrl: url,
+      cacheManager: ProductImageCache.manager,
       width: size,
       height: size,
       fit: BoxFit.contain,

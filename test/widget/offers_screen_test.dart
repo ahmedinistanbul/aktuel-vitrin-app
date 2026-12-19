@@ -82,6 +82,21 @@ void main() {
     expect(find.text('Try again'), findsOneWidget);
   });
 
+  testWidgets('survives 200% text scaling without clipping', (tester) async {
+    final snapshot = snapshotWith([
+      parseFixture([row(id: 'a-1')]).offers.single,
+    ]);
+    await tester.pumpWidget(
+      MediaQuery(
+        data: const MediaQueryData(textScaler: TextScaler.linear(2)),
+        child: _wrap(_FakeRepository(snapshot: snapshot)),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.text('Peros Sıvı Bakım Deterjanı Renkliler 4 L'), findsOneWidget);
+  });
+
   testWidgets('renders right to left in Arabic', (tester) async {
     final snapshot = snapshotWith([
       parseFixture([row(id: 'a-1', title: 'Süt 1 L')]).offers.single,
