@@ -67,4 +67,31 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get fieldUnitPrice => 'قیمت واحد';
+
+  @override
+  String get about => 'درباره';
+
+  @override
+  String appVersion(String version) {
+    return 'نسخه برنامه $version';
+  }
+
+  @override
+  String get catalogUpdated => 'کاتالوگ دانلود شد';
+
+  @override
+  String storesCount(int count) {
+    return '$count فروشگاه';
+  }
+
+  @override
+  String cacheSchema(int version) {
+    return 'قالب حافظه v$version';
+  }
+
+  @override
+  String get catalogSource => 'منبع داده';
+
+  @override
+  String get testBuild => 'نسخه آزمایشی: نسخه فروشگاه نیست.';
 }

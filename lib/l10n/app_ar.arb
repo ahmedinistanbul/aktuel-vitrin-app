@@ -21,5 +21,12 @@
   },
   "fieldStore": "المتجر",
   "fieldCategory": "القسم",
-  "fieldUnitPrice": "سعر الوحدة"
+  "fieldUnitPrice": "سعر الوحدة",
+  "about": "حول التطبيق",
+  "appVersion": "إصدار التطبيق {version}",
+  "catalogUpdated": "تاريخ تنزيل الكتالوج",
+  "storesCount": "{count} سلسلة",
+  "cacheSchema": "صيغة التخزين v{version}",
+  "catalogSource": "مصدر البيانات",
+  "testBuild": "نسخة تجريبية: ليست للنشر على المتجر."
 }

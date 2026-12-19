@@ -21,5 +21,12 @@
   },
   "fieldStore": "Markt",
   "fieldCategory": "Kategorie",
-  "fieldUnitPrice": "Preis pro Einheit"
+  "fieldUnitPrice": "Preis pro Einheit",
+  "about": "Über",
+  "appVersion": "App-Version {version}",
+  "catalogUpdated": "Katalog heruntergeladen",
+  "storesCount": "{count} Märkte",
+  "cacheSchema": "Cache-Format v{version}",
+  "catalogSource": "Datenquelle",
+  "testBuild": "Testversion: keine Store-Version."
 }

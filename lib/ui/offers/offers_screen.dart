@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:aktuel_vitrin_app/app/providers.dart';
+import 'package:aktuel_vitrin_app/app/router.dart';
 import 'package:aktuel_vitrin_app/domain/usecases/search_offers.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offer_tile.dart';
@@ -71,6 +72,11 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
             icon: const Icon(Icons.refresh),
             tooltip: l10n.retry,
             onPressed: () => ref.read(offersControllerProvider.notifier).refresh(),
+          ),
+          IconButton(
+            icon: const Icon(Icons.info_outline),
+            tooltip: l10n.about,
+            onPressed: () => context.push(Routes.about),
           ),
         ],
       ),

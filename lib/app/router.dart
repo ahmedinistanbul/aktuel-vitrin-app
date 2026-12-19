@@ -1,3 +1,4 @@
+import 'package:aktuel_vitrin_app/ui/about/about_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
 import 'package:flutter/widgets.dart';
@@ -11,6 +12,9 @@ abstract final class Routes {
   /// A single offer; expects an `id` path parameter.
   static const String offer = '/offer/:id';
 
+  /// Build identity, catalog age and data source.
+  static const String about = '/about';
+
   /// Builds the path for one offer.
   static String offerPath(String id) => '/offer/$id';
 
@@ -23,6 +27,7 @@ GoRouter buildRouter() {
   return GoRouter(
     routes: [
       GoRoute(path: Routes.home, builder: (context, state) => const OffersScreen()),
+      GoRoute(path: Routes.about, builder: (context, state) => const AboutScreen()),
       GoRoute(
         path: Routes.offer,
         redirect: (context, state) {

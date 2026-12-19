@@ -28,5 +28,33 @@
   "cheaperTitle": "Cheaper per unit",
   "fieldStore": "Store",
   "fieldCategory": "Category",
-  "fieldUnitPrice": "Unit price"
+  "fieldUnitPrice": "Unit price",
+  "about": "About",
+  "appVersion": "App version {version}",
+  "@appVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogUpdated": "Catalog downloaded",
+  "storesCount": "{count} stores",
+  "@storesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cacheSchema": "Cache format v{version}",
+  "@cacheSchema": {
+    "placeholders": {
+      "version": {
+        "type": "int"
+      }
+    }
+  },
+  "catalogSource": "Data source",
+  "testBuild": "Test build: not a store release."
 }

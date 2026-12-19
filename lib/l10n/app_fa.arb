@@ -21,5 +21,12 @@
   },
   "fieldStore": "فروشگاه",
   "fieldCategory": "دسته",
-  "fieldUnitPrice": "قیمت واحد"
+  "fieldUnitPrice": "قیمت واحد",
+  "about": "درباره",
+  "appVersion": "نسخه برنامه {version}",
+  "catalogUpdated": "کاتالوگ دانلود شد",
+  "storesCount": "{count} فروشگاه",
+  "cacheSchema": "قالب حافظه v{version}",
+  "catalogSource": "منبع داده",
+  "testBuild": "نسخه آزمایشی: نسخه فروشگاه نیست."
 }

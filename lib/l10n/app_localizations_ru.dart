@@ -69,4 +69,31 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get fieldUnitPrice => 'Цена за единицу';
+
+  @override
+  String get about => 'О приложении';
+
+  @override
+  String appVersion(String version) {
+    return 'Версия приложения $version';
+  }
+
+  @override
+  String get catalogUpdated => 'Каталог загружен';
+
+  @override
+  String storesCount(int count) {
+    return '$count сетей';
+  }
+
+  @override
+  String cacheSchema(int version) {
+    return 'Формат кэша v$version';
+  }
+
+  @override
+  String get catalogSource => 'Источник данных';
+
+  @override
+  String get testBuild => 'Тестовая сборка: не для магазина.';
 }

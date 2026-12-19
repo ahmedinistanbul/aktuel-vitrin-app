@@ -70,4 +70,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get fieldUnitPrice => 'سعر الوحدة';
+
+  @override
+  String get about => 'حول التطبيق';
+
+  @override
+  String appVersion(String version) {
+    return 'إصدار التطبيق $version';
+  }
+
+  @override
+  String get catalogUpdated => 'تاريخ تنزيل الكتالوج';
+
+  @override
+  String storesCount(int count) {
+    return '$count سلسلة';
+  }
+
+  @override
+  String cacheSchema(int version) {
+    return 'صيغة التخزين v$version';
+  }
+
+  @override
+  String get catalogSource => 'مصدر البيانات';
+
+  @override
+  String get testBuild => 'نسخة تجريبية: ليست للنشر على المتجر.';
 }

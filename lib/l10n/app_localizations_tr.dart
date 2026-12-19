@@ -67,4 +67,31 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get fieldUnitPrice => 'Birim fiyatı';
+
+  @override
+  String get about => 'Hakkında';
+
+  @override
+  String appVersion(String version) {
+    return 'Uygulama sürümü $version';
+  }
+
+  @override
+  String get catalogUpdated => 'Katalog indirildi';
+
+  @override
+  String storesCount(int count) {
+    return '$count market';
+  }
+
+  @override
+  String cacheSchema(int version) {
+    return 'Önbellek biçimi v$version';
+  }
+
+  @override
+  String get catalogSource => 'Veri kaynağı';
+
+  @override
+  String get testBuild => 'Test sürümü: mağaza sürümü değildir.';
 }

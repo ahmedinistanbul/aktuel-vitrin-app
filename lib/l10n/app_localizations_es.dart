@@ -67,4 +67,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get fieldUnitPrice => 'Precio por unidad';
+
+  @override
+  String get about => 'Acerca de';
+
+  @override
+  String appVersion(String version) {
+    return 'Versión de la app $version';
+  }
+
+  @override
+  String get catalogUpdated => 'Catálogo descargado';
+
+  @override
+  String storesCount(int count) {
+    return '$count cadenas';
+  }
+
+  @override
+  String cacheSchema(int version) {
+    return 'Formato de caché v$version';
+  }
+
+  @override
+  String get catalogSource => 'Fuente de datos';
+
+  @override
+  String get testBuild => 'Versión de prueba: no es una versión de tienda.';
 }

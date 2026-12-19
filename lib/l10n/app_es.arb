@@ -21,5 +21,12 @@
   },
   "fieldStore": "Tienda",
   "fieldCategory": "Categoría",
-  "fieldUnitPrice": "Precio por unidad"
+  "fieldUnitPrice": "Precio por unidad",
+  "about": "Acerca de",
+  "appVersion": "Versión de la app {version}",
+  "catalogUpdated": "Catálogo descargado",
+  "storesCount": "{count} cadenas",
+  "cacheSchema": "Formato de caché v{version}",
+  "catalogSource": "Fuente de datos",
+  "testBuild": "Versión de prueba: no es una versión de tienda."
 }

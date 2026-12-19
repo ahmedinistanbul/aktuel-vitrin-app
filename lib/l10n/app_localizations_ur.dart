@@ -67,4 +67,31 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get fieldUnitPrice => 'فی یونٹ قیمت';
+
+  @override
+  String get about => 'تعارف';
+
+  @override
+  String appVersion(String version) {
+    return 'ایپ ورژن $version';
+  }
+
+  @override
+  String get catalogUpdated => 'کیٹلاگ ڈاؤن لوڈ ہوا';
+
+  @override
+  String storesCount(int count) {
+    return '$count اسٹورز';
+  }
+
+  @override
+  String cacheSchema(int version) {
+    return 'کیشے فارمیٹ v$version';
+  }
+
+  @override
+  String get catalogSource => 'ڈیٹا ماخذ';
+
+  @override
+  String get testBuild => 'ٹیسٹ بلڈ: اسٹور ریلیز نہیں۔';
 }

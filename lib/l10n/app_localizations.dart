@@ -199,6 +199,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Unit price'**
   String get fieldUnitPrice;
+
+  /// No description provided for @about.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get about;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'App version {version}'**
+  String appVersion(String version);
+
+  /// No description provided for @catalogUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog downloaded'**
+  String get catalogUpdated;
+
+  /// No description provided for @storesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stores'**
+  String storesCount(int count);
+
+  /// No description provided for @cacheSchema.
+  ///
+  /// In en, this message translates to:
+  /// **'Cache format v{version}'**
+  String cacheSchema(int version);
+
+  /// No description provided for @catalogSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Data source'**
+  String get catalogSource;
+
+  /// No description provided for @testBuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Test build: not a store release.'**
+  String get testBuild;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
