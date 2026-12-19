@@ -72,7 +72,7 @@ final class OfferDetailScreen extends ConsumerWidget {
                           borderRadius: Radii.pill,
                         ),
                         child: Text(
-                          '−$discount%',
+                          Bidi.isolate('−$discount%'),
                           style: text.titleSmall?.copyWith(
                             color: AppTheme.brandGreen,
                             fontWeight: FontWeight.w700,
