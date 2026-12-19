@@ -7,8 +7,10 @@ on:
   workflow_dispatch:
 
 concurrency:
+  # Cancel superseded runs on pull requests only: on main every push must finish,
+  # otherwise the commit that gets merged never has a green run of its own.
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   FLUTTER_VERSION: 3.50.3
