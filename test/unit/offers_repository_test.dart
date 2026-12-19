@@ -115,6 +115,24 @@ void main() {
       expect(calls, 3, reason: 'one attempt plus two retries');
     });
 
+    test('rejects a halved payload and keeps the last good snapshot', () async {
+      var call = 0;
+      final repository = buildRepository(
+        MockClient((request) async {
+          call++;
+          final body = call == 1 ? catalog : rawCatalog([row(id: 'a-1')]);
+          return http.Response.bytes(utf8.encode(body), 200, headers: {'etag': '"v$call"'});
+        }),
+      );
+      final first = await repository.refresh();
+      expect(first, isA<RefreshUpdated>());
+      final second = await repository.refresh();
+      expect(second, isA<RefreshFailed>());
+      expect((second as RefreshFailed).failure, isA<SnapshotRejectedFailure>());
+      final cached = await repository.loadCached();
+      expect(cached.valueOrNull!.offers.length, 2, reason: 'last good cache survives');
+    });
+
     test('discards a corrupt cache instead of crashing', () async {
       final local = OffersLocalSource(directory: tempDir);
       await local.write(

@@ -1,4 +1,5 @@
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
+import 'package:aktuel_vitrin_app/domain/usecases/search_normalizer.dart';
 
 /// Filters a snapshot by a free-text query over title, brand, store and category.
 abstract final class SearchOffers {
@@ -11,7 +12,7 @@ abstract final class SearchOffers {
     required String query,
     int limit = 200,
   }) {
-    final tokens = query.toLowerCase().trim().split(RegExp(r'\s+')).where((t) => t.isNotEmpty);
+    final tokens = SearchNormalizer.normalize(query).split(' ').where((t) => t.isNotEmpty);
     if (tokens.isEmpty) return offers;
     final results = <Offer>[];
     for (var i = 0; i < offers.length; i++) {

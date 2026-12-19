@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:aktuel_vitrin_app/data/models/offer_dto.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
+import 'package:aktuel_vitrin_app/domain/usecases/search_normalizer.dart';
 
 /// Turns the raw catalog payload into a snapshot. Runs inside an isolate.
 OffersSnapshot parseSnapshot(String raw, DateTime fetchedAt, {required bool fromCache}) {
@@ -18,7 +19,9 @@ OffersSnapshot parseSnapshot(String raw, DateTime fetchedAt, {required bool from
   }
   final index = <String>[];
   for (final offer in offers) {
-    index.add('${offer.title} ${offer.brand} ${offer.store} ${offer.category}'.toLowerCase());
+    index.add(
+      SearchNormalizer.normalize('${offer.title} ${offer.brand} ${offer.store} ${offer.category}'),
+    );
   }
   return OffersSnapshot(
     offers: offers,

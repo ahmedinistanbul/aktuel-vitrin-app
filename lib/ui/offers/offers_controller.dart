@@ -6,6 +6,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Drives the offers list: cached catalog first, then a network refresh.
 final class OffersController extends Notifier<OffersState> {
+  int _generation = 0;
+
   @override
   OffersState build() {
     Future<void>.microtask(_start);
@@ -40,7 +42,9 @@ final class OffersController extends Notifier<OffersState> {
 
   Future<void> _refresh() async {
     final repository = ref.read(offersRepositoryProvider);
+    final generation = ++_generation;
     final outcome = await repository.refresh();
+    if (generation != _generation) return;
     switch (outcome) {
       case RefreshUpdated(:final snapshot):
         state = _readyFrom(snapshot);

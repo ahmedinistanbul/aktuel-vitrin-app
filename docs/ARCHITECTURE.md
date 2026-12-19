@@ -306,6 +306,16 @@ Rules:
 | D8 | Cache-first, revalidate with ETag | always download | 500 KB per cold start is unacceptable on mobile data |
 | D9 | iOS build only on `main` | every PR | macOS runner minutes on a private repo bill 10× |
 
+## 13b. What the reviewers changed
+
+Both external reviews (ChatGPT and Muse) and the fixes they produced are recorded in
+[`docs/reviews/2026-12-19-architecture-review.md`](reviews/2026-12-19-architecture-review.md).
+Three findings were accepted and fixed in code: the snapshot sanity gate (a valid but
+wrong payload can no longer replace a good cache), search normalization for Turkish and
+Arabic (ASCII and Arabic queries now match Turkish titles), and a generation guard
+against refresh races. The image pipeline, iOS-on-PR and transliteration items are
+recorded there as open work with their reasons.
+
 ## 14. Open questions for the reviewers
 
 1. Is `Isolate.run` per refresh the right granularity, or should the app keep a long-lived isolate for parse + index + filter?

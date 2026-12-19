@@ -79,6 +79,15 @@ final class CacheFailure extends AppFailure {
   const CacheFailure() : super('cache');
 }
 
+/// The downloaded catalog failed the sanity gate and was not stored.
+final class SnapshotRejectedFailure extends AppFailure {
+  /// Creates a rejection failure carrying the [reason] code.
+  const SnapshotRejectedFailure(this.reason) : super('snapshot-rejected');
+
+  /// Machine-readable rejection reason, for example `countDrop`.
+  final String reason;
+}
+
 /// There is neither network data nor a usable cache.
 final class NoDataFailure extends AppFailure {
   /// Creates a no-data failure.

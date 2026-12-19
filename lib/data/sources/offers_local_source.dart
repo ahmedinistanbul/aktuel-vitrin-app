@@ -6,7 +6,12 @@ import 'package:path_provider/path_provider.dart';
 /// The catalog text and metadata kept on disk between launches.
 final class CachedSnapshot {
   /// Creates a cached snapshot record.
-  const CachedSnapshot({required this.raw, required this.etag, required this.fetchedAt});
+  const CachedSnapshot({
+    required this.raw,
+    required this.etag,
+    required this.fetchedAt,
+    this.count,
+  });
 
   /// The raw JSON text.
   final String raw;
@@ -16,6 +21,9 @@ final class CachedSnapshot {
 
   /// When the text was downloaded.
   final DateTime fetchedAt;
+
+  /// How many offers the cached text held, used as the sanity-gate baseline.
+  final int? count;
 }
 
 /// Stores the catalog in the app's support directory with atomic writes.
@@ -48,6 +56,7 @@ final class OffersLocalSource {
         raw: await bodyFile.readAsString(),
         etag: meta['etag'] as String?,
         fetchedAt: fetchedAt,
+        count: (meta['count'] as num?)?.toInt(),
       );
     } on FileSystemException {
       return null;
@@ -69,6 +78,7 @@ final class OffersLocalSource {
         'schemaVersion': schemaVersion,
         'etag': snapshot.etag,
         'fetchedAt': snapshot.fetchedAt.toIso8601String(),
+        'count': snapshot.count,
       }),
     );
   }

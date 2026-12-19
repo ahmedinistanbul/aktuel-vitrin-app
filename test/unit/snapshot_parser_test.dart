@@ -16,10 +16,10 @@ void main() {
       expect(snapshot.offers.map((o) => o.id), ['a-1', 'c-3']);
     });
 
-    test('builds a lowercase search index parallel to the offers', () {
+    test('builds a folded search index parallel to the offers', () {
       final snapshot = parseFixture([row(id: 'a-1', title: 'SÜT 1 L', brand: 'PINAR')]);
       expect(snapshot.searchIndex.length, snapshot.offers.length);
-      expect(snapshot.searchIndex.single, contains('süt 1 l'));
+      expect(snapshot.searchIndex.single, contains('sut 1 l'));
       expect(snapshot.searchIndex.single, contains('pinar'));
     });
 

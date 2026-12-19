@@ -5,6 +5,7 @@ import 'dart:isolate';
 import 'package:aktuel_vitrin_app/core/clock.dart';
 import 'package:aktuel_vitrin_app/core/result.dart';
 import 'package:aktuel_vitrin_app/data/models/snapshot_parser.dart';
+import 'package:aktuel_vitrin_app/data/models/snapshot_validation.dart';
 import 'package:aktuel_vitrin_app/data/sources/offers_local_source.dart';
 import 'package:aktuel_vitrin_app/data/sources/offers_remote_source.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
@@ -45,9 +46,17 @@ final class OffersRepositoryImpl implements OffersRepository {
       }
       final fetchedAt = _clock();
       final snapshot = await _parse(response.raw, fetchedAt, fromCache: false);
-      if (snapshot.offers.isEmpty) return const RefreshFailed(ParseFailure());
+      final rejection = SnapshotValidation.check(snapshot.offers, previousCount: cached?.count);
+      if (rejection != null) {
+        return RefreshFailed(SnapshotRejectedFailure(rejection.name));
+      }
       await _local.write(
-        CachedSnapshot(raw: response.raw, etag: response.etag, fetchedAt: fetchedAt),
+        CachedSnapshot(
+          raw: response.raw,
+          etag: response.etag,
+          fetchedAt: fetchedAt,
+          count: snapshot.offers.length,
+        ),
       );
       return RefreshUpdated(snapshot);
     } on TimeoutException {

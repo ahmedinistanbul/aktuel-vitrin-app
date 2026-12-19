@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:aktuel_vitrin_app/data/models/snapshot_parser.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
+import 'package:aktuel_vitrin_app/domain/usecases/search_normalizer.dart';
 
 Map<String, Object?> row({
   String id = 'sok-1',
@@ -34,7 +35,9 @@ OffersSnapshot snapshotWith(List<Offer> offers, {bool fromCache = false}) {
     fromCache: fromCache,
     searchIndex: [
       for (final offer in offers)
-        '${offer.title} ${offer.brand} ${offer.store} ${offer.category}'.toLowerCase(),
+        SearchNormalizer.normalize(
+          '${offer.title} ${offer.brand} ${offer.store} ${offer.category}',
+        ),
     ],
   );
 }
