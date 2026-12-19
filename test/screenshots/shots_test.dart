@@ -10,6 +10,7 @@ import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
 import 'package:aktuel_vitrin_app/ui/list/saved_list_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
+import 'package:aktuel_vitrin_app/ui/offers/filter_sheet.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
 import 'package:aktuel_vitrin_app/ui/search/search_screen.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
@@ -64,13 +65,13 @@ OffersSnapshot _snapshot() {
       price: 299.9,
       oldPrice: 599.8,
       discount: 50,
-      image: 'https://images.ceptesok.com/fixtures/sok.jpg',
+      image: 'https://images.ceptesok.com/fixtures/01.jpg',
       unitPrice: {'value': 74.75, 'unit': 'L'},
     ),
     row(
       id: 'bim-2',
       store: 'bim',
-      image: 'https://images.ceptesok.com/fixtures/bim.jpg',
+      image: 'https://images.ceptesok.com/fixtures/02.jpg',
       category: 'dairy-breakfast',
       title: 'Süt Tam Yağlı 1 L',
       brand: 'PINAR',
@@ -81,7 +82,7 @@ OffersSnapshot _snapshot() {
     row(
       id: 'migros-3',
       store: 'migros',
-      image: 'https://images.ceptesok.com/fixtures/bizimtoptan.jpg',
+      image: 'https://images.ceptesok.com/fixtures/03.jpg',
       title: 'Bulaşık Deterjanı Limon 750 ml',
       price: 89.9,
       oldPrice: 149.9,
@@ -90,7 +91,7 @@ OffersSnapshot _snapshot() {
     row(
       id: 'a101-4',
       store: 'a101',
-      image: 'https://images.ceptesok.com/fixtures/gratis.jpg',
+      image: 'https://images.ceptesok.com/fixtures/04.jpg',
       category: 'snacks',
       title: 'Milka Sütlü Çikolata 100 g',
       brand: 'MILKA',
@@ -100,7 +101,7 @@ OffersSnapshot _snapshot() {
     ),
     row(
       id: 'sok-5',
-      image: 'https://images.ceptesok.com/fixtures/hakmarexpress.jpg',
+      image: 'https://images.ceptesok.com/fixtures/05.jpg',
       category: 'drinks',
       title: 'Burn Enerji İçeceği 500 ml',
       price: 49.9,
@@ -110,7 +111,7 @@ OffersSnapshot _snapshot() {
     row(
       id: 'carrefoursa-6',
       store: 'carrefoursa',
-      image: 'https://images.ceptesok.com/fixtures/happy.jpg',
+      image: 'https://images.ceptesok.com/fixtures/06.jpg',
       category: 'home-living',
       title: 'Piknik Sepeti 28 L',
       price: 149.5,
@@ -147,11 +148,19 @@ Future<void> _settleImages(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 50));
 }
 
-/// Real product photos, resized for the repo, keyed by store slug.
+/// The 32 real product photos shipped with the design system, used in place of
+/// the network image a widget test cannot download.
+///
+/// They live under `test/fixtures/` rather than `assets/`: they are review and
+/// golden fixtures, and bundling a megabyte of store photos into the shipped
+/// app for that purpose would grow every install for nothing.
+final List<String> _photoFiles = (Directory(
+  'test/fixtures/products',
+).listSync().whereType<File>().map((file) => file.path).toList()..sort());
+
 ImageProvider _photo(String url) {
-  final store = url.split('/').last.replaceAll('.jpg', '');
-  final file = File('test/fixtures/images/$store.jpg');
-  return MemoryImage(file.readAsBytesSync());
+  final index = url.hashCode.abs() % _photoFiles.length;
+  return MemoryImage(File(_photoFiles[index]).readAsBytesSync());
 }
 
 void main() {
@@ -171,8 +180,8 @@ void main() {
     final tag = width.toInt();
 
     void phone(WidgetTester tester) {
-      tester.view.physicalSize = size * 2;
-      tester.view.devicePixelRatio = 2;
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.reset);
     }
 
@@ -199,7 +208,8 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byIcon(Icons.tune).first);
       await tester.pumpAndSettle();
-      await expectLater(find.byType(MaterialApp), matchesGoldenFile('images/filters_ar_$tag.png'));
+      // The sheet itself, not the whole app: the review is of the filter panel.
+      await expectLater(find.byType(FilterSheet), matchesGoldenFile('images/filters_ar_$tag.png'));
     });
 
     testWidgets('product ar $tag', (tester) async {
