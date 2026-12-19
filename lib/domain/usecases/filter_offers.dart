@@ -1,8 +1,9 @@
+import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 
 /// How the list is ordered.
 enum OfferSort {
-  /// Discount first, then the cheaper unit price: the site's own default.
+  /// Highest discount first, then the lower price: the site's own default.
   smart,
 
   /// Highest discount percentage first.
@@ -67,7 +68,10 @@ final class OfferFilter {
   /// Store slug, or empty for all stores.
   final String store;
 
-  /// Category slug, or empty for all categories.
+  /// Canonical category slug, or empty for all categories.
+  ///
+  /// Stored canonical: the catalog carries both canonical slugs and raw Turkish
+  /// labels (525 offers), so a raw value would silently match nothing.
   final String category;
 
   /// Minimum discount tier.
@@ -111,7 +115,7 @@ final class OfferFilter {
   /// Whether [offer] passes every restriction in this filter.
   bool matches(Offer offer) {
     if (store.isNotEmpty && offer.store != store) return false;
-    if (category.isNotEmpty && offer.category != category) return false;
+    if (category.isNotEmpty && CategoryCatalog.canonical(offer.category) != category) return false;
     if (discount != DiscountTier.any && (offer.discountPercent ?? 0) < discount.minimumPercent) {
       return false;
     }

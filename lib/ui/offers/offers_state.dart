@@ -19,6 +19,7 @@ final class OffersReady extends OffersState {
   const OffersReady({
     required this.offers,
     required this.searchIndex,
+    required this.searchIndexById,
     required this.fetchedAt,
     required this.fromCache,
     this.refreshing = false,
@@ -29,6 +30,10 @@ final class OffersReady extends OffersState {
 
   /// Lowercased search haystacks, parallel to [offers].
   final List<String> searchIndex;
+
+  /// The same haystacks keyed by offer id, built once when the catalog loads so
+  /// a rebuild never has to zip two 9,254-row lists together again.
+  final Map<String, String> searchIndexById;
 
   /// When this catalog was downloaded.
   final DateTime fetchedAt;

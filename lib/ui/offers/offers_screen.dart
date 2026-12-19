@@ -4,8 +4,8 @@ import 'package:aktuel_vitrin_app/app/providers.dart';
 import 'package:aktuel_vitrin_app/app/router.dart';
 import 'package:aktuel_vitrin_app/app/theme.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
+import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/usecases/filter_offers.dart';
-import 'package:aktuel_vitrin_app/domain/usecases/search_offers.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
@@ -14,6 +14,7 @@ import 'package:aktuel_vitrin_app/ui/offers/filter_sheet.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offer_card.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
+import 'package:aktuel_vitrin_app/ui/offers/visible_offers.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
@@ -193,12 +194,7 @@ class _ReadyView extends ConsumerWidget {
     final theme = Theme.of(context);
     final query = ref.watch(searchQueryProvider);
     final filter = ref.watch(offerFilterProvider);
-    final filtered = filter.apply(state.offers);
-    final visible = SearchOffers.call(
-      offers: filtered,
-      searchIndex: _indexFor(state, filtered),
-      query: query,
-    );
+    final visible = ref.watch(visibleOffersProvider).offers;
     final stale = DateTime.now().toUtc().difference(state.fetchedAt) > const Duration(hours: 48);
     return Column(
       children: [
@@ -293,17 +289,6 @@ class _ReadyView extends ConsumerWidget {
     );
   }
 
-  /// The search haystacks that line up with the filtered list.
-  ///
-  /// Filtering reorders and drops rows, so the parallel index built for the whole
-  /// catalog cannot be used as-is; the ids keep the two lists aligned.
-  List<String> _indexFor(OffersReady state, List<Offer> filtered) {
-    final byId = <String, String>{};
-    for (var i = 0; i < state.offers.length; i++) {
-      byId[state.offers[i].id] = state.searchIndex[i];
-    }
-    return [for (final offer in filtered) byId[offer.id] ?? ''];
-  }
 }
 
 class _Notice extends StatelessWidget {
@@ -380,7 +365,7 @@ class _FilterStrip extends StatelessWidget {
           if (filter.store.isNotEmpty) ...[
             const SizedBox(width: Insets.sm),
             _Pill(
-              label: filter.store,
+              label: StoreCatalog.nameOf(filter.store),
               icon: Icons.storefront,
               selected: true,
               onTap: onClearStore,

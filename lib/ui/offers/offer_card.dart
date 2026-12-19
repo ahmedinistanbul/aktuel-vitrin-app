@@ -66,9 +66,15 @@ class _OfferCardState extends ConsumerState<OfferCard> {
         final offer = widget.offer;
         if (offer.image.isEmpty || !ImageHosts.isAllowed(offer.image)) return;
         if (SafeProductImage.debugImagesEnabled) return;
+        // Decode at the size the card will draw, not at the full CDN resolution:
+        // an unbounded precache would hold 3840px images in memory.
+        final dpr = MediaQuery.devicePixelRatioOf(context);
         unawaited(
           precacheImage(
-            CachedNetworkImageProvider(offer.image, cacheManager: ProductImageCache.manager),
+            ResizeImage(
+              CachedNetworkImageProvider(offer.image, cacheManager: ProductImageCache.manager),
+              width: (108 * dpr).round(),
+            ),
             context,
           ),
         );

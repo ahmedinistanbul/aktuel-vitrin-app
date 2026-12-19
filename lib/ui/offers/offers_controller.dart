@@ -54,6 +54,7 @@ final class OffersController extends Notifier<OffersState> {
           state = OffersReady(
             offers: current.offers,
             searchIndex: current.searchIndex,
+            searchIndexById: current.searchIndexById,
             fetchedAt: current.fetchedAt,
             fromCache: false,
           );
@@ -64,6 +65,7 @@ final class OffersController extends Notifier<OffersState> {
           state = OffersReady(
             offers: current.offers,
             searchIndex: current.searchIndex,
+            searchIndexById: current.searchIndexById,
             fetchedAt: current.fetchedAt,
             fromCache: current.fromCache,
           );
@@ -77,6 +79,10 @@ final class OffersController extends Notifier<OffersState> {
     return OffersReady(
       offers: snapshot.offers,
       searchIndex: snapshot.searchIndex,
+      searchIndexById: {
+        for (var i = 0; i < snapshot.offers.length; i++)
+          snapshot.offers[i].id: snapshot.searchIndex[i],
+      },
       fetchedAt: snapshot.fetchedAt,
       fromCache: snapshot.fromCache,
       refreshing: refreshing,

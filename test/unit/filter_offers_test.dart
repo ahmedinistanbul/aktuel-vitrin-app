@@ -72,6 +72,16 @@ void main() {
     expect(const OfferFilter().apply(catalog).last.id, 'd');
   });
 
+  test('a raw Turkish category is matched through its canonical slug', () {
+    // 525 offers carry the raw label rather than the canonical slug.
+    final raw = [
+      _offer(id: 'raw-1', store: 'sok', category: 'Temizlik Ürünleri', price: 10),
+      _offer(id: 'raw-2', store: 'sok', price: 20),
+    ];
+    final matched = const OfferFilter(category: 'cleaning').apply(raw);
+    expect(matched.map((o) => o.id), containsAll(['raw-1', 'raw-2']));
+  });
+
   test('counts the active restrictions for the filter pill', () {
     expect(const OfferFilter(store: 'bim', discount: DiscountTier.fifty).activeCount, 2);
     expect(const OfferFilter(sort: OfferSort.cheapest).activeCount, 0);
