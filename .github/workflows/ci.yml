@@ -215,19 +215,24 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Build a release APK (debug-signed, installable, not publishable)
+      # Per-ABI APKs: each one stays small enough to hand out as a single file, and a phone
+      # only downloads the architecture it actually runs.
+      - name: Build release APKs per ABI (debug-signed, installable, not publishable)
         run: |
           set -uo pipefail
           for attempt in 1 2 3; do
-            if flutter build apk --release; then exit 0; fi
+            if flutter build apk --release --split-per-abi; then exit 0; fi
             sleep 20
           done
           exit 1
       - name: Package with install notes
         run: |
+          set -euo pipefail
           mkdir -p dist
-          cp build/app/outputs/flutter-apk/app-release.apk dist/aktuel-vitrin-test.apk
+          cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk dist/aktuel-vitrin-test-arm64-v8a.apk
+          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk dist/aktuel-vitrin-test-armeabi-v7a.apk
           cp docs/INSTALL.md dist/INSTALL.md
+          ls -l dist
       - uses: actions/upload-artifact@v4
         with:
           name: aktuel-vitrin-test-apk
