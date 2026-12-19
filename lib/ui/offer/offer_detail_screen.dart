@@ -1,4 +1,5 @@
 import 'package:aktuel_vitrin_app/app/theme.dart';
+import 'package:aktuel_vitrin_app/design/vitrin_tokens.dart';
 import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
@@ -130,45 +131,62 @@ final class OfferDetailScreen extends ConsumerWidget {
           ),
           if (cheaper != null) ...[
             const SizedBox(height: Insets.lg),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(Insets.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: Insets.sm, vertical: 2),
-                          decoration: const BoxDecoration(
-                            color: AppTheme.brandLime,
-                            borderRadius: Radii.pill,
-                          ),
-                          child: Text(
-                            l10n.cheaperTitle,
-                            style: text.labelMedium?.copyWith(color: AppTheme.brandGreen),
-                          ),
-                        ),
-                        const SizedBox(width: Insets.sm),
-                        Expanded(
-                          child: Text(StoreCatalog.nameOf(cheaper.store), style: text.titleSmall),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: Insets.sm),
-                    Text(cheaper.title, maxLines: 2, overflow: TextOverflow.ellipsis),
-                    const SizedBox(height: Insets.xs),
-                    Text(
-                      Bidi.isolate(
-                        PriceFormat.perUnit(
-                          cheaper.unitPrice!.value,
-                          cheaper.unitPrice!.unit,
-                          locale,
+            // A cheaper match is a row, not a second product page: 88dp tall,
+            // the strip says why it is here, the row says what it costs.
+            SizedBox(
+              height: 88,
+              child: Card(
+                clipBehavior: Clip.antiAlias,
+                child: InkWell(
+                  onTap: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => OfferDetailScreen(offerId: cheaper.id)),
+                  ),
+                  child: Row(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(Insets.sm),
+                        child: SafeProductImage(url: cheaper.image, size: 64, label: cheaper.title),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Row(
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                                  decoration: const BoxDecoration(
+                                    color: VitrinColors.limeSoft,
+                                    borderRadius: Radii.sm8,
+                                  ),
+                                  child: Text(
+                                    l10n.cheaperTitle,
+                                    style: VitrinType.badge.copyWith(color: VitrinColors.limeInk),
+                                  ),
+                                ),
+                                const SizedBox(width: Insets.sm),
+                                Text(
+                                  StoreCatalog.nameOf(cheaper.store),
+                                  style: VitrinType.label.copyWith(color: VitrinColors.muted),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              cheaper.title,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: VitrinType.bodyStrong,
+                            ),
+                            const SizedBox(height: 2),
+                            PriceBlock.row(price: cheaper.price, oldPrice: cheaper.oldPrice),
+                          ],
                         ),
                       ),
-                      style: text.bodySmall,
-                    ),
-                  ],
+                      const SizedBox(width: Insets.md),
+                    ],
+                  ),
                 ),
               ),
             ),
