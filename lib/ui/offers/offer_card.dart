@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:aktuel_vitrin_app/app/theme.dart';
+import 'package:aktuel_vitrin_app/design/vitrin_tokens.dart';
 import 'package:aktuel_vitrin_app/domain/category_catalog.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offer.dart';
 import 'package:aktuel_vitrin_app/domain/store_catalog.dart';
@@ -18,10 +18,12 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// One offer as a card in the two-column grid.
+/// One offer as a card in the two-column grid (direction A).
 ///
-/// The card carries the three things a shopper decides on: how big the discount
-/// is, what it costs now versus before, and which chain is selling it.
+/// Structure and sizes follow `spec/02-components.md`: a 4:3 photo plate with a
+/// photo capped at 100dp, the discount and store badges on the plate, the add
+/// button at its bottom-end corner, then a fixed-height text block so a long
+/// Arabic title cannot make one card taller than its neighbour.
 final class OfferCard extends ConsumerStatefulWidget {
   /// Creates the card.
   const OfferCard({
@@ -48,7 +50,7 @@ final class OfferCard extends ConsumerStatefulWidget {
   static const int prefetchLimit = 6;
 
   /// The square the card draws its photo in, in logical pixels.
-  static const double imageSize = 108;
+  static const double imageSize = VitrinLayout.cardImage;
 
   @override
   ConsumerState<OfferCard> createState() => _OfferCardState();
@@ -59,7 +61,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
   void initState() {
     super.initState();
     // The first screenful is fetched right away so the grid never shows empty
-    // squares on the way in; later cards load as they scroll.
+    // plates on the way in; later cards load as they scroll.
     if (widget.animationIndex < OfferCard.prefetchLimit) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted) return;
@@ -87,12 +89,15 @@ class _OfferCardState extends ConsumerState<OfferCard> {
   @override
   Widget build(BuildContext context) {
     final offer = widget.offer;
-    final animationIndex = widget.animationIndex;
-    final theme = Theme.of(context);
-    final text = theme.textTheme;
     final locale = Localizations.localeOf(context);
     final discount = offer.discountPercent?.round();
     final oldPrice = offer.oldPrice;
+    final unitPrice = offer.unitPrice;
+    final saved = ref.watch(savedListProvider).valueOrNull ?? const [];
+    var quantity = 0;
+    for (final item in saved) {
+      if (item.offerId == offer.id) quantity = item.quantity;
+    }
     return RepaintBoundary(
           child: Card(
             clipBehavior: Clip.antiAlias,
@@ -101,18 +106,17 @@ class _OfferCardState extends ConsumerState<OfferCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(
+                  AspectRatio(
+                    aspectRatio: 4 / 3,
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        ColoredBox(
-                          color: const Color(0xFFF3F2EC),
-                          child: Center(
-                            child: SafeProductImage(
-                              url: offer.image,
-                              size: OfferCard.imageSize,
-                              label: offer.title,
-                            ),
+                        const ColoredBox(color: VitrinColors.plate),
+                        Center(
+                          child: SafeProductImage(
+                            url: offer.image,
+                            size: OfferCard.imageSize,
+                            label: offer.title,
                           ),
                         ),
                         if (discount != null && discount > 0)
@@ -132,7 +136,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                         PositionedDirectional(
                           bottom: Insets.sm,
                           end: Insets.sm,
-                          child: _AddButton(offerId: offer.id),
+                          child: _AddButton(offerId: offer.id, quantity: quantity),
                         ),
                       ],
                     ),
@@ -142,18 +146,21 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          offer.title,
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                          style: text.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+                        SizedBox(
+                          height: VitrinLayout.cardTitleTwoLines,
+                          child: Text(
+                            offer.title,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: VitrinType.bodyStrong,
+                          ),
                         ),
                         const SizedBox(height: Insets.xs),
                         Text(
                           CategoryCatalog.labelOf(offer.category, widget.languageCode),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style: text.bodySmall,
+                          style: VitrinType.label,
                         ),
                         const SizedBox(height: Insets.sm),
                         Row(
@@ -164,28 +171,35 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                                 Bidi.isolate(PriceFormat.format(offer.price, locale)),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: text.titleMedium?.copyWith(
-                                  color: AppTheme.brandGreen,
-                                  fontWeight: FontWeight.w700,
-                                ),
+                                style: VitrinType.title.copyWith(color: VitrinColors.green),
                               ),
                             ),
                             if (oldPrice != null) ...[
-                              const SizedBox(width: Insets.xs + 2),
+                              const SizedBox(width: 6),
                               Flexible(
                                 child: Text(
                                   Bidi.isolate(PriceFormat.format(oldPrice, locale)),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: text.bodySmall?.copyWith(
+                                  style: VitrinType.label.copyWith(
                                     decoration: TextDecoration.lineThrough,
-                                    color: AppTheme.muted,
                                   ),
                                 ),
                               ),
                             ],
                           ],
                         ),
+                        if (unitPrice != null) ...[
+                          const SizedBox(height: 2),
+                          Text(
+                            Bidi.isolate(
+                              PriceFormat.perUnit(unitPrice.value, unitPrice.unit, locale),
+                            ),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: VitrinType.caption,
+                          ),
+                        ],
                       ],
                     ),
                   ),
@@ -198,7 +212,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
         .fadeIn(
           duration: Motion.normal,
           // A capped stagger keeps a long list from feeling slow to arrive.
-          delay: Motion.stagger * (animationIndex.clamp(0, 8)),
+          delay: Motion.stagger * (widget.animationIndex.clamp(0, 8)),
         )
         .slideY(begin: 0.04, end: 0, curve: Curves.easeOutCubic);
   }
@@ -212,58 +226,37 @@ class _DiscountBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: Insets.sm, vertical: 2),
-      decoration: const BoxDecoration(color: AppTheme.brandLime, borderRadius: Radii.pill),
-      child: Text(
-        '−$percent%',
-        style: const TextStyle(
-          fontFamily: AppTheme.fontFamily,
-          fontSize: 12,
-          fontWeight: FontWeight.w700,
-          color: AppTheme.brandGreen,
-        ),
-      ),
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+      decoration: const BoxDecoration(color: VitrinColors.lime, borderRadius: Radii.sm8),
+      child: Text('−$percent%', style: VitrinType.badge),
     );
   }
 }
 
 class _AddButton extends ConsumerWidget {
-  const _AddButton({required this.offerId});
+  const _AddButton({required this.offerId, required this.quantity});
 
   final String offerId;
+  final int quantity;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final saved = ref.watch(savedListProvider).valueOrNull ?? const [];
-    var quantity = 0;
-    for (final item in saved) {
-      if (item.offerId == offerId) quantity = item.quantity;
-    }
+    final saved = quantity > 0;
     return Material(
-      color: quantity > 0 ? AppTheme.brandLime : AppTheme.brandGreen,
-      shape: const CircleBorder(),
-      elevation: 2,
+      color: saved ? VitrinColors.lime : VitrinColors.green,
+      borderRadius: Radii.sm10,
       child: InkWell(
-        customBorder: const CircleBorder(),
+        borderRadius: Radii.sm10,
         onTap: () => ref.read(savedListProvider.notifier).add(offerId),
         child: Tooltip(
           message: l10n.addToList,
           child: SizedBox(
-            width: 36,
-            height: 36,
-            child: quantity > 0
-                ? Center(
-                    child: Text(
-                      '$quantity',
-                      style: const TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontWeight: FontWeight.w700,
-                        color: AppTheme.brandGreen,
-                      ),
-                    ),
-                  )
-                : const Icon(Icons.add, size: 20, color: Colors.white),
+            width: VitrinLayout.minTapCompact,
+            height: VitrinLayout.minTapCompact,
+            child: saved
+                ? Center(child: Text('$quantity', style: VitrinType.badge))
+                : const Icon(Icons.add, size: 18, color: VitrinColors.lime),
           ),
         ),
       ),

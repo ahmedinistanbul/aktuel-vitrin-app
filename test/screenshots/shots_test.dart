@@ -147,11 +147,6 @@ Future<void> _settleImages(WidgetTester tester) async {
   await tester.pump(const Duration(milliseconds: 50));
 }
 
-void _phone(WidgetTester tester) {
-  tester.view.physicalSize = const Size(390, 844) * 2;
-  tester.view.devicePixelRatio = 2;
-  addTearDown(tester.view.reset);
-}
 
 /// Real product photos, resized for the repo, keyed by store slug.
 ImageProvider _photo(String url) {
@@ -171,77 +166,80 @@ void main() {
     SafeProductImage.debugImageOverride = null;
   });
 
-  testWidgets('home ar', (tester) async {
-    _phone(tester);
-    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
-    await tester.pumpAndSettle();
-    await _settleImages(tester);
-    await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_ar.png'));
-  });
+  // The design is verified at both widths the spec names, smallest first.
+  for (final width in const [360.0, 390.0]) {
+    final size = width == 360 ? const Size(360, 800) : const Size(390, 844);
+    final tag = width.toInt();
 
-  testWidgets('home ar 360dp', (tester) async {
-    // The smallest phone width the app supports: the title must not truncate.
-    tester.view.physicalSize = const Size(360, 800) * 2;
-    tester.view.devicePixelRatio = 2;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
-    await tester.pumpAndSettle();
-    await _settleImages(tester);
-    expect(find.text('أكتويل فيترين'), findsOneWidget);
-    await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_ar_360.png'));
-  });
+    void phone(WidgetTester tester) {
+      tester.view.physicalSize = size * 2;
+      tester.view.devicePixelRatio = 2;
+      addTearDown(tester.view.reset);
+    }
 
-  testWidgets('home en', (tester) async {
-    _phone(tester);
-    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('en')));
-    await tester.pumpAndSettle();
-    await _settleImages(tester);
-    await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_en.png'));
-  });
+    testWidgets('home ar $tag', (tester) async {
+      phone(tester);
+      await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
+      await tester.pumpAndSettle();
+      await _settleImages(tester);
+      expect(find.text('أكتويل فيترين'), findsOneWidget);
+      await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_ar_$tag.png'));
+    });
 
-  testWidgets('filters ar', (tester) async {
-    _phone(tester);
-    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.tune).first);
-    await tester.pumpAndSettle();
-    await expectLater(find.byType(MaterialApp), matchesGoldenFile('images/filters_ar.png'));
-  });
+    testWidgets('home en $tag', (tester) async {
+      phone(tester);
+      await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('en')));
+      await tester.pumpAndSettle();
+      await _settleImages(tester);
+      await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_en_$tag.png'));
+    });
 
-  testWidgets('my list ar', (tester) async {
-    _phone(tester);
-    await tester.pumpWidget(
-      _wrap(
-        const SavedListScreen(),
-        const Locale('ar'),
-        saved: const [
-          SavedItem(offerId: 'sok-1', quantity: 2),
-          SavedItem(offerId: 'bim-2'),
-          SavedItem(offerId: 'migros-3'),
-        ],
-      ),
-    );
-    await tester.pumpAndSettle();
-    await _settleImages(tester);
-    await _settleImages(tester);
-    await expectLater(find.byType(SavedListScreen), matchesGoldenFile('images/list_ar.png'));
-  });
+    testWidgets('filters ar $tag', (tester) async {
+      phone(tester);
+      await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.tune).first);
+      await tester.pumpAndSettle();
+      await expectLater(find.byType(MaterialApp), matchesGoldenFile('images/filters_ar_$tag.png'));
+    });
 
-  testWidgets('search ar', (tester) async {
-    _phone(tester);
-    await tester.pumpWidget(_wrap(const SearchScreen(), const Locale('ar')));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'süt');
-    await tester.pumpAndSettle();
-    await _settleImages(tester);
-    await expectLater(find.byType(SearchScreen), matchesGoldenFile('images/search_ar.png'));
-  });
+    testWidgets('product ar $tag', (tester) async {
+      phone(tester);
+      await tester.pumpWidget(_wrap(const OfferDetailScreen(offerId: 'sok-1'), const Locale('ar')));
+      await tester.pumpAndSettle();
+      await _settleImages(tester);
+      await expectLater(
+        find.byType(OfferDetailScreen),
+        matchesGoldenFile('images/product_ar_$tag.png'),
+      );
+    });
 
-  testWidgets('product ar', (tester) async {
-    _phone(tester);
-    await tester.pumpWidget(_wrap(const OfferDetailScreen(offerId: 'sok-1'), const Locale('ar')));
-    await tester.pumpAndSettle();
-    await _settleImages(tester);
-    await expectLater(find.byType(OfferDetailScreen), matchesGoldenFile('images/product_ar.png'));
-  });
+    testWidgets('search ar $tag', (tester) async {
+      phone(tester);
+      await tester.pumpWidget(_wrap(const SearchScreen(), const Locale('ar')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField), 'süt');
+      await tester.pumpAndSettle();
+      await _settleImages(tester);
+      await expectLater(find.byType(SearchScreen), matchesGoldenFile('images/search_ar_$tag.png'));
+    });
+
+    testWidgets('my list ar $tag', (tester) async {
+      phone(tester);
+      await tester.pumpWidget(
+        _wrap(
+          const SavedListScreen(),
+          const Locale('ar'),
+          saved: const [
+            SavedItem(offerId: 'sok-1', quantity: 2),
+            SavedItem(offerId: 'bim-2'),
+            SavedItem(offerId: 'migros-3'),
+          ],
+        ),
+      );
+      await tester.pumpAndSettle();
+      await _settleImages(tester);
+      await expectLater(find.byType(SavedListScreen), matchesGoldenFile('images/list_ar_$tag.png'));
+    });
+  }
 }

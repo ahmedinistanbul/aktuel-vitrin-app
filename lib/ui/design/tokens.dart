@@ -45,6 +45,12 @@ abstract final class Radii {
   /// 24 logical pixels, for sheets and pills.
   static const double xl = 24;
 
+  /// 8 logical pixels, for badges and small plates.
+  static const BorderRadius sm8 = BorderRadius.all(Radius.circular(sm));
+
+  /// 10 logical pixels, for the add button on a card.
+  static const BorderRadius sm10 = BorderRadius.all(Radius.circular(10));
+
   /// Card radius as a border radius.
   static const BorderRadius card = BorderRadius.all(Radius.circular(lg));
 
