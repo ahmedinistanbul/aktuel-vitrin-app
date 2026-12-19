@@ -37,9 +37,9 @@ Widget _wrap(OffersSnapshot snapshot, Locale locale) {
 
 void main() {
   final offers = parseFixture([
-    row(id: 'sok-1', title: 'Süt', store: 'Şok'),
-    row(id: 'bim-2', title: 'Ekmek', store: 'BİM'),
-    row(id: 'bim-3', title: 'Yoğurt', store: 'BİM'),
+    row(title: 'Süt'),
+    row(id: 'bim-2', title: 'Ekmek', store: 'bim'),
+    row(id: 'bim-3', title: 'Yoğurt', store: 'bim'),
   ]).offers;
   final snapshot = snapshotWith(offers);
 

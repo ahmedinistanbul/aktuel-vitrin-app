@@ -28,5 +28,19 @@
   "storesCount": "{count} سلسلة",
   "cacheSchema": "صيغة التخزين v{version}",
   "catalogSource": "مصدر البيانات",
-  "testBuild": "نسخة تجريبية: ليست للنشر على المتجر."
+  "testBuild": "نسخة تجريبية: ليست للنشر على المتجر.",
+  "filters": "الفلاتر",
+  "sortBy": "الترتيب",
+  "all": "الكل",
+  "clearAll": "مسح الكل",
+  "apply": "اعرض {count} عرضاً",
+  "sortSmart": "الأنسب أولاً",
+  "sortDiscount": "أعلى خصم",
+  "sortCheapest": "الأرخص أولاً",
+  "sortPriciest": "الأغلى أولاً",
+  "stores": "المتاجر",
+  "categories": "الأقسام",
+  "discount": "الخصم",
+  "price": "السعر",
+  "discountFrom": "{percent}%+"
 }

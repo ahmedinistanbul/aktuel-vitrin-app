@@ -11,6 +11,7 @@ dependencies:
   collection: ^1.18.0
   flutter:
     sdk: flutter
+  flutter_animate: ^4.5.2
   flutter_cache_manager: ^3.4.1
   flutter_localizations:
     sdk: flutter
@@ -37,6 +38,19 @@ flutter:
     - assets/fonts/
     - assets/branding/
   fonts:
+    - family: Tajawal
+      fonts:
+        - asset: assets/fonts/Tajawal-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Tajawal-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Tajawal-Bold.ttf
+          weight: 700
+    # A small Latin subset that carries the lira sign (U+20BA), which Tajawal
+    # and the Naskh face both lack; prices would otherwise print a tofu box.
+    - family: NotoSansLatin
+      fonts:
+        - asset: assets/fonts/NotoSansLatin-Subset.ttf
     - family: NotoNaskhArabic
       fonts:
         - asset: assets/fonts/NotoNaskhArabic-Regular.ttf

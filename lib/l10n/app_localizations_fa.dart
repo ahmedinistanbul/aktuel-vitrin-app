@@ -94,4 +94,50 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get testBuild => 'نسخه آزمایشی: نسخه فروشگاه نیست.';
+
+  @override
+  String get filters => 'فیلترها';
+
+  @override
+  String get sortBy => 'ترتیب';
+
+  @override
+  String get all => 'همه';
+
+  @override
+  String get clearAll => 'پاک کردن همه';
+
+  @override
+  String apply(int count) {
+    return 'نمایش $count پیشنهاد';
+  }
+
+  @override
+  String get sortSmart => 'مناسب‌ترین';
+
+  @override
+  String get sortDiscount => 'بیشترین تخفیف';
+
+  @override
+  String get sortCheapest => 'ارزان‌ترین';
+
+  @override
+  String get sortPriciest => 'گران‌ترین';
+
+  @override
+  String get stores => 'فروشگاه‌ها';
+
+  @override
+  String get categories => 'دسته‌ها';
+
+  @override
+  String get discount => 'تخفیف';
+
+  @override
+  String get price => 'قیمت';
+
+  @override
+  String discountFrom(int percent) {
+    return '$percent%+';
+  }
 }

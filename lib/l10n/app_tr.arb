@@ -28,5 +28,19 @@
   "storesCount": "{count} market",
   "cacheSchema": "Önbellek biçimi v{version}",
   "catalogSource": "Veri kaynağı",
-  "testBuild": "Test sürümü: mağaza sürümü değildir."
+  "testBuild": "Test sürümü: mağaza sürümü değildir.",
+  "filters": "Filtreler",
+  "sortBy": "Sırala",
+  "all": "Tümü",
+  "clearAll": "Temizle",
+  "apply": "{count} teklifi göster",
+  "sortSmart": "En uygun",
+  "sortDiscount": "En yüksek indirim",
+  "sortCheapest": "En ucuz",
+  "sortPriciest": "En pahalı",
+  "stores": "Marketler",
+  "categories": "Kategoriler",
+  "discount": "İndirim",
+  "price": "Fiyat",
+  "discountFrom": "%{percent}+"
 }

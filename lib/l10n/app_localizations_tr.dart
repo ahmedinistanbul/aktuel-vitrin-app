@@ -94,4 +94,50 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get testBuild => 'Test sürümü: mağaza sürümü değildir.';
+
+  @override
+  String get filters => 'Filtreler';
+
+  @override
+  String get sortBy => 'Sırala';
+
+  @override
+  String get all => 'Tümü';
+
+  @override
+  String get clearAll => 'Temizle';
+
+  @override
+  String apply(int count) {
+    return '$count teklifi göster';
+  }
+
+  @override
+  String get sortSmart => 'En uygun';
+
+  @override
+  String get sortDiscount => 'En yüksek indirim';
+
+  @override
+  String get sortCheapest => 'En ucuz';
+
+  @override
+  String get sortPriciest => 'En pahalı';
+
+  @override
+  String get stores => 'Marketler';
+
+  @override
+  String get categories => 'Kategoriler';
+
+  @override
+  String get discount => 'İndirim';
+
+  @override
+  String get price => 'Fiyat';
+
+  @override
+  String discountFrom(int percent) {
+    return '%$percent+';
+  }
 }

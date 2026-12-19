@@ -94,4 +94,50 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get testBuild => 'ٹیسٹ بلڈ: اسٹور ریلیز نہیں۔';
+
+  @override
+  String get filters => 'فلٹرز';
+
+  @override
+  String get sortBy => 'ترتیب';
+
+  @override
+  String get all => 'سب';
+
+  @override
+  String get clearAll => 'سب صاف کریں';
+
+  @override
+  String apply(int count) {
+    return '$count پیشکشیں دکھائیں';
+  }
+
+  @override
+  String get sortSmart => 'بہترین میچ';
+
+  @override
+  String get sortDiscount => 'سب سے زیادہ رعایت';
+
+  @override
+  String get sortCheapest => 'سب سے سستا';
+
+  @override
+  String get sortPriciest => 'سب سے مہنگا';
+
+  @override
+  String get stores => 'اسٹورز';
+
+  @override
+  String get categories => 'اقسام';
+
+  @override
+  String get discount => 'رعایت';
+
+  @override
+  String get price => 'قیمت';
+
+  @override
+  String discountFrom(int percent) {
+    return '$percent%+';
+  }
 }

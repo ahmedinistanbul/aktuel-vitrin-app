@@ -28,5 +28,19 @@
   "storesCount": "{count} cadenas",
   "cacheSchema": "Formato de caché v{version}",
   "catalogSource": "Fuente de datos",
-  "testBuild": "Versión de prueba: no es una versión de tienda."
+  "testBuild": "Versión de prueba: no es una versión de tienda.",
+  "filters": "Filtros",
+  "sortBy": "Ordenar",
+  "all": "Todo",
+  "clearAll": "Borrar todo",
+  "apply": "Ver {count} ofertas",
+  "sortSmart": "Mejor coincidencia",
+  "sortDiscount": "Mayor descuento",
+  "sortCheapest": "Más barato",
+  "sortPriciest": "Más caro",
+  "stores": "Tiendas",
+  "categories": "Categorías",
+  "discount": "Descuento",
+  "price": "Precio",
+  "discountFrom": "{percent}%+"
 }

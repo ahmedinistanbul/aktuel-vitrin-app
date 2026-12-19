@@ -241,6 +241,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Test build: not a store release.'**
   String get testBuild;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @all.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get all;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear all'**
+  String get clearAll;
+
+  /// No description provided for @apply.
+  ///
+  /// In en, this message translates to:
+  /// **'Show {count} offers'**
+  String apply(int count);
+
+  /// No description provided for @sortSmart.
+  ///
+  /// In en, this message translates to:
+  /// **'Best match'**
+  String get sortSmart;
+
+  /// No description provided for @sortDiscount.
+  ///
+  /// In en, this message translates to:
+  /// **'Biggest discount'**
+  String get sortDiscount;
+
+  /// No description provided for @sortCheapest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheapest first'**
+  String get sortCheapest;
+
+  /// No description provided for @sortPriciest.
+  ///
+  /// In en, this message translates to:
+  /// **'Most expensive first'**
+  String get sortPriciest;
+
+  /// No description provided for @stores.
+  ///
+  /// In en, this message translates to:
+  /// **'Stores'**
+  String get stores;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @discountFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%+'**
+  String discountFrom(int percent);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

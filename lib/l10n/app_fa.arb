@@ -28,5 +28,19 @@
   "storesCount": "{count} فروشگاه",
   "cacheSchema": "قالب حافظه v{version}",
   "catalogSource": "منبع داده",
-  "testBuild": "نسخه آزمایشی: نسخه فروشگاه نیست."
+  "testBuild": "نسخه آزمایشی: نسخه فروشگاه نیست.",
+  "filters": "فیلترها",
+  "sortBy": "ترتیب",
+  "all": "همه",
+  "clearAll": "پاک کردن همه",
+  "apply": "نمایش {count} پیشنهاد",
+  "sortSmart": "مناسب‌ترین",
+  "sortDiscount": "بیشترین تخفیف",
+  "sortCheapest": "ارزان‌ترین",
+  "sortPriciest": "گران‌ترین",
+  "stores": "فروشگاه‌ها",
+  "categories": "دسته‌ها",
+  "discount": "تخفیف",
+  "price": "قیمت",
+  "discountFrom": "{percent}%+"
 }

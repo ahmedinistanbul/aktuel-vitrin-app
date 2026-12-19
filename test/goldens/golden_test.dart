@@ -33,6 +33,8 @@ Future<void> _loadFonts() async {
   for (final entry in {
     'NotoNaskhArabic': 'assets/fonts/NotoNaskhArabic-Regular.ttf',
     'NotoSans': 'test/fixtures/fonts/NotoSans-Regular.ttf',
+    'Tajawal': 'assets/fonts/Tajawal-Regular.ttf',
+    'NotoSansLatin': 'assets/fonts/NotoSansLatin-Subset.ttf',
   }.entries) {
     final bytes = File(entry.value).readAsBytesSync();
     final loader = FontLoader(entry.key)..addFont(Future.value(ByteData.sublistView(bytes)));
@@ -84,9 +86,7 @@ Widget _wrap(Widget child, Locale locale) {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       // The real theme, with the bundled Latin face swapped in so glyphs render.
-      theme: AppTheme.light().copyWith(
-        textTheme: AppTheme.light().textTheme.apply(fontFamily: 'NotoSans'),
-      ),
+      theme: AppTheme.light(),
       home: child,
     ),
   );

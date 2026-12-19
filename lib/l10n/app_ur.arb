@@ -28,5 +28,19 @@
   "storesCount": "{count} اسٹورز",
   "cacheSchema": "کیشے فارمیٹ v{version}",
   "catalogSource": "ڈیٹا ماخذ",
-  "testBuild": "ٹیسٹ بلڈ: اسٹور ریلیز نہیں۔"
+  "testBuild": "ٹیسٹ بلڈ: اسٹور ریلیز نہیں۔",
+  "filters": "فلٹرز",
+  "sortBy": "ترتیب",
+  "all": "سب",
+  "clearAll": "سب صاف کریں",
+  "apply": "{count} پیشکشیں دکھائیں",
+  "sortSmart": "بہترین میچ",
+  "sortDiscount": "سب سے زیادہ رعایت",
+  "sortCheapest": "سب سے سستا",
+  "sortPriciest": "سب سے مہنگا",
+  "stores": "اسٹورز",
+  "categories": "اقسام",
+  "discount": "رعایت",
+  "price": "قیمت",
+  "discountFrom": "{percent}%+"
 }

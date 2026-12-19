@@ -28,5 +28,19 @@
   "storesCount": "{count} сетей",
   "cacheSchema": "Формат кэша v{version}",
   "catalogSource": "Источник данных",
-  "testBuild": "Тестовая сборка: не для магазина."
+  "testBuild": "Тестовая сборка: не для магазина.",
+  "filters": "Фильтры",
+  "sortBy": "Сортировка",
+  "all": "Все",
+  "clearAll": "Сбросить",
+  "apply": "Показать {count}",
+  "sortSmart": "Лучшее совпадение",
+  "sortDiscount": "Больше скидка",
+  "sortCheapest": "Сначала дешёвые",
+  "sortPriciest": "Сначала дорогие",
+  "stores": "Магазины",
+  "categories": "Категории",
+  "discount": "Скидка",
+  "price": "Цена",
+  "discountFrom": "{percent}%+"
 }

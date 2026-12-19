@@ -96,4 +96,50 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get testBuild => 'Тестовая сборка: не для магазина.';
+
+  @override
+  String get filters => 'Фильтры';
+
+  @override
+  String get sortBy => 'Сортировка';
+
+  @override
+  String get all => 'Все';
+
+  @override
+  String get clearAll => 'Сбросить';
+
+  @override
+  String apply(int count) {
+    return 'Показать $count';
+  }
+
+  @override
+  String get sortSmart => 'Лучшее совпадение';
+
+  @override
+  String get sortDiscount => 'Больше скидка';
+
+  @override
+  String get sortCheapest => 'Сначала дешёвые';
+
+  @override
+  String get sortPriciest => 'Сначала дорогие';
+
+  @override
+  String get stores => 'Магазины';
+
+  @override
+  String get categories => 'Категории';
+
+  @override
+  String get discount => 'Скидка';
+
+  @override
+  String get price => 'Цена';
+
+  @override
+  String discountFrom(int percent) {
+    return '$percent%+';
+  }
 }

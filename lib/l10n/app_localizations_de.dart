@@ -94,4 +94,50 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get testBuild => 'Testversion: keine Store-Version.';
+
+  @override
+  String get filters => 'Filter';
+
+  @override
+  String get sortBy => 'Sortieren';
+
+  @override
+  String get all => 'Alle';
+
+  @override
+  String get clearAll => 'Zurücksetzen';
+
+  @override
+  String apply(int count) {
+    return '$count Angebote zeigen';
+  }
+
+  @override
+  String get sortSmart => 'Beste Übereinstimmung';
+
+  @override
+  String get sortDiscount => 'Größter Rabatt';
+
+  @override
+  String get sortCheapest => 'Günstigste zuerst';
+
+  @override
+  String get sortPriciest => 'Teuerste zuerst';
+
+  @override
+  String get stores => 'Märkte';
+
+  @override
+  String get categories => 'Kategorien';
+
+  @override
+  String get discount => 'Rabatt';
+
+  @override
+  String get price => 'Preis';
+
+  @override
+  String discountFrom(int percent) {
+    return '$percent%+';
+  }
 }

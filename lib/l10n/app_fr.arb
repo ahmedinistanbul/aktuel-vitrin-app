@@ -28,5 +28,19 @@
   "storesCount": "{count} enseignes",
   "cacheSchema": "Format du cache v{version}",
   "catalogSource": "Source des données",
-  "testBuild": "Version de test : pas une version store."
+  "testBuild": "Version de test : pas une version store.",
+  "filters": "Filtres",
+  "sortBy": "Trier",
+  "all": "Tout",
+  "clearAll": "Tout effacer",
+  "apply": "Voir {count} offres",
+  "sortSmart": "Plus pertinent",
+  "sortDiscount": "Plus grosse remise",
+  "sortCheapest": "Moins cher",
+  "sortPriciest": "Plus cher",
+  "stores": "Enseignes",
+  "categories": "Catégories",
+  "discount": "Remise",
+  "price": "Prix",
+  "discountFrom": "{percent}%+"
 }

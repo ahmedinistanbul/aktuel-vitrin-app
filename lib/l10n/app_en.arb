@@ -56,5 +56,33 @@
     }
   },
   "catalogSource": "Data source",
-  "testBuild": "Test build: not a store release."
+  "testBuild": "Test build: not a store release.",
+  "filters": "Filters",
+  "sortBy": "Sort by",
+  "all": "All",
+  "clearAll": "Clear all",
+  "apply": "Show {count} offers",
+  "@apply": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortSmart": "Best match",
+  "sortDiscount": "Biggest discount",
+  "sortCheapest": "Cheapest first",
+  "sortPriciest": "Most expensive first",
+  "stores": "Stores",
+  "categories": "Categories",
+  "discount": "Discount",
+  "price": "Price",
+  "discountFrom": "{percent}%+",
+  "@discountFrom": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
 }

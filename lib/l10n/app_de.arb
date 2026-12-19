@@ -28,5 +28,19 @@
   "storesCount": "{count} Märkte",
   "cacheSchema": "Cache-Format v{version}",
   "catalogSource": "Datenquelle",
-  "testBuild": "Testversion: keine Store-Version."
+  "testBuild": "Testversion: keine Store-Version.",
+  "filters": "Filter",
+  "sortBy": "Sortieren",
+  "all": "Alle",
+  "clearAll": "Zurücksetzen",
+  "apply": "{count} Angebote zeigen",
+  "sortSmart": "Beste Übereinstimmung",
+  "sortDiscount": "Größter Rabatt",
+  "sortCheapest": "Günstigste zuerst",
+  "sortPriciest": "Teuerste zuerst",
+  "stores": "Märkte",
+  "categories": "Kategorien",
+  "discount": "Rabatt",
+  "price": "Preis",
+  "discountFrom": "{percent}%+"
 }

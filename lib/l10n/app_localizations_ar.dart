@@ -97,4 +97,50 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get testBuild => 'نسخة تجريبية: ليست للنشر على المتجر.';
+
+  @override
+  String get filters => 'الفلاتر';
+
+  @override
+  String get sortBy => 'الترتيب';
+
+  @override
+  String get all => 'الكل';
+
+  @override
+  String get clearAll => 'مسح الكل';
+
+  @override
+  String apply(int count) {
+    return 'اعرض $count عرضاً';
+  }
+
+  @override
+  String get sortSmart => 'الأنسب أولاً';
+
+  @override
+  String get sortDiscount => 'أعلى خصم';
+
+  @override
+  String get sortCheapest => 'الأرخص أولاً';
+
+  @override
+  String get sortPriciest => 'الأغلى أولاً';
+
+  @override
+  String get stores => 'المتاجر';
+
+  @override
+  String get categories => 'الأقسام';
+
+  @override
+  String get discount => 'الخصم';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String discountFrom(int percent) {
+    return '$percent%+';
+  }
 }
