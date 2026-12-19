@@ -10,5 +10,6 @@
   "offerNotFound": "یہ پیشکش اب دستیاب نہیں",
   "language": "زبان",
   "offersCount": "{count} پیشکشیں",
-  "lastUpdated": "اپ ڈیٹ {date}"
+  "lastUpdated": "اپ ڈیٹ {date}",
+  "cheaperTitle": "فی یونٹ سستا"
 }

@@ -1,0 +1,4 @@
+# Permissions the app is allowed to request. CI fails when the manifest grows one.
+# v1 is a read-only catalog: network only. Adding anything here needs a written
+# reason in the pull request and a reviewer's sign-off.
+android.permission.INTERNET

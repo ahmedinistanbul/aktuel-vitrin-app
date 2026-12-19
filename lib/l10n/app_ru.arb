@@ -10,5 +10,6 @@
   "offerNotFound": "Это предложение больше недоступно",
   "language": "Язык",
   "offersCount": "{count} предложений",
-  "lastUpdated": "Обновлено {date}"
+  "lastUpdated": "Обновлено {date}",
+  "cheaperTitle": "Дешевле за единицу"
 }

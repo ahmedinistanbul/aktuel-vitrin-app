@@ -13,6 +13,7 @@ final class Offer {
     this.oldPrice,
     this.discountPercent,
     this.unitPrice,
+    this.storeUrl = '',
   });
 
   /// Stable identifier used in URLs and deep links.
@@ -47,4 +48,11 @@ final class Offer {
 
   /// Price per unit and its unit label, when the source published one.
   final ({double value, String unit})? unitPrice;
+
+  /// The store's own product page, when the snapshot published one.
+  ///
+  /// `page.json` does not carry it today (only `/data/offers.json` does), so this
+  /// is empty for most offers; the detail screen then opens the offer page on the
+  /// site instead of guessing a store URL.
+  final String storeUrl;
 }

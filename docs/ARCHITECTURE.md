@@ -268,13 +268,13 @@ On a mid-range Android device expect 3–6× these numbers, inside an isolate: p
 
 | Level | What | Tool | Gate |
 |---|---|---|---|
-| Unit | DTO mapping (tolerant parsing, hostile payloads), failures taxonomy, repository cache/304/500 paths, search index, filters, price formatting per locale | `flutter test` | ≥ 80% line coverage on `domain/` + `data/` |
+| Unit | DTO mapping (tolerant parsing, hostile payloads), failures taxonomy, repository cache/304/500 paths, search index, filters, price formatting per locale | `flutter test` | ≥ 70% line coverage of hand-written code (the same floor the CI gate enforces) |
 | Widget | Offers list (empty/loading/error/ready/stale), tile in RTL and LTR, search debounce, detail screen | `flutter test` | key screens covered |
-| Golden | Tile and detail screen in `ar`, `tr`, `en` at 360×800 and 412×915 | `flutter test` goldens | visual regression on every PR |
+| Golden | Offers list and detail screen in `ar` and `en`, with the real theme and the bundled Naskh face | `flutter test test/goldens` | visual regression on every PR (`test/goldens/images/`) |
 | Contract | Real `page.json` fetched in CI, parsed by the same DTO code, all 9,254 rows map without loss; field-coverage assertion fails if the API adds a field the app ignores silently | `flutter test` (network, allowed in CI) | fails the build |
 | Integration | Cold start → list → search → detail → store link, on an Android emulator | `flutter drive` (nightly) | nightly report |
 | Static | `flutter analyze` (very_good_analysis, strict) + `dart format --set-exit-if-changed` | CI | blocking |
-| Security | secret grep, dependency advisory check, permission diff | CI | blocking |
+| Security | secret grep, `osv-scanner` over `pubspec.lock`, Android permission diff against `android/permission-baseline.txt` | CI | blocking |
 
 Test data: a 200-row fixture cut from the real snapshot (committed), plus a synthetic 9,254-row generator for list performance tests, so tests never depend on the live site being up.
 
@@ -284,11 +284,13 @@ Test data: a 200-row fixture cut from the real snapshot (committed), plus a synt
 
 ```
 jobs:
-  analyze:    flutter pub get → dart format --set-exit-if-changed → flutter analyze
-  test:       flutter test --coverage → coverage threshold check → upload coverage artifact
+  secret-scan:   grep for keys/tokens/passwords in tracked files
+  permissions:   tool/check_permissions.sh  (Android manifest vs permission-baseline.txt)
+  advisories:    osv-scanner --lockfile=pubspec.lock
+  analyze:       flutter pub get → dart format --set-exit-if-changed → flutter analyze --fatal-infos
+  test:          flutter test --coverage → golden tests → coverage floor (70%) → upload artifact
   build-android: flutter build apk --debug (ubuntu, Android SDK preinstalled)
-  build-ios:     flutter build ios --no-codesign (macos-latest)   # iOS compile proof, no signing
-  contract:      flutter test test/contract/                       # live API contract
+  build-ios:     flutter build ios --no-codesign (macos-latest, main and tags only)
 ```
 
 Rules:

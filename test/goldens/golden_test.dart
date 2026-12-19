@@ -1,0 +1,127 @@
+// ignore_for_file: public_member_api_docs
+import 'dart:io';
+
+import 'package:aktuel_vitrin_app/app/providers.dart';
+import 'package:aktuel_vitrin_app/app/theme.dart';
+import 'package:aktuel_vitrin_app/core/result.dart';
+import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
+import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
+import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
+import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
+import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../helpers/fixtures.dart';
+
+final class _Repository implements OffersRepository {
+  _Repository(this.snapshot);
+
+  final OffersSnapshot snapshot;
+
+  @override
+  Future<Result<OffersSnapshot>> loadCached() async => Success<OffersSnapshot>(snapshot);
+
+  @override
+  Future<RefreshOutcome> refresh() async => RefreshUpdated(snapshot);
+}
+
+Future<void> _loadFonts() async {
+  // Real glyphs, not Ahem boxes: goldens are only useful if the text is readable.
+  for (final entry in {
+    'NotoNaskhArabic': 'assets/fonts/NotoNaskhArabic-Regular.ttf',
+    'NotoSans': 'test/fixtures/fonts/NotoSans-Regular.ttf',
+  }.entries) {
+    final bytes = File(entry.value).readAsBytesSync();
+    final loader = FontLoader(entry.key)..addFont(Future.value(ByteData.sublistView(bytes)));
+    await loader.load();
+  }
+  // Material icons live in the SDK, not in the app bundle, so a golden without
+  // them renders every icon as an empty box.
+  final root = Platform.environment['FLUTTER_ROOT'];
+  final icons = root == null
+      ? null
+      : File('$root/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf');
+  if (icons != null && icons.existsSync()) {
+    final loader = FontLoader('MaterialIcons')
+      ..addFont(Future.value(ByteData.sublistView(icons.readAsBytesSync())));
+    await loader.load();
+  }
+}
+
+OffersSnapshot _snapshot() {
+  final rows = [
+    row(price: 299.9, image: '', unitPrice: {'value': 74.75, 'unit': 'L'}),
+    row(
+      id: 'bim-2',
+      store: 'bim',
+      category: 'dairy-breakfast',
+      title: 'Süt Tam Yağlı 1 L',
+      brand: 'PINAR',
+      price: 32.5,
+      image: '',
+    ),
+    row(
+      id: 'migros-3',
+      store: 'migros',
+      category: 'Temizlik Ürünleri',
+      title: 'Bulaşık Deterjanı Limon 750 ml',
+      price: 89.9,
+      image: '',
+    ),
+  ];
+  return snapshotWith(parseFixture(rows).offers);
+}
+
+Widget _wrap(Widget child, Locale locale) {
+  final snapshot = _snapshot();
+  return ProviderScope(
+    overrides: [offersRepositoryProvider.overrideWithValue(_Repository(snapshot))],
+    child: MaterialApp(
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      // The real theme, with the bundled Latin face swapped in so glyphs render.
+      theme: AppTheme.light().copyWith(
+        textTheme: AppTheme.light().textTheme.apply(fontFamily: 'NotoSans'),
+      ),
+      home: child,
+    ),
+  );
+}
+
+void main() {
+  setUpAll(_loadFonts);
+
+  for (final locale in [const Locale('ar'), const Locale('en')]) {
+    testWidgets('offers list golden ${locale.languageCode}', (tester) async {
+      tester.view.physicalSize = const Size(1080, 1920);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_wrap(const OffersScreen(), locale));
+      await tester.pumpAndSettle();
+
+      await expectLater(
+        find.byType(OffersScreen),
+        matchesGoldenFile('images/offers_${locale.languageCode}.png'),
+      );
+    });
+
+    testWidgets('offer detail golden ${locale.languageCode}', (tester) async {
+      tester.view.physicalSize = const Size(1080, 1920);
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_wrap(const OfferDetailScreen(offerId: 'sok-1'), locale));
+      await tester.pumpAndSettle();
+
+      await expectLater(
+        find.byType(OfferDetailScreen),
+        matchesGoldenFile('images/detail_${locale.languageCode}.png'),
+      );
+    });
+  }
+}

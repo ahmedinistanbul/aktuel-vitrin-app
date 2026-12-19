@@ -5,7 +5,10 @@ import 'package:aktuel_vitrin_app/domain/usecases/cheaper_alternative.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
+import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
+import 'package:aktuel_vitrin_app/ui/shared/price_format.dart';
 import 'package:aktuel_vitrin_app/ui/shared/safe_product_image.dart';
+import 'package:aktuel_vitrin_app/ui/shared/store_link.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,7 +53,7 @@ final class OfferDetailScreen extends ConsumerWidget {
           Row(
             children: [
               Text(
-                '${offer.price.toStringAsFixed(2)} ₺',
+                PriceFormat.format(offer.price, Localizations.localeOf(context)),
                 style: text.headlineMedium?.copyWith(
                   color: theme.colorScheme.primary,
                   fontWeight: FontWeight.w700,
@@ -59,7 +62,7 @@ final class OfferDetailScreen extends ConsumerWidget {
               if (offer.oldPrice != null) ...[
                 const SizedBox(width: 10),
                 Text(
-                  offer.oldPrice!.toStringAsFixed(2),
+                  PriceFormat.format(offer.oldPrice!, Localizations.localeOf(context)),
                   style: text.bodyMedium?.copyWith(
                     decoration: TextDecoration.lineThrough,
                     color: theme.colorScheme.outline,
@@ -79,7 +82,13 @@ final class OfferDetailScreen extends ConsumerWidget {
           if (offer.unit.isNotEmpty) _FactRow(label: offer.unit, value: ''),
           if (offer.unitPrice != null)
             _FactRow(
-              label: '${offer.unitPrice!.value.toStringAsFixed(2)} ₺/${offer.unitPrice!.unit}',
+              label: Bidi.isolate(
+                PriceFormat.perUnit(
+                  offer.unitPrice!.value,
+                  offer.unitPrice!.unit,
+                  Localizations.localeOf(context),
+                ),
+              ),
               value: '',
             ),
           if (cheaper != null) ...[
@@ -90,13 +99,20 @@ final class OfferDetailScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Text(l10n.cheaperTitle, style: text.labelMedium),
+                    const SizedBox(height: 4),
                     Text(StoreCatalog.nameOf(cheaper.store), style: text.titleSmall),
                     const SizedBox(height: 4),
                     Text(cheaper.title, maxLines: 2, overflow: TextOverflow.ellipsis),
                     const SizedBox(height: 4),
                     Text(
-                      '${cheaper.unitPrice!.value.toStringAsFixed(2)} '
-                      '₺/${cheaper.unitPrice!.unit}',
+                      Bidi.isolate(
+                        PriceFormat.perUnit(
+                          cheaper.unitPrice!.value,
+                          cheaper.unitPrice!.unit,
+                          Localizations.localeOf(context),
+                        ),
+                      ),
                       style: text.bodySmall,
                     ),
                   ],
@@ -106,7 +122,12 @@ final class OfferDetailScreen extends ConsumerWidget {
           ],
           const SizedBox(height: 24),
           FilledButton.icon(
-            onPressed: null,
+            onPressed: () => StoreLink.open(
+              offer.storeUrl.isNotEmpty
+                  ? offer.storeUrl
+                  : 'https://$StoreLink.siteHost/offer/${offer.id}/',
+              context,
+            ),
             icon: const Icon(Icons.open_in_new),
             label: Text(l10n.openStore),
           ),

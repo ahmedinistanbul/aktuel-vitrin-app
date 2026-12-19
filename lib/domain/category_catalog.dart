@@ -5,7 +5,8 @@
 ///
 /// `_rawToCanonical` is copied from the website's `pipeline/taxonomy.mjs`
 /// (RAW_CATEGORY_MAP, 40 entries, read from the site repository on 2026-12-19),
-/// because 41 raw Turkish category values still appear on 525 live offers. The app
+/// because raw Turkish category values still appear on 525 live offers (39 distinct
+/// values measured on 2026-12-19 with `jq '[.[].category]|unique' /tmp/page.json`). The app
 /// must show the same aisle the website shows, not a Turkish string.
 abstract final class CategoryCatalog {
   /// Maps a raw Turkish category value published by a chain to a canonical slug.
@@ -50,12 +51,18 @@ abstract final class CategoryCatalog {
     'Ankastre ve Set': 'electronics',
     'Ütü, Ütü Masası': 'electronics',
     'Hava Temizleyici & Nemlendirici ve Filtreleri': 'electronics',
-    // App-side extension: an oven is an appliance; the site's map has no entry yet.
-    'Fırın': 'electronics',
+    // Not in the site's map: the site files unknown raw values under 'other', and
+    // the app follows the site rather than inventing a different aisle.
+    'Fırın': 'other',
   };
 
   /// Canonical slug for a category value, raw or already canonical.
-  static String canonical(String value) => rawToCanonical[value] ?? value;
+  static String canonical(String value) {
+    final mapped = rawToCanonical[value];
+    if (mapped != null) return mapped;
+    // The site's rule: anything that is not one of its slugs is filed under 'other'.
+    return RegExp(r'^[a-z0-9]+(-[a-z0-9]+)*$').hasMatch(value) ? value : 'other';
+  }
 
   /// Localized label for a category value (raw or canonical) in [languageCode].
   static String labelOf(String value, String languageCode) {
@@ -103,6 +110,11 @@ abstract final class CategoryCatalog {
     'dairy-breakfast': 'ألبان وفطور',
     'drinks': 'مشروبات',
     'electronics': 'إلكترونيات',
+    'bakery': 'مخبوزات',
+    'clothing': 'ملابس',
+    'paper': 'ورقيات',
+    'ready-food': 'أكل جاهز',
+    'supplements': 'مكمّلات غذائية',
     'frozen': 'مجمدات',
     'fruits-vegetables': 'فواكه وخضروات',
     'home-living': 'المنزل',
@@ -121,6 +133,11 @@ abstract final class CategoryCatalog {
     'dairy-breakfast': 'Süt & kahvaltı',
     'drinks': 'İçecek',
     'electronics': 'Elektronik',
+    'bakery': 'Fırın & pastane',
+    'clothing': 'Giyim',
+    'paper': 'Kağıt ürünleri',
+    'ready-food': 'Hazır yemek',
+    'supplements': 'Takviye gıda',
     'frozen': 'Dondurulmuş',
     'fruits-vegetables': 'Meyve & sebze',
     'home-living': 'Ev & yaşam',

@@ -48,4 +48,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String lastUpdated(String date) {
     return 'Обновлено $date';
   }
+
+  @override
+  String get cheaperTitle => 'Дешевле за единицу';
 }

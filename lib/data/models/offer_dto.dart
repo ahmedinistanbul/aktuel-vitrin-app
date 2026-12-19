@@ -25,6 +25,7 @@ abstract final class OfferDto {
       oldPrice: _money(json['old_price']),
       discountPercent: _money(json['discount_pct']),
       unitPrice: unitPrice,
+      storeUrl: _string(json['url'], maxLength: _maxUrlLength),
     );
   }
 

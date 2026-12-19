@@ -87,7 +87,11 @@ final class OffersRemoteSource {
       ..headers['User-Agent'] = 'AktuelVitrinApp/0.1 (+https://aktuel-vitrin.pages.dev)';
     if (etag != null && etag.isNotEmpty) request.headers['If-None-Match'] = etag;
 
-    final streamed = await _client.send(request).timeout(config.totalTimeout);
+    // One deadline for the whole attempt: headers, body and every chunk. A server
+    // that sends headers and then goes quiet must not hold the app forever.
+    final deadline = config.totalTimeout;
+    final stopwatch = Stopwatch()..start();
+    final streamed = await _client.send(request).timeout(deadline);
     if (streamed.statusCode == HttpStatus.notModified) {
       await streamed.stream.drain<void>();
       return const RemoteNotModified();
@@ -102,10 +106,13 @@ final class OffersRemoteSource {
       throw ResponseTooLargeException(declared);
     }
     final bytes = <int>[];
-    await for (final chunk in streamed.stream) {
+    await for (final chunk in streamed.stream.timeout(deadline)) {
       bytes.addAll(chunk);
       if (bytes.length > config.maxResponseBytes) {
         throw ResponseTooLargeException(bytes.length);
+      }
+      if (stopwatch.elapsed > deadline) {
+        throw TimeoutException('catalog body exceeded ${deadline.inSeconds}s', deadline);
       }
     }
     final response = http.Response.bytes(bytes, streamed.statusCode, headers: streamed.headers);

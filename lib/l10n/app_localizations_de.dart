@@ -48,4 +48,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String lastUpdated(String date) {
     return 'Aktualisiert $date';
   }
+
+  @override
+  String get cheaperTitle => 'Günstiger pro Einheit';
 }

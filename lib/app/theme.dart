@@ -18,6 +18,9 @@ abstract final class AppTheme {
     return ThemeData(
       colorScheme: scheme,
       useMaterial3: true,
+      // Arabic, Persian and Urdu fall back to a bundled Naskh face so Android 6-8
+      // devices without a good Arabic system font still render correctly.
+      fontFamilyFallback: const ['NotoNaskhArabic'],
       scaffoldBackgroundColor: const Color(0xFFFAF6F0),
       appBarTheme: const AppBarTheme(
         backgroundColor: brandGreen,

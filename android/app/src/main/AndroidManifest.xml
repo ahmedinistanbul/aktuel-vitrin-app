@@ -1,6 +1,12 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- The app is a read-only catalog: network only, and only over TLS.
+         The release manifest needs INTERNET explicitly; the debug/profile
+         manifests add it for the tooling, which hid this gap until now. -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
-        android:label="aktuel_vitrin_app"
+        android:label="Aktuel Vitrin"
+        android:usesCleartextTraffic="false"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

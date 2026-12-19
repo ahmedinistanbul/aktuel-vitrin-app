@@ -10,5 +10,6 @@
   "offerNotFound": "Dieses Angebot gibt es nicht mehr",
   "language": "Sprache",
   "offersCount": "{count} Angebote",
-  "lastUpdated": "Aktualisiert {date}"
+  "lastUpdated": "Aktualisiert {date}",
+  "cheaperTitle": "Günstiger pro Einheit"
 }

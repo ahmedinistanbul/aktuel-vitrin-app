@@ -10,5 +10,6 @@
   "offerNotFound": "این پیشنهاد دیگر موجود نیست",
   "language": "زبان",
   "offersCount": "{count} پیشنهاد",
-  "lastUpdated": "به‌روزرسانی {date}"
+  "lastUpdated": "به‌روزرسانی {date}",
+  "cheaperTitle": "ارزان‌تر به ازای واحد"
 }

@@ -10,5 +10,6 @@
   "offerNotFound": "العرض ده مش متاح دلوقتي",
   "language": "اللغة",
   "offersCount": "{count} عرض",
-  "lastUpdated": "آخر تحديث {date}"
+  "lastUpdated": "آخر تحديث {date}",
+  "cheaperTitle": "أرخص للوحدة"
 }

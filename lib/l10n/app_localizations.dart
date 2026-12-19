@@ -175,6 +175,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Updated {date}'**
   String lastUpdated(String date);
+
+  /// No description provided for @cheaperTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheaper per unit'**
+  String get cheaperTitle;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

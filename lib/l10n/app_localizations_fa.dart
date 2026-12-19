@@ -48,4 +48,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String lastUpdated(String date) {
     return 'به‌روزرسانی $date';
   }
+
+  @override
+  String get cheaperTitle => 'ارزان‌تر به ازای واحد';
 }

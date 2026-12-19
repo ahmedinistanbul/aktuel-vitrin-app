@@ -10,5 +10,6 @@
   "offerNotFound": "Bu teklif artık yok",
   "language": "Dil",
   "offersCount": "{count} teklif",
-  "lastUpdated": "Güncelleme {date}"
+  "lastUpdated": "Güncelleme {date}",
+  "cheaperTitle": "Birim fiyatı daha düşük"
 }
