@@ -83,39 +83,36 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.search),
-            tooltip: l10n.searchHint,
-            onPressed: () => context.push(Routes.search),
-          ),
           _BasketAction(onTap: () => context.push(Routes.savedList)),
           IconButton(
             icon: const Icon(Icons.tune),
             tooltip: l10n.filters,
             onPressed: offers.isEmpty ? null : () => _openFilters(offers, languageCode),
           ),
-          PopupMenuButton<Locale>(
-            icon: const Icon(Icons.language),
-            tooltip: l10n.language,
-            onSelected: (locale) => ref.read(localeProvider.notifier).locale = locale,
-            itemBuilder: (context) => [
-              for (final (code, label) in _languages)
-                PopupMenuItem<Locale>(value: Locale(code), child: Text(label)),
-            ],
-          ),
+          // Everything that is not a daily action lives behind the overflow menu:
+          // five icons pushed the Arabic title into an ellipsis at 360dp.
           PopupMenuButton<String>(
             icon: const Icon(Icons.more_vert),
             tooltip: l10n.about,
             onSelected: (value) {
-              if (value == 'refresh') {
-                ref.read(offersControllerProvider.notifier).refresh();
-              } else {
-                context.push(Routes.about);
+              switch (value) {
+                case 'refresh':
+                  ref.read(offersControllerProvider.notifier).refresh();
+                case 'about':
+                  context.push(Routes.about);
+                case 'search':
+                  context.push(Routes.search);
+                default:
+                  ref.read(localeProvider.notifier).locale = Locale(value);
               }
             },
             itemBuilder: (context) => [
+              PopupMenuItem<String>(value: 'search', child: Text(l10n.searchTitle)),
               PopupMenuItem<String>(value: 'refresh', child: Text(l10n.retry)),
               PopupMenuItem<String>(value: 'about', child: Text(l10n.about)),
+              const PopupMenuDivider(),
+              for (final (code, label) in _languages)
+                PopupMenuItem<String>(value: code, child: Text(label)),
             ],
           ),
         ],

@@ -179,6 +179,18 @@ void main() {
     await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_ar.png'));
   });
 
+  testWidgets('home ar 360dp', (tester) async {
+    // The smallest phone width the app supports: the title must not truncate.
+    tester.view.physicalSize = const Size(360, 800) * 2;
+    tester.view.devicePixelRatio = 2;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('ar')));
+    await tester.pumpAndSettle();
+    await _settleImages(tester);
+    expect(find.text('أكتويل فيترين'), findsOneWidget);
+    await expectLater(find.byType(OffersScreen), matchesGoldenFile('images/home_ar_360.png'));
+  });
+
   testWidgets('home en', (tester) async {
     _phone(tester);
     await tester.pumpWidget(_wrap(const OffersScreen(), const Locale('en')));
