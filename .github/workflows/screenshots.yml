@@ -67,20 +67,26 @@ jobs:
             adb shell settings put global window_animation_scale 0
             adb shell settings put global transition_animation_scale 0
             adb shell settings put global animator_duration_scale 0
-            adb shell am start -W -n "$APP_ID/.MainActivity"
+            # `am start -W` waits for the launch to report back and hung the
+            # whole step on a cold emulator, so start it without waiting and
+            # give the app a fixed window to reach its first paint.
+            timeout 45 adb shell am start -n "$APP_ID/.MainActivity" || true
             # The catalog comes from the live API: give the first paint time to land.
-            sleep 30
-            adb exec-out screencap -p > shots/home-360.png
+            sleep 40
+            timeout 60 adb exec-out screencap -p > shots/home-360.png
+            test -s shots/home-360.png
             # Filters: the funnel chip in the header.
             adb shell input tap 268 140
             sleep 3
-            adb exec-out screencap -p > shots/filters-360.png
+            timeout 60 adb exec-out screencap -p > shots/filters-360.png
+            test -s shots/filters-360.png
             adb shell input keyevent KEYCODE_BACK
             sleep 2
             # Product page: the first offer card.
             adb shell input tap 95 240
             sleep 4
-            adb exec-out screencap -p > shots/product-360.png
+            timeout 60 adb exec-out screencap -p > shots/product-360.png
+            test -s shots/product-360.png
             ls -l shots
       - uses: actions/upload-artifact@v4
         if: always()
