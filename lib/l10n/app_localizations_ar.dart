@@ -171,4 +171,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String inList(int count) {
     return '$count في قائمتك';
   }
+
+  @override
+  String get searchTitle => 'البحث';
+
+  @override
+  String get recentSearches => 'آخر ما بحثت عنه';
+
+  @override
+  String get clearRecent => 'مسح';
+
+  @override
+  String get searchPrompt => 'اكتب منتج أو ماركة أو قسم';
 }

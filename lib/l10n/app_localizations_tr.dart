@@ -168,4 +168,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String inList(int count) {
     return 'Listenizde $count';
   }
+
+  @override
+  String get searchTitle => 'Ara';
+
+  @override
+  String get recentSearches => 'Son aramalar';
+
+  @override
+  String get clearRecent => 'Temizle';
+
+  @override
+  String get searchPrompt => 'Ürün, marka veya kategori yaz';
 }

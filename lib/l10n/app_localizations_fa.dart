@@ -168,4 +168,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String inList(int count) {
     return '$count در لیست شما';
   }
+
+  @override
+  String get searchTitle => 'جستجو';
+
+  @override
+  String get recentSearches => 'جستجوهای اخیر';
+
+  @override
+  String get clearRecent => 'پاک کردن';
+
+  @override
+  String get searchPrompt => 'نام کالا، برند یا دسته';
 }

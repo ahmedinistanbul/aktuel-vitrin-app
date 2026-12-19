@@ -50,5 +50,9 @@
   "perChain": "ہر اسٹور پر یہی فہرست",
   "missingItems": "{count} غائب",
   "clearList": "فہرست خالی کریں",
-  "inList": "آپ کی فہرست میں {count}"
+  "inList": "آپ کی فہرست میں {count}",
+  "searchTitle": "تلاش",
+  "recentSearches": "حالیہ تلاشیں",
+  "clearRecent": "صاف کریں",
+  "searchPrompt": "مصنوعات، برانڈ یا قسم لکھیں"
 }

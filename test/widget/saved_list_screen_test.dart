@@ -1,8 +1,7 @@
-// ignore_for_file: public_member_api_docs
 import 'package:aktuel_vitrin_app/app/providers.dart';
 import 'package:aktuel_vitrin_app/core/result.dart';
-import 'package:aktuel_vitrin_app/domain/entities/saved_item.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
+import 'package:aktuel_vitrin_app/domain/entities/saved_item.dart';
 import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/list/saved_list_controller.dart';
@@ -13,6 +12,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../helpers/fake_saved_list.dart';
 import '../helpers/fixtures.dart';
+
+// ignore_for_file: public_member_api_docs
 
 final class _Repository implements OffersRepository {
   _Repository(this.snapshot);
@@ -43,11 +44,11 @@ void main() {
             ]),
           ),
         ],
-        child: MaterialApp(
-          locale: const Locale('en'),
+        child: const MaterialApp(
+          locale: Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const SavedListScreen(),
+          home: SavedListScreen(),
         ),
       ),
     );
@@ -68,11 +69,11 @@ void main() {
             () => FakeSavedListNotifier(const []),
           ),
         ],
-        child: MaterialApp(
-          locale: const Locale('en'),
+        child: const MaterialApp(
+          locale: Locale('en'),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          home: const SavedListScreen(),
+          home: SavedListScreen(),
         ),
       ),
     );

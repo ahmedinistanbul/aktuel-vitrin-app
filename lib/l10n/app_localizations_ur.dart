@@ -168,4 +168,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String inList(int count) {
     return 'آپ کی فہرست میں $count';
   }
+
+  @override
+  String get searchTitle => 'تلاش';
+
+  @override
+  String get recentSearches => 'حالیہ تلاشیں';
+
+  @override
+  String get clearRecent => 'صاف کریں';
+
+  @override
+  String get searchPrompt => 'مصنوعات، برانڈ یا قسم لکھیں';
 }

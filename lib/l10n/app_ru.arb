@@ -50,5 +50,9 @@
   "perChain": "Тот же список по сетям",
   "missingItems": "нет {count}",
   "clearList": "Очистить список",
-  "inList": "{count} в списке"
+  "inList": "{count} в списке",
+  "searchTitle": "Поиск",
+  "recentSearches": "Недавние запросы",
+  "clearRecent": "Очистить",
+  "searchPrompt": "Товар, бренд или категория"
 }

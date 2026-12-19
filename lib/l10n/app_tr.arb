@@ -50,5 +50,9 @@
   "perChain": "Aynı liste her markette",
   "missingItems": "{count} eksik",
   "clearList": "Listeyi temizle",
-  "inList": "Listenizde {count}"
+  "inList": "Listenizde {count}",
+  "searchTitle": "Ara",
+  "recentSearches": "Son aramalar",
+  "clearRecent": "Temizle",
+  "searchPrompt": "Ürün, marka veya kategori yaz"
 }

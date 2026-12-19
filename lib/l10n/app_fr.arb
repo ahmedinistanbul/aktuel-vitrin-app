@@ -50,5 +50,9 @@
   "perChain": "La même liste par enseigne",
   "missingItems": "{count} manquant",
   "clearList": "Vider la liste",
-  "inList": "{count} dans votre liste"
+  "inList": "{count} dans votre liste",
+  "searchTitle": "Rechercher",
+  "recentSearches": "Recherches récentes",
+  "clearRecent": "Effacer",
+  "searchPrompt": "Produit, marque ou catégorie"
 }

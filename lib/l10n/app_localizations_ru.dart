@@ -170,4 +170,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String inList(int count) {
     return '$count в списке';
   }
+
+  @override
+  String get searchTitle => 'Поиск';
+
+  @override
+  String get recentSearches => 'Недавние запросы';
+
+  @override
+  String get clearRecent => 'Очистить';
+
+  @override
+  String get searchPrompt => 'Товар, бренд или категория';
 }

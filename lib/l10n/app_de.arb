@@ -50,5 +50,9 @@
   "perChain": "Dieselbe Liste je Kette",
   "missingItems": "{count} fehlt",
   "clearList": "Liste leeren",
-  "inList": "{count} in deiner Liste"
+  "inList": "{count} in deiner Liste",
+  "searchTitle": "Suche",
+  "recentSearches": "Letzte Suchen",
+  "clearRecent": "Löschen",
+  "searchPrompt": "Produkt, Marke oder Kategorie"
 }

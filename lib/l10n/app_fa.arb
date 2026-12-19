@@ -50,5 +50,9 @@
   "perChain": "همان لیست در هر فروشگاه",
   "missingItems": "{count} ناموجود",
   "clearList": "پاک کردن لیست",
-  "inList": "{count} در لیست شما"
+  "inList": "{count} در لیست شما",
+  "searchTitle": "جستجو",
+  "recentSearches": "جستجوهای اخیر",
+  "clearRecent": "پاک کردن",
+  "searchPrompt": "نام کالا، برند یا دسته"
 }

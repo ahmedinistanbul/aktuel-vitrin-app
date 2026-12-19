@@ -85,6 +85,11 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
       appBar: AppBar(
         title: Text(l10n.appTitle),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.search),
+            tooltip: l10n.searchHint,
+            onPressed: () => context.push(Routes.search),
+          ),
           _BasketAction(
             onTap: () => context.push(Routes.savedList),
           ),

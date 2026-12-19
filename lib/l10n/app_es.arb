@@ -50,5 +50,9 @@
   "perChain": "La misma lista en cada cadena",
   "missingItems": "faltan {count}",
   "clearList": "Vaciar la lista",
-  "inList": "{count} en tu lista"
+  "inList": "{count} en tu lista",
+  "searchTitle": "Buscar",
+  "recentSearches": "Búsquedas recientes",
+  "clearRecent": "Borrar",
+  "searchPrompt": "Escribe producto, marca o categoría"
 }

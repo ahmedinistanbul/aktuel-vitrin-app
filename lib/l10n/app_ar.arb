@@ -50,5 +50,9 @@
   "perChain": "نفس القائمة في كل سلسلة",
   "missingItems": "ناقص {count}",
   "clearList": "تفريغ القائمة",
-  "inList": "{count} في قائمتك"
+  "inList": "{count} في قائمتك",
+  "searchTitle": "البحث",
+  "recentSearches": "آخر ما بحثت عنه",
+  "clearRecent": "مسح",
+  "searchPrompt": "اكتب منتج أو ماركة أو قسم"
 }

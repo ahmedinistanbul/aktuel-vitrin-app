@@ -106,5 +106,9 @@
         "type": "int"
       }
     }
-  }
+  },
+  "searchTitle": "Search",
+  "recentSearches": "Recent searches",
+  "clearRecent": "Clear",
+  "searchPrompt": "Type a product, brand or category"
 }

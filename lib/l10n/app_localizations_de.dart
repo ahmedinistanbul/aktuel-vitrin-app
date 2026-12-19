@@ -168,4 +168,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String inList(int count) {
     return '$count in deiner Liste';
   }
+
+  @override
+  String get searchTitle => 'Suche';
+
+  @override
+  String get recentSearches => 'Letzte Suchen';
+
+  @override
+  String get clearRecent => 'Löschen';
+
+  @override
+  String get searchPrompt => 'Produkt, Marke oder Kategorie';
 }
