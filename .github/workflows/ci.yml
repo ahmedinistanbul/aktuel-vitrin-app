@@ -213,7 +213,7 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
-      - name: Build a release APK (debug-signed: installable, not publishable)
+      - name: Build a release APK (debug-signed, installable, not publishable)
         run: |
           set -uo pipefail
           for attempt in 1 2 3; do
