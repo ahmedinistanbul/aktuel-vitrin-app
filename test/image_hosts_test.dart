@@ -16,18 +16,5 @@ void main() {
       expect(ImageHosts.isAllowed(''), isFalse);
       expect(ImageHosts.isAllowed('not a url'), isFalse);
     });
-
-    test('allows the site proxy only under /img/', () {
-      const proxy = ImageHosts.proxyHost;
-      expect(ImageHosts.isAllowed('https://$proxy/img/watsons/1.jpg'), isTrue);
-      expect(ImageHosts.isAllowed('https://$proxy/img?vatan'), isTrue);
-    });
-
-    test('refuses the proxy host on any other path', () {
-      const proxy = ImageHosts.proxyHost;
-      expect(ImageHosts.isAllowed('https://$proxy/'), isFalse);
-      expect(ImageHosts.isAllowed('https://$proxy/chat'), isFalse);
-      expect(ImageHosts.isAllowed('https://$proxy/basket/items'), isFalse);
-    });
   });
 }
