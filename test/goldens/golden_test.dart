@@ -96,6 +96,10 @@ Widget _wrap(Widget child, Locale locale) {
 }
 
 void main() {
+  // Goldens are generated and compared in UTC: the About screen prints the
+  // catalog's timestamp in the device's local time, so a golden made in another
+  // timezone differs from the one the runner produces. Regenerate with
+  // `TZ=UTC flutter test --update-goldens`.
   setUpAll(_loadFonts);
 
   // The two widths the design is verified at.
