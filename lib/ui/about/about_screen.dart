@@ -4,8 +4,8 @@ import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
 import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
+import 'package:aktuel_vitrin_app/ui/shared/date_format.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart' hide Bidi;
 import 'package:material_ui/material_ui.dart';
 
 /// What the app is, where its data comes from, and how old that data is.
@@ -27,9 +27,9 @@ final class AboutScreen extends ConsumerWidget {
     final stores = ready == null ? 0 : ready.offers.map((offer) => offer.store).toSet().length;
     final downloaded = ready == null
         ? null
-        // Latin digits in every language, like the prices: Arabic-Indic digits
-        // next to a Turkish product name read as two numbering systems.
-        : DateFormat.yMMMd('en').add_Hm().format(ready.fetchedAt.toLocal());
+        // The month name follows the interface language; the digits stay Latin
+        // like the prices. See formatDateTime.
+        : formatDateTime(ready.fetchedAt.toLocal(), Localizations.localeOf(context));
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.about)),

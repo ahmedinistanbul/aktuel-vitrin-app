@@ -1,7 +1,8 @@
+import 'package:aktuel_vitrin_app/design/vitrin_tokens.dart';
+import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_cache.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_hosts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A product image that only loads from allowlisted store CDNs.
@@ -57,9 +58,11 @@ final class SafeProductImage extends StatelessWidget {
   }
 }
 
-/// The site's own "no photo" image, so an offer without a picture looks the
-/// same in the app as it does on the website (`site/ph.svg`, served as
-/// `/assets/ph.svg`).
+/// A neutral stand-in for an offer without a picture.
+///
+/// No text at all: a label here would need a translation in nine languages and
+/// would still be unreadable inside a 60dp plate. A muted picture glyph on the
+/// plate says the same thing in every language.
 final class _Placeholder extends StatelessWidget {
   const _Placeholder({required this.size, required this.label});
 
@@ -68,14 +71,15 @@ final class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      width: size,
-      height: size,
-      child: SvgPicture.asset(
-        'assets/branding/ph.svg',
-        // The site's image already carries the "no photo" label; the product
-        // name stays in the semantics tree for a screen reader.
-        semanticsLabel: label.isEmpty ? 'no photo' : label,
+    return Semantics(
+      label: label.isEmpty ? null : label,
+      image: true,
+      child: Container(
+        width: size,
+        height: size,
+        alignment: Alignment.center,
+        decoration: const BoxDecoration(color: VitrinColors.plate, borderRadius: Radii.sm8),
+        child: Icon(Icons.image_outlined, size: size * 0.45, color: VitrinColors.faint),
       ),
     );
   }
