@@ -45,17 +45,10 @@ final offersRepositoryProvider = Provider<OffersRepository>((ref) {
 final class LocaleNotifier extends Notifier<Locale?> {
   // The site opens in Arabic, so the app does too. A stored choice, if there is
   // one, replaces it as soon as it is read.
+  // The stored choice is read in main() and handed over here, so this never
+  // has to write state after an await.
   @override
-  Locale? build() {
-    _loading = _restore();
-    return const Locale('ar');
-  }
-
-  Future<void>? _loading;
-
-  /// Completes when a stored choice, if any, has been applied. Tests await it;
-  /// the app does not need to.
-  Future<void> get ready => _loading ?? Future<void>.value();
+  Locale? build() => ref.watch(initialLocaleProvider) ?? const Locale('ar');
 
   /// The selected language; Arabic unless the user picked another.
   Locale? get locale => state;
@@ -65,13 +58,6 @@ final class LocaleNotifier extends Notifier<Locale?> {
     state = value;
     unawaited(ref.read(localeStoreProvider).write(value.toLanguageTag()));
   }
-
-  Future<void> _restore() async {
-    final saved = await ref.read(localeStoreProvider).read();
-    if (saved == null) return;
-    final parts = saved.split(RegExp('[-_]'));
-    state = Locale(parts.first, parts.length > 1 ? parts[1] : null);
-  }
 }
 
 /// Holds the user's language choice.
@@ -79,3 +65,6 @@ final localeProvider = NotifierProvider<LocaleNotifier, Locale?>(LocaleNotifier.
 
 /// Where the language choice is kept between launches.
 final localeStoreProvider = Provider<LocaleStore>((ref) => LocaleStore());
+
+/// The language read from disk before the first frame; overridden in main().
+final initialLocaleProvider = Provider<Locale?>((ref) => null);
