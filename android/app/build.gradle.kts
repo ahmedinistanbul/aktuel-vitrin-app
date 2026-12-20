@@ -29,11 +29,23 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        // The trial key. It is committed on purpose: GitHub's runners generate a
+        // fresh debug keystore for every build, so without a fixed key each APK
+        // would be signed differently and would refuse to install over the
+        // previous one. See android/app/signing/README.md. It is a throwaway
+        // trial key, not a publishing key, and it is not a secret.
+        create("trial") {
+            storeFile = file("signing/trial-debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.getByName("trial")
         }
     }
 }

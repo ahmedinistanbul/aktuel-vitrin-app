@@ -1,9 +1,13 @@
 # APK signing
 
-Every test APK the CI publishes is built in release mode but signed with the
-Android **debug** keystore (`android/app/build.gradle.kts:36`,
-`signingConfig = signingConfigs.getByName("debug")`). That is deliberate for the
-trial period:
+Every test APK the CI publishes is built in release mode and signed with the
+trial key committed at `android/app/signing/trial-debug.keystore`
+(`signingConfigs.getByName("trial")` in `android/app/build.gradle.kts`). It is a
+throwaway key, and it is in the repository on purpose: a hosted runner creates a
+fresh debug keystore for every job, so without a fixed key each APK would carry
+a different signature and refuse to install over the previous build.
+
+That is deliberate for the trial period:
 
 - a new build installs over the previous one, so the tester keeps his data;
 - a private release key would make every new APK require uninstalling the old
@@ -15,22 +19,22 @@ change to a private upload key.
 
 ## Reference certificate
 
-Measured on the delivered APK built from `5989d31`
-(`aktuel-vitrin-test-arm64-v8a.apk`, and identical on the armeabi-v7a build)
-with `apksigner verify --print-certs`:
+The trial key, with `keytool -list -v`:
 
 ```
-Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
-Signer #1 certificate SHA-256 digest: 71544fc2c4b96649a73f8eefd6293007b9672eb5301dd0b0245dac339e5c123f
-Signer #1 certificate SHA-1 digest:   d9e07f5c08a0ba613b4851f2a9d85ee08e0d5e72
+Owner: CN=Aktuel Vitrin Trial, OU=Trial, O=Aktuel Vitrin, L=Istanbul, C=TR
+SHA-256: FE:14:DC:7F:FB:67:38:31:D0:1F:FE:4C:95:0C:CF:CC:AA:01:47:07:02:FD:70:3B:26:EA:B8:9C:7C:E6:2B:D2
 ```
+
+The APKs delivered before this key existed (`5989d31`, `71544fc2…`) carry a
+different signature, so installing over them needs one uninstall.
 
 ## What the digest does and does not prove
 
 The recorded digest proves **stability**: that every APK we hand out is signed
 by the same certificate, so it installs over the previous build. It proves
-**nothing about authenticity**: this is the debug key that ships with the
-Android SDK image, it is public, and anyone can sign with it. It is not a
+**nothing about authenticity**: this is a throwaway trial key kept in the
+repository, anyone can read it and sign with it. It is not a
 publisher identity and it must never be treated as one.
 
 If the APK job turns red on this check right after a runner image update, that
