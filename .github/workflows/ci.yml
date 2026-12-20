@@ -73,6 +73,12 @@ jobs:
       - run: flutter pub get
       - run: dart format --output=none --set-exit-if-changed .
       - run: flutter analyze --fatal-infos
+      # A chain that starts publishing from a new host would turn every one of
+      # its pictures into a placeholder on a phone. This fails the build instead.
+      # It skips (exit 0) when the catalog is unreachable, so a network blip on
+      # the runner never reads as a code problem.
+      - name: Image hosts match the live catalog
+        run: dart run tool/check_image_hosts.dart
 
   test:
     name: test
