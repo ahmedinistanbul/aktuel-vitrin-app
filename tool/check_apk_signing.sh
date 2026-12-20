@@ -27,7 +27,21 @@ fi
 
 status=0
 for apk in "$@"; do
-  digest=$("$apksigner" verify --print-certs "$apk" | sed -n 's/^Signer #1 certificate SHA-256 digest: //p' | head -1)
+  # Capture stderr too: some apksigner builds print the certificate report
+  # there, and an empty read must not look like a changed certificate.
+  if ! out=$("$apksigner" verify --print-certs "$apk" 2>&1); then
+    echo "::error::apksigner could not verify $apk"
+    printf '%s\n' "$out" | head -5
+    status=1
+    continue
+  fi
+  digest=$(printf '%s\n' "$out" | sed -n 's/.*SHA-256 digest: *//p' | head -1 | tr -d '\r')
+  if [ -z "$digest" ]; then
+    echo "::error::could not read a signing digest from $apk"
+    printf '%s\n' "$out" | head -5
+    status=1
+    continue
+  fi
   if [ "$digest" != "$expected" ]; then
     echo "::error::$apk is signed by $digest, expected $expected"
     status=1
