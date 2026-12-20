@@ -27,9 +27,28 @@ abstract final class ImageHosts {
     'yunusb2c.b-cdn.net',
   };
 
+  /// The site's own image endpoint, when the pipeline routes a chain's pictures
+  /// through the worker instead of the chain's CDN.
+  ///
+  /// Taken from `CHAT_API` in the site's `build.mjs`, which is what the built
+  /// page carries as `data-api`, not from a guess.
+  static const String proxyHost = 'aktuel-vitrin-api.ahmedinistanbul.workers.dev';
+
+  /// Path the proxy serves images under.
+  static const String proxyPathPrefix = '/img/';
+
   /// Whether [url] may be loaded as a product image.
+  ///
+  /// The proxy is allowed by path, not wholesale: the worker answers other
+  /// routes too, and a host-wide grant would let any image URL on it reach
+  /// whatever those routes return.
   static bool isAllowed(String url) {
-    final host = Uri.tryParse(url)?.host;
-    return host != null && allowed.contains(host);
+    final uri = Uri.tryParse(url);
+    if (uri == null || uri.host.isEmpty) return false;
+    if (allowed.contains(uri.host)) return true;
+    if (uri.host != proxyHost) return false;
+    // `/img/<chain>/<file>` and `/img?u=<encoded>` both count: the path is the
+    // endpoint either way, and nothing else on the worker does.
+    return uri.path == '/img' || uri.path.startsWith(proxyPathPrefix);
   }
 }

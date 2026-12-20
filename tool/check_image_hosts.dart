@@ -1,0 +1,48 @@
+// Fails when the live catalog publishes product images from a host the app does
+// not allow, which is how a chain change turns into grey placeholders on a
+// phone instead of a red build.
+//
+// Run: dart run tool/check_image_hosts.dart
+// Exits 1 on drift, 0 when every host is covered or the catalog is unreachable
+// (a network blip must not fail a build for the wrong reason).
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:aktuel_vitrin_app/ui/shared/image_hosts.dart';
+
+const String _catalog = 'https://aktuel-vitrin.pages.dev/data/page.json';
+
+Future<void> main() async {
+  final client = HttpClient();
+  List<dynamic> rows;
+  try {
+    final request = await client.getUrl(Uri.parse(_catalog));
+    final response = await request.close();
+    if (response.statusCode != 200) {
+      stdout.writeln('skipped: catalog answered ${response.statusCode}');
+      return;
+    }
+    rows = jsonDecode(await response.transform(utf8.decoder).join()) as List<dynamic>;
+  } on Object catch (error) {
+    stdout.writeln('skipped: catalog unreachable ($error)');
+    return;
+  }
+
+  final hosts = <String>{};
+  for (final row in rows) {
+    if (row is! Map) continue;
+    final image = row['image'];
+    if (image is! String || image.isEmpty) continue;
+    final host = Uri.tryParse(image)?.host;
+    if (host != null && host.isNotEmpty) hosts.add(host);
+  }
+
+  final unknown = hosts.where((host) => !ImageHosts.isAllowed('https://$host/x')).toList()..sort();
+  stdout.writeln('${rows.length} offers, ${hosts.length} image hosts');
+  if (unknown.isEmpty) {
+    stdout.writeln('every host is allowed');
+    return;
+  }
+  stdout.writeln('::error::image hosts missing from ImageHosts.allowed: ${unknown.join(', ')}');
+  exitCode = 1;
+}
