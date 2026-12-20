@@ -7,6 +7,7 @@ import 'package:aktuel_vitrin_app/core/result.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
 import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
+import 'package:aktuel_vitrin_app/ui/about/about_screen.dart';
 import 'package:aktuel_vitrin_app/ui/list/saved_list_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offer/offer_detail_screen.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
@@ -181,6 +182,27 @@ void main() {
       await expectLater(
         find.byType(SavedListScreen),
         matchesGoldenFile('images/saved_${locale.languageCode}_large.png'),
+      );
+    });
+
+    testWidgets('about golden ${locale.languageCode}', (tester) async {
+      tester.view.physicalSize = sizes.first * 3;
+      tester.view.devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(_wrap(const AboutScreen(), locale));
+      await tester.pumpAndSettle();
+
+      await expectLater(
+        find.byType(AboutScreen),
+        matchesGoldenFile('images/about_${locale.languageCode}_small.png'),
+      );
+
+      tester.view.physicalSize = sizes.last * 3;
+      await tester.pumpAndSettle();
+      await expectLater(
+        find.byType(AboutScreen),
+        matchesGoldenFile('images/about_${locale.languageCode}_large.png'),
       );
     });
   }

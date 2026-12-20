@@ -3,8 +3,9 @@ import 'package:aktuel_vitrin_app/data/sources/offers_local_source.dart';
 import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_controller.dart';
 import 'package:aktuel_vitrin_app/ui/offers/offers_state.dart';
+import 'package:aktuel_vitrin_app/ui/shared/bidi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' hide Bidi;
 import 'package:material_ui/material_ui.dart';
 
 /// What the app is, where its data comes from, and how old that data is.
@@ -20,14 +21,15 @@ final class AboutScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final state = ref.watch(offersControllerProvider);
     final config = ref.watch(configProvider);
-    final locale = Localizations.localeOf(context).toLanguageTag();
     final theme = Theme.of(context);
 
     final ready = state is OffersReady ? state : null;
     final stores = ready == null ? 0 : ready.offers.map((offer) => offer.store).toSet().length;
     final downloaded = ready == null
         ? null
-        : DateFormat.yMMMd(locale).add_Hm().format(ready.fetchedAt.toLocal());
+        // Latin digits in every language, like the prices: Arabic-Indic digits
+        // next to a Turkish product name read as two numbering systems.
+        : DateFormat.yMMMd('en').add_Hm().format(ready.fetchedAt.toLocal());
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.about)),
@@ -47,7 +49,12 @@ final class AboutScreen extends ConsumerWidget {
                   children: [
                     Text(l10n.appTitle, style: theme.textTheme.titleLarge),
                     const SizedBox(height: 2),
-                    Text(l10n.appVersion(AppInfo.version), style: theme.textTheme.bodySmall),
+                    Text(
+                      // Isolated: without it an RTL paragraph reorders `0.1.0+1`
+                      // into `1+0.1.0`.
+                      l10n.appVersion(Bidi.isolate(AppInfo.version)),
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ],
                 ),
               ),

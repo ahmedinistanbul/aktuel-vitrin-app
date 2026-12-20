@@ -48,7 +48,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Aktuel Vitrin'), findsOneWidget);
-    expect(find.text('App version ${AppInfo.version}'), findsOneWidget);
+    expect(find.textContaining(AppInfo.version), findsOneWidget);
     expect(find.text('Data source'), findsOneWidget);
     expect(find.textContaining('page.json'), findsOneWidget);
     expect(find.text('Cache format v1'), findsOneWidget);

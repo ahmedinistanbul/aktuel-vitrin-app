@@ -40,10 +40,12 @@ final offersRepositoryProvider = Provider<OffersRepository>((ref) {
 
 /// The language the user picked, or `null` to follow the device.
 final class LocaleNotifier extends Notifier<Locale?> {
+  // The site opens in Arabic, so the app does too; the user can change it and
+  // the choice sticks for the session.
   @override
-  Locale? build() => null;
+  Locale? build() => const Locale('ar');
 
-  /// The selected language, or `null` to follow the device.
+  /// The selected language; Arabic unless the user picked another.
   Locale? get locale => state;
 
   /// Switches the interface language.

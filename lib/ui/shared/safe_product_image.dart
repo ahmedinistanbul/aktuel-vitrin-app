@@ -1,6 +1,7 @@
 import 'package:aktuel_vitrin_app/ui/shared/image_cache.dart';
 import 'package:aktuel_vitrin_app/ui/shared/image_hosts.dart';
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A product image that only loads from allowlisted store CDNs.
@@ -38,7 +39,6 @@ final class SafeProductImage extends StatelessWidget {
         image: override(url),
         width: size,
         height: size,
-        fit: BoxFit.contain,
         errorBuilder: (context, _, _) => _Placeholder(size: size, label: label),
       );
     }
@@ -57,6 +57,9 @@ final class SafeProductImage extends StatelessWidget {
   }
 }
 
+/// The site's own "no photo" image, so an offer without a picture looks the
+/// same in the app as it does on the website (`site/ph.svg`, served as
+/// `/assets/ph.svg`).
 final class _Placeholder extends StatelessWidget {
   const _Placeholder({required this.size, required this.label});
 
@@ -65,18 +68,14 @@ final class _Placeholder extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scheme = Theme.of(context).colorScheme;
-    return Container(
+    return SizedBox(
       width: size,
       height: size,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        color: scheme.primary.withValues(alpha: 0.06),
-        borderRadius: BorderRadius.circular(10),
-      ),
-      child: Text(
-        label.isEmpty ? '?' : label.characters.first.toUpperCase(),
-        style: TextStyle(fontSize: size / 3, color: scheme.primary.withValues(alpha: 0.5)),
+      child: SvgPicture.asset(
+        'assets/branding/ph.svg',
+        // The site's image already carries the "no photo" label; the product
+        // name stays in the semantics tree for a screen reader.
+        semanticsLabel: label.isEmpty ? 'no photo' : label,
       ),
     );
   }
