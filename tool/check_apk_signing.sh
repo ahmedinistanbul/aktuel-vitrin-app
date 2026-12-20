@@ -6,6 +6,11 @@
 # Usage: tool/check_apk_signing.sh <apk> [<apk> ...]
 set -euo pipefail
 
+if [ "$#" -eq 0 ]; then
+  echo "::error::no APK given to check"
+  exit 1
+fi
+
 expected=$(tr -d '[:space:]' < "$(dirname "$0")/apk-signing.sha256")
 if [ -z "$expected" ]; then
   echo "::error::tool/apk-signing.sha256 is empty"

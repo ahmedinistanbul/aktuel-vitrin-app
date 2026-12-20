@@ -25,6 +25,20 @@ Signer #1 certificate SHA-256 digest: 71544fc2c4b96649a73f8eefd6293007b9672eb530
 Signer #1 certificate SHA-1 digest:   d9e07f5c08a0ba613b4851f2a9d85ee08e0d5e72
 ```
 
+## What the digest does and does not prove
+
+The recorded digest proves **stability**: that every APK we hand out is signed
+by the same certificate, so it installs over the previous build. It proves
+**nothing about authenticity**: this is the debug key that ships with the
+Android SDK image, it is public, and anyone can sign with it. It is not a
+publisher identity and it must never be treated as one.
+
+If the APK job turns red on this check right after a runner image update, that
+is **not** a reason to update `tool/apk-signing.sha256`. A new runner image can
+ship a different default debug keystore, but it can also be something else
+entirely. Confirm which keystore the build actually used (the digest the job
+printed, and where the key came from) before touching the recorded value.
+
 ## The check in CI
 
 `test APK (installable)` runs `tool/check_apk_signing.sh` after the build. The
