@@ -213,7 +213,10 @@ jobs:
     name: test APK (installable)
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    # A cold Gradle build of three APKs has taken 25 minutes on a slow runner and
+    # was killed by this bound, which cancels the whole run. The step itself is
+    # bounded below, so the job gets room to finish.
+    timeout-minutes: 40
     permissions:
       contents: write
     steps:
@@ -228,14 +231,32 @@ jobs:
           channel: stable
           cache: true
       - run: flutter pub get
+      # Gradle reaches out to the plugin repository on every cold build, and that
+      # lookup has failed with "Repository ... is disabled due to earlier error"
+      # often enough to kill a whole build. The cache turns a cold build into a
+      # warm one and keeps the network out of most of the work.
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-apk-${{ runner.os }}-${{ hashFiles('android/**/*.gradle*', 'android/gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: |
+            gradle-apk-${{ runner.os }}-
+            gradle-${{ runner.os }}-
       # Per-ABI APKs: each one stays small enough to hand out as a single file, and a phone
       # only downloads the architecture it actually runs.
       - name: Build release APKs per ABI (debug-signed, installable, not publishable)
+        timeout-minutes: 32
         run: |
           set -uo pipefail
-          for attempt in 1 2 3; do
+          for attempt in 1 2 3 4 5; do
+            echo "attempt $attempt"
             if flutter build apk --release --split-per-abi; then exit 0; fi
-            sleep 20
+            # The failures seen here are network lookups to the Gradle plugin
+            # repository, so back off instead of hammering it.
+            sleep $((attempt * 45))
           done
           exit 1
       - name: Package with install notes
