@@ -114,8 +114,8 @@ jobs:
     name: build android
     runs-on: ubuntu-latest
     # The job keeps a wider bound than its emulator step: a step that times out
-    # fails the job (ignored by continue-on-error), while a job that times out
-    # cancels the whole workflow, which is what turned every run red.
+    # fails the job, while a job that times out cancels the whole workflow, which
+    # is what turned every run red.
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -170,13 +170,15 @@ jobs:
 
   integration-android:
     name: integration (emulator, main only)
-    # An emulator that fails to boot is not a code failure; it must not gate a merge.
-    continue-on-error: true
+    # This job runs only on schedule and workflow_dispatch, so it never gates a
+    # pull request and has nothing to be protected from. It stays allowed to go
+    # red: a job that cannot fail reads as noise and trains everyone to ignore
+    # it, which is how this one went a month without running a single test.
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # The job keeps a wider bound than its emulator step: a step that times out
-    # fails the job (ignored by continue-on-error), while a job that times out
-    # cancels the whole workflow, which is what turned every run red.
+    # fails the job, while a job that times out cancels the whole workflow, which
+    # is what turned every run red.
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
@@ -195,7 +197,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
-      - name: Run the device flow test in profile mode
+      - name: Run the device flow test on the emulator
         timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -213,7 +215,13 @@ jobs:
           # `swiftshader_indirect` was removed from recent emulator builds and the process died
           # on launch ("device 'emulator-5554' not found"), so use the current software GPU mode.
           emulator-options: -no-snapshot -no-window -gpu swiftshader -accel on -noaudio -no-boot-anim -camera-back none
-          script: flutter test integration_test/app_flow_test.dart --profile --dart-define=CI=true
+          # `flutter test` has no --profile flag, so the previous command here exited
+          # 64 before running a single test: this job never tested anything. Profile
+          # mode is not what this job is for (it checks behaviour, not frame times),
+          # so run the flow in debug on the emulator, where `flutter test` reports
+          # each test's pass/fail and exits non-zero on failure. `-d emulator-5554`
+          # is explicit so the run cannot pick up a different device.
+          script: flutter test integration_test/app_flow_test.dart -d emulator-5554 --dart-define=CI=true
 
   test-apk:
     name: test APK (installable)
