@@ -34,10 +34,10 @@ Map<String, Object?> row({
 
 String rawCatalog(List<Map<String, Object?>> rows) => jsonEncode(rows);
 
-OffersSnapshot snapshotWith(List<Offer> offers, {bool fromCache = false}) {
+OffersSnapshot snapshotWith(List<Offer> offers, {bool fromCache = false, DateTime? fetchedAt}) {
   return OffersSnapshot(
     offers: offers,
-    fetchedAt: DateTime.utc(2026, 12, 19, 12),
+    fetchedAt: fetchedAt ?? DateTime.utc(2026, 12, 19, 12),
     fromCache: fromCache,
     searchIndex: [
       for (final offer in offers)

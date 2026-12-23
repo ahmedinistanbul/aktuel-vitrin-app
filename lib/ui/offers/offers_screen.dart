@@ -191,7 +191,10 @@ class _ReadyView extends ConsumerWidget {
     final query = ref.watch(searchQueryProvider);
     final filter = ref.watch(offerFilterProvider);
     final visible = ref.watch(visibleOffersProvider).offers;
-    final stale = DateTime.now().toUtc().difference(state.fetchedAt) > const Duration(hours: 48);
+    // The injected clock, not DateTime.now(): a golden made today must not
+    // start showing the stale notice tomorrow.
+    final stale =
+        ref.watch(clockProvider)().difference(state.fetchedAt) > const Duration(hours: 48);
     return Column(
       children: [
         if (state.fromCache || stale)

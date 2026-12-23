@@ -133,6 +133,8 @@ Widget _wrap(Widget child, Locale locale, {List<SavedItem> saved = const []}) {
     overrides: [
       offersRepositoryProvider.overrideWithValue(_Repository(snapshot)),
       savedListProvider.overrideWith(() => FakeSavedListNotifier(saved)),
+      // Fixed clock, so the stale-data notice does not appear as the fixture ages.
+      clockProvider.overrideWithValue(() => DateTime.utc(2026, 12, 19, 13)),
     ],
     child: MaterialApp(
       locale: locale,

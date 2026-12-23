@@ -83,7 +83,13 @@ OffersSnapshot _snapshot() {
 Widget _wrap(Widget child, Locale locale) {
   final snapshot = _snapshot();
   return ProviderScope(
-    overrides: [offersRepositoryProvider.overrideWithValue(_Repository(snapshot))],
+    overrides: [
+      offersRepositoryProvider.overrideWithValue(_Repository(snapshot)),
+      // A fixed clock: the fixture is dated 2026-12-19, so a real clock would
+      // start showing the stale-data notice two days later and every golden
+      // would fail from then on.
+      clockProvider.overrideWithValue(() => DateTime.utc(2026, 12, 19, 13)),
+    ],
     child: MaterialApp(
       locale: locale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
