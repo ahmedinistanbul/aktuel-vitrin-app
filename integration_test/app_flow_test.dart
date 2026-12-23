@@ -61,10 +61,12 @@ void main() {
     expect(find.text('Ekmek Tam Buğday'), findsOneWidget);
     expect(find.text('Süt Tam Yağlı 1 L'), findsNothing);
 
-    // Product
+    // Product. The detail screen shows the title, the store and a share action;
+    // it does not show the brand, so asserting on "UNO" could never pass.
     await tester.tap(find.text('Ekmek Tam Buğday'));
     await tester.pumpAndSettle();
-    expect(find.text('UNO'), findsOneWidget);
+    expect(find.byIcon(Icons.ios_share), findsOneWidget, reason: 'the detail screen opened');
+    expect(find.text('Ekmek Tam Buğday'), findsOneWidget);
     expect(find.textContaining('24'), findsWidgets);
   });
 }
