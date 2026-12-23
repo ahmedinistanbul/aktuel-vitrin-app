@@ -1,12 +1,10 @@
 // ignore_for_file: public_member_api_docs
+import 'package:aktuel_vitrin_app/app/app.dart';
 import 'package:aktuel_vitrin_app/app/providers.dart';
-import 'package:aktuel_vitrin_app/app/theme.dart';
 import 'package:aktuel_vitrin_app/core/result.dart';
 import 'package:aktuel_vitrin_app/data/models/snapshot_parser.dart';
 import 'package:aktuel_vitrin_app/domain/entities/offers_snapshot.dart';
 import 'package:aktuel_vitrin_app/domain/repositories/offers_repository.dart';
-import 'package:aktuel_vitrin_app/l10n/app_localizations.dart';
-import 'package:aktuel_vitrin_app/ui/offers/offers_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -24,8 +22,11 @@ final class _Repository implements OffersRepository {
   Future<RefreshOutcome> refresh() async => RefreshUpdated(snapshot);
 }
 
-/// A flow test that runs on a real device or emulator:
-/// open → list → search → product → language switch → RTL.
+/// A flow test that runs on a real device or emulator: open → list → search →
+/// product. It pumps the real app widget, router included: an earlier version
+/// wrapped OffersScreen in a bare MaterialApp, so tapping a card threw "No
+/// GoRouter found in context" and the test could never pass. The language switch
+/// is covered by test/widget/locale_choice_test.dart instead.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -37,16 +38,15 @@ void main() {
 ]''';
   final snapshot = parseSnapshot(raw, DateTime.now().toUtc(), fromCache: false);
 
-  testWidgets('open, search, open a product, switch language', (tester) async {
+  testWidgets('open, search, open a product', (tester) async {
     await tester.pumpWidget(
       ProviderScope(
-        overrides: [offersRepositoryProvider.overrideWithValue(_Repository(snapshot))],
-        child: MaterialApp(
-          theme: AppTheme.light(),
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          home: const OffersScreen(),
-        ),
+        overrides: [
+          offersRepositoryProvider.overrideWithValue(_Repository(snapshot)),
+          // A fixed language, so the run does not depend on what the device stored.
+          initialLocaleProvider.overrideWithValue(const Locale('tr')),
+        ],
+        child: const AktuelVitrinApp(),
       ),
     );
     await tester.pumpAndSettle();
