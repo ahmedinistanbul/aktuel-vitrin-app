@@ -81,4 +81,16 @@ abstract final class Motion {
 
   /// Stagger between cards entering the list.
   static const Duration stagger = Duration(milliseconds: 40);
+
+  /// Whether the platform asks for reduced motion.
+  static bool reduced(BuildContext context) =>
+      MediaQuery.maybeDisableAnimationsOf(context) ?? false;
+
+  /// [base], or no time at all when the platform asks for reduced motion.
+  ///
+  /// Reduce Motion removes the animation, not the change: a photo still
+  /// appears, a sheet still opens, a page still pushes. See
+  /// `VitrinPageTransitionsBuilder` for routes.
+  static Duration of(BuildContext context, Duration base) =>
+      reduced(context) ? Duration.zero : base;
 }

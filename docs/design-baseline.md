@@ -77,6 +77,29 @@ Three findings: the unit price at 11sp in `faint` is the worst pair in the app
 and the disabled label is below any threshold (1.66), which is normal for
 disabled states but is worth stating rather than assuming.
 
+### 4.1 What was changed (both text pairs, existing palette values only)
+
+| token | before | after | ratio on surface | ratio on page |
+|---|---|---|---|---|
+| `muted` (label, old price, unit price, nav label) | #6B7A72 | **#4E7A63** (`greenMuted`) | 4.51 → **4.90** | 4.17 → **4.53** |
+| `caption` (unit price at 11sp) | `faint` #98A39C, 2.61 | **`muted` #4E7A63** | 2.61 → **4.90** | 2.41 → **4.53** |
+| `label` (12sp) | `muted` #6B7A72 | `muted` #4E7A63 | 4.51 → **4.90** | 4.17 → **4.53** |
+| `navLabel` (10sp) | `faint` #98A39C | `muted` #4E7A63 | 2.61 → **4.90** | 2.41 → **4.53** |
+
+No new colour was invented: #4E7A63 already exists in the ramp as
+`VitrinColors.greenMuted`. It is the next existing value darker than #6B7A72 and
+it is the one that clears 4.5:1 on both surfaces the text sits on. On the photo
+plate (#F3F2EC) it reaches 4.37, which is why no text sits on the plate: the
+unit price is on the white card, and the plate carries only the photo and its
+placeholder glyph.
+
+`faint` is now icons only (the image placeholder glyph), never text. The
+disabled label pair (1.66) is unchanged: WCAG 1.4.3 exempts disabled controls,
+and it is stated here rather than assumed.
+
+`test/unit/contrast_test.dart` recomputes these ratios from the token hex
+values, so a future palette edit that drops below 4.5 fails the build.
+
 ## 5. Motion
 
 | duration | where |
@@ -89,8 +112,26 @@ disabled states but is worth stating rather than assuming.
 | 400 / 1200 ms | network retry back-off (not animation) |
 
 Four animation durations, all under 300 ms except the retry back-off, which is
-not motion. No screen reads `MediaQuery.disableAnimations`, so the app ignores
-the platform's Reduce Motion setting today.
+not motion.
+
+### 5.1 Reduce Motion (fixed)
+
+The app now reads `MediaQuery.disableAnimations`. Nothing is removed from the
+screen: every change still happens, it happens without a transition.
+
+| surface | with motion | under Reduce Motion |
+|---|---|---|
+| product photo (`SafeProductImage`) | 120 ms fade-in | appears at once (`fadeInDuration: Duration.zero`) |
+| any route push (offer detail, search, saved list, about, cheaper alternative) | `FadeUpwardsPageTransitionsBuilder` | `VitrinPageTransitionsBuilder` returns the child unwrapped: the screen lands in place, no slide, no fade |
+| filters sheet (`showModalBottomSheet`) | Material slide-up | `AnimationStyle.noAnimation`: the sheet is there, no slide |
+| offers list, search results, saved list, about | no entrance animation to begin with (no stagger, no `AnimatedSwitcher`, no `Hero`) | unchanged, because there was nothing to animate |
+
+`Motion.reduced(context)` and `Motion.of(context, duration)` in
+`lib/ui/design/tokens.dart` are the single place the flag is read, so a new
+animation added later has one obvious source to respect.
+`test/widget/reduce_motion_test.dart` drives the real platform flag and asserts
+the photo fade is zero, the transitions builder hands the child through, and a
+pushed route is already in place on the first frame.
 
 ## What this baseline is not
 

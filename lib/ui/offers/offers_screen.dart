@@ -66,6 +66,8 @@ class _OffersScreenState extends ConsumerState<OffersScreen> {
       context: context,
       isScrollControlled: true,
       backgroundColor: AppTheme.page,
+      // Reduce Motion: the sheet still opens, it just does not slide up.
+      sheetAnimationStyle: Motion.reduced(context) ? AnimationStyle.noAnimation : null,
       builder: (context) =>
           FilterSheet(filter: current, offers: offers, languageCode: languageCode),
     );

@@ -1,3 +1,4 @@
+import 'package:aktuel_vitrin_app/app/page_transitions.dart';
 import 'package:aktuel_vitrin_app/design/vitrin_tokens.dart';
 import 'package:aktuel_vitrin_app/ui/design/tokens.dart';
 import 'package:material_ui/material_ui.dart';
@@ -45,6 +46,12 @@ abstract final class AppTheme {
       // does not cover, and for devices with no good Arabic system font.
       fontFamilyFallback: const ['NotoSansLatin', 'NotoNaskhArabic'],
       scaffoldBackgroundColor: VitrinColors.page,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {
+          TargetPlatform.android: VitrinPageTransitionsBuilder(),
+          TargetPlatform.iOS: VitrinPageTransitionsBuilder(),
+        },
+      ),
       textTheme: const TextTheme(
         displaySmall: VitrinType.display,
         headlineMedium: VitrinType.h1,

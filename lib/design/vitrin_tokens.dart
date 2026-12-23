@@ -50,8 +50,12 @@ abstract final class VitrinColors {
   /// Body and titles.
   static const Color ink = Color(0xFF1B2A24);
 
-  /// Secondary text: category, store, old price.
-  static const Color muted = Color(0xFF6B7A72);
+  /// Secondary text: category, store, old price, unit price, nav labels.
+  ///
+  /// Nudged from `#6B7A72` (4.17:1 on the page background, below the 4.5:1
+  /// text minimum) to `#4E7A63`, an existing palette value that reaches
+  /// 4.53:1 there and 4.90:1 on white. See docs/design-baseline.md.
+  static const Color muted = Color(0xFF4E7A63);
 
   /// Tertiary text: unit price, counts, hints.
   static const Color faint = Color(0xFF98A39C);
@@ -164,12 +168,16 @@ abstract final class VitrinType {
   );
 
   /// 11 / 1.4 / w400 — unit price, disclaimers.
+  ///
+  /// `muted` rather than `faint`: the unit price is the number a shopper
+  /// compares pack sizes with, and `faint` reached only 2.61:1 on white where
+  /// `muted` reaches 4.90:1. `faint` now carries icons only, never text.
   static const TextStyle caption = TextStyle(
     fontFamily: family,
     fontSize: 11,
     height: 1.4,
     fontWeight: FontWeight.w400,
-    color: VitrinColors.faint,
+    color: VitrinColors.muted,
   );
 
   /// 11 / 1.4 / w700 — a badge label.
@@ -182,12 +190,14 @@ abstract final class VitrinType {
   );
 
   /// 10 / 1.2 / w500 — bottom navigation label.
+  ///
+  /// `muted` for the same reason as the caption: 4.90:1 on the bar.
   static const TextStyle navLabel = TextStyle(
     fontFamily: family,
     fontSize: 10,
     height: 1.2,
     fontWeight: FontWeight.w500,
-    color: VitrinColors.faint,
+    color: VitrinColors.muted,
   );
 }
 

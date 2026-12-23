@@ -51,7 +51,8 @@ final class SafeProductImage extends StatelessWidget {
       fit: BoxFit.contain,
       memCacheWidth: cachePx,
       memCacheHeight: cachePx,
-      fadeInDuration: const Duration(milliseconds: 120),
+      // Reduce Motion: the photo still appears, it just does not fade in.
+      fadeInDuration: Motion.of(context, const Duration(milliseconds: 120)),
       placeholder: (context, _) => _Placeholder(size: size, label: label),
       errorWidget: (context, _, _) => _Placeholder(size: size, label: label),
     );
