@@ -19,12 +19,16 @@ Future<void> main() async {
     final request = await client.getUrl(Uri.parse(_catalog));
     final response = await request.close();
     if (response.statusCode != 200) {
-      stdout.writeln('skipped: catalog answered ${response.statusCode}');
+      // A guard that exits 0 without looking reports success for not looking.
+      // The build stays green on a network blip, but the log says so.
+      stdout.writeln(
+        '::warning::catalog answered ${response.statusCode}; the allowlist check did not run',
+      );
       return;
     }
     rows = jsonDecode(await response.transform(utf8.decoder).join()) as List<dynamic>;
   } on Object catch (error) {
-    stdout.writeln('skipped: catalog unreachable ($error)');
+    stdout.writeln('::warning::catalog unreachable ($error); the allowlist check did not run');
     return;
   }
 
