@@ -1,6 +1,6 @@
 /// Hosts the app will load product images from.
 ///
-/// Generated from every image host in the live catalog on 2026-12-23. Any image
+/// Generated from every image host in the live catalog on 2026-12-24. Any image
 /// URL whose host is not in this set is replaced by a placeholder, so a hostile
 /// payload cannot make the app fetch from an arbitrary server.
 abstract final class ImageHosts {
@@ -24,6 +24,8 @@ abstract final class ImageHosts {
     'images.csfour.com',
     'images.migrosone.com',
     'img-bizimtoptan.mncdn.com',
+    'kozmetik.avon.com.tr',
+    'medias.yvesrocher.com.tr',
     'reimg-teknosa-cloud-prod.mncdn.com',
     'static.happycenter.com.tr',
     'www.hakmarexpress.com',

@@ -25,6 +25,9 @@ abstract final class StoreCatalog {
     'ikea': 'IKEA',
     'macrocenter': 'Macrocenter',
     'yunus': 'Yunus Market',
+    // Added 2026-12-24, when the catalog grew to 24 image hosts and 19,178 offers.
+    'avon': 'Avon',
+    'yvesrocher': 'Yves Rocher',
   };
 
   /// Display name for [slug], falling back to the slug itself.
