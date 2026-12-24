@@ -43,6 +43,17 @@ Future<void> main() async {
 
   final unknown = hosts.where((host) => !ImageHosts.isAllowed('https://$host/x')).toList()..sort();
   stdout.writeln('${rows.length} offers, ${hosts.length} image hosts');
+
+  // The allowlist can only grow unless something says a host is dead. A host
+  // that publishes no rows today is safe to remove; this names it every run
+  // instead of waiting for someone to audit a list that only gets longer.
+  final dead = ImageHosts.allowed.where((host) => !hosts.contains(host)).toList()..sort();
+  if (dead.isNotEmpty) {
+    stdout.writeln(
+      '::warning::allowlisted image hosts with no rows in the catalog (safe to remove): ${dead.join(', ')}',
+    );
+  }
+
   if (unknown.isEmpty) {
     stdout.writeln('every host is allowed');
     return;

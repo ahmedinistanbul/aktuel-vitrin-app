@@ -1,7 +1,7 @@
 /// Category labels and the raw-value map the site uses, bundled as a fallback.
 ///
 /// Labels are copied from the site's own `pipeline/taxonomy.mjs` CATEGORIES table
-/// (ar/en/tr for all twenty slugs) so the app and the website say the same words.
+/// (ar/en/tr for all twenty-one slugs) so the app and the website say the same words.
 ///
 /// `_rawToCanonical` is copied from the website's `pipeline/taxonomy.mjs`
 /// (RAW_CATEGORY_MAP, 40 entries, read from the site repository on 2026-12-19),
@@ -64,6 +64,14 @@ abstract final class CategoryCatalog {
     return RegExp(r'^[a-z0-9]+(-[a-z0-9]+)*$').hasMatch(value) ? value : 'other';
   }
 
+  /// Whether the app has a real label for [value], rather than a prettified slug.
+  ///
+  /// `canonical` and `labelOf` never fail: an unknown slug passes through and
+  /// comes back title-cased, which is how `toys` rendered as English "Toys"
+  /// inside an Arabic interface with 499 live offers behind it. A guard has to
+  /// ask this, not "is the label non-empty".
+  static bool knows(String value) => _en.containsKey(canonical(value));
+
   /// Localized label for a category value (raw or canonical) in [languageCode].
   static String labelOf(String value, String languageCode) {
     final slug = canonical(value);
@@ -100,7 +108,8 @@ abstract final class CategoryCatalog {
     'home-living': 'Home & Living',
     'ready-food': 'Ready Food',
     'electronics': 'Electronics',
-    'stationery': 'Stationery & Toys',
+    'stationery': 'Stationery',
+    'toys': 'Toys',
     'other': 'Other Offers',
   };
 
@@ -123,7 +132,8 @@ abstract final class CategoryCatalog {
     'home-living': 'منزل ومعيشة',
     'ready-food': 'وجبات جاهزة',
     'electronics': 'إلكترونيات',
-    'stationery': 'قرطاسية وألعاب',
+    'stationery': 'قرطاسية',
+    'toys': 'ألعاب',
     'other': 'عروض أخرى',
   };
 
@@ -146,7 +156,8 @@ abstract final class CategoryCatalog {
     'home-living': 'Ev ve Yaşam',
     'ready-food': 'Hazır Yemek',
     'electronics': 'Elektronik',
-    'stationery': 'Kırtasiye ve Oyuncak',
+    'stationery': 'Kırtasiye',
+    'toys': 'Oyuncak',
     'other': 'Diğer',
   };
 }

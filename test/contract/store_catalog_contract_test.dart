@@ -27,10 +27,18 @@ void main() {
     expect(missing, isEmpty, reason: 'unknown store slugs: $missing');
   });
 
-  test('every category value resolves to a canonical slug with a label', () {
+  test('every category value in the live catalog is one the app can label', () {
     for (final value in categories) {
       final canonical = CategoryCatalog.canonical(value);
       expect(canonical, isNotEmpty, reason: 'empty canonical for "$value"');
+      // Membership, not non-emptiness. `labelOf` falls back to a prettified slug,
+      // so "is the label non-empty" passed for `toys` while the app was rendering
+      // the English word "Toys" inside Arabic and Turkish screens.
+      expect(
+        CategoryCatalog.knows(value),
+        isTrue,
+        reason: '"$value" resolves to "$canonical", which has no label table entry',
+      );
       for (final locale in ['ar', 'tr', 'en']) {
         expect(
           CategoryCatalog.labelOf(value, locale),
