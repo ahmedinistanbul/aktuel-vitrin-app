@@ -14,6 +14,11 @@ on:
 # No concurrency cancellation anywhere: on main every push must finish, and a
 # cancelled run leaves the commit without the green run the review gate needs.
 
+# Reading a red run. The emulator job (integration-android) runs only on schedule
+# and workflow_dispatch, so a red nightly is not a broken build: compare it with
+# the push run on the same commit. If the push run is green, the app is fine and
+# the nightly failed in the emulator, the macOS runner or the device test itself.
+
 env:
   FLUTTER_VERSION: 3.50.3
 
@@ -204,6 +209,15 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+      - name: Say what a red result here means
+        run: |
+          {
+            echo "### This job is not a build gate"
+            echo ""
+            echo "It runs only on \`schedule\` and \`workflow_dispatch\`. A red result here is"
+            echo "not a broken build unless the push run on the same commit is also red:"
+            echo "check that run before treating this as a code failure."
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Run the device flow test on the emulator
         timeout-minutes: 12
         uses: reactivecircus/android-emulator-runner@v2
