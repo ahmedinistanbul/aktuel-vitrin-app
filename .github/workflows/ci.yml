@@ -84,6 +84,12 @@ jobs:
       # the runner never reads as a code problem.
       - name: Image hosts match the live catalog
         run: dart run tool/check_image_hosts.dart
+      # The same question about the words on the card: a chain or an aisle the
+      # app cannot name reaches a phone as a raw id ("mediamarkt") or an English
+      # word inside an Arabic screen ("Toys"). Skips when the catalog is
+      # unreachable, exactly like the host check.
+      - name: Store and category names match the live catalog
+        run: dart run tool/check_catalog_vocabulary.dart
 
   test:
     name: test
