@@ -28,6 +28,14 @@ abstract final class StoreCatalog {
     // Added 2026-12-24, when the catalog grew to 24 image hosts and 19,178 offers.
     'avon': 'Avon',
     'yvesrocher': 'Yves Rocher',
+    'cagri': 'Çağrı',
+    'decathlon': 'Decathlon',
+    'flormar': 'Flormar',
+    'karaca': 'Karaca',
+    'koctas': 'Koçtaş',
+    'mediamarkt': 'MediaMarkt',
+    'metro': 'Metro',
+    'onurmarket': 'Onur Market',
   };
 
   /// Display name for [slug], falling back to the slug itself.

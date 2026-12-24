@@ -9,9 +9,12 @@ import 'package:flutter_test/flutter_test.dart';
 /// Guards the app against the site moving under it.
 ///
 /// The digest is a snapshot of every store slug and every category value the live
-/// catalog published on 2026-12-19 (20 stores, 59 values, 9,254 offers). If the
-/// site adds a store or a raw Turkish category the app does not know, this test
-/// fails here instead of shipping a blank label to a user.
+/// catalog published on 2026-12-24 (30 stores, 21 values, 19,178 offers). If the
+/// site adds a store or a category the app does not know, this test fails here
+/// instead of shipping a raw id to a user as a shop name.
+///
+/// The snapshot is frozen, so it only reports what was true on that date. The
+/// live guards are tool/check_image_hosts.dart and the analyze job.
 void main() {
   final digest = jsonDecode(
     File('test/fixtures/live_snapshot_digest.json').readAsStringSync(),
@@ -38,9 +41,12 @@ void main() {
     }
   });
 
-  test('raw Turkish category values are mapped, not shown raw', () {
+  test('any category value that is not a canonical slug is mapped, not shown raw', () {
+    // On 2026-12-24 the site stopped publishing raw Turkish values entirely and
+    // moved to 21 canonical slugs, so this list is empty today. The assertion is
+    // about the mapping, not about the list being non-empty: requiring raw values
+    // would fail on a catalogue that is cleaner than the one that wrote the test.
     final raw = categories.where((value) => !RegExp(r'^[a-z0-9-]+$').hasMatch(value));
-    expect(raw, isNotEmpty, reason: 'the fixture should contain raw values');
     final unmapped = raw
         .where((value) => !CategoryCatalog.rawToCanonical.containsKey(value))
         .toList();

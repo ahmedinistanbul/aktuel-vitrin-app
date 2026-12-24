@@ -19,10 +19,22 @@ void main() {
       }
     });
 
-    test('is deterministic and distinct per store', () {
-      final colours = {for (final slug in StoreCatalog.names.keys) StoreBadge.backgroundFor(slug)};
+    test('is deterministic, neutral for unbranded stores, and has no dead entries', () {
       expect(StoreBadge.backgroundFor('sok'), StoreBadge.backgroundFor('sok'));
-      expect(colours.length, greaterThan(StoreCatalog.names.length ~/ 2));
+
+      // A store with a published palette gets it; every other store gets the
+      // neutral badge rather than an invented colour. Chains that genuinely share
+      // a red (BİM, Bizim Toptan, Hakmar Express) are allowed to share it, so the
+      // assertion is per store, not "all colours are distinct".
+      for (final slug in StoreCatalog.names.keys) {
+        final expected = StoreBadge.brandColours[slug] ?? StoreBadge.neutral;
+        expect(StoreBadge.backgroundFor(slug), expected, reason: slug);
+      }
+
+      final dead = StoreBadge.brandColours.keys.where(
+        (slug) => !StoreCatalog.names.containsKey(slug),
+      );
+      expect(dead, isEmpty, reason: 'brand colours for unknown stores: $dead');
     });
 
     test('white on white is the known bad case the rule prevents', () {
